@@ -62,6 +62,9 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;max-
 .off-logo { width: 56px; height: 56px; border-radius: 12px; flex: none; }
 
 .off-credit{text-align:right;margin-top:2px;letter-spacing:.02em}
+a.off-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+.off-wa-row{display:flex;margin:8px 0}
+.off-wa-row a{flex:1}
 </style>
 </head><body>
 <div class="off-root" dir="rtl">
@@ -106,6 +109,8 @@ const LOG=[
     { t: '٣:٠٧ م', who: 'صاحب القناة', msg: 'ضاف لينك اليوتيوب في بايو انستا بنفسه.' },
     { t: '٣:٠٨ م', who: 'المدير', msg: 'لوحة المكتب اتحدثت. هتتحدث بعد كل نشر أو تغيير.' },
 ];
+const WA='https://wa.me/16508702892?text=';
+const sumText=all=>'لوحة مكتب برمجاوي:\n'+COLS.map(c=>{const it=all.filter(t=>t.col===c.id);return '\n'+c.label+' ('+it.length+'):'+(it.length?'\n'+it.map(t=>'- '+t.title+' ['+t.tag+']').join('\n'):' فاضي')}).join('\n');
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -117,10 +122,10 @@ function board(){
  const all=[...SEED,...added].map(t=>({...t,col:moves[t.id]||t.col}));
  let h='<div class="off-add"><input class="off-input" id="txt" value="'+esc(draft)+'" placeholder="مهمة جديدة..."><select class="off-input off-select" id="tag">'+
  ['شغل عام','يوتيوب','انستجرام','إنتاج','تصميم','ربح'].map(x=>'<option'+(x===tag?' selected':'')+'>'+x+'</option>').join('')+
- '</select><button type="button" class="off-btn off-btn-accent" id="add">+ أضف</button></div><div class="off-board">';
+ '</select><button type="button" class="off-btn off-btn-accent" id="add">+ أضف</button></div><div class="off-wa-row"><a class="off-btn off-btn-accent off-wa" target="_blank" rel="noopener" href="'+WA+encodeURIComponent(sumText(all))+'">ابعت اللوحة لكينج</a></div><div class="off-board">';
  for(const c of COLS){const items=all.filter(t=>t.col===c.id);
   h+='<section class="off-col"><h3>'+c.label+' <span class="off-count">'+items.length+'</span></h3>'+(items.length?'':'<p class="off-small">فاضي</p>');
-  for(const t of items){h+='<article class="off-card"><div class="off-card-title">'+esc(t.title)+'</div><div class="off-meta"><span class="off-tag">'+esc(t.tag)+'</span><span class="off-small">'+esc(t.who)+'</span></div>'+(t.note?'<div class="off-small">'+esc(t.note)+'</div>':'')+'<div class="off-moves">'+(c.id!=='new'?'<button type="button" class="off-btn" data-m="-1" data-id="'+t.id+'">رجّع</button>':'')+(c.id!=='done'?'<button type="button" class="off-btn" data-m="1" data-id="'+t.id+'">قدّم</button>':'')+'</div></article>'}
+  for(const t of items){h+='<article class="off-card"><div class="off-card-title">'+esc(t.title)+'</div><div class="off-meta"><span class="off-tag">'+esc(t.tag)+'</span><span class="off-small">'+esc(t.who)+'</span></div>'+(t.note?'<div class="off-small">'+esc(t.note)+'</div>':'')+'<div class="off-moves">'+(c.id!=='new'?'<button type="button" class="off-btn" data-m="-1" data-id="'+t.id+'">رجّع</button>':'')+(c.id!=='done'?'<button type="button" class="off-btn" data-m="1" data-id="'+t.id+'">قدّم</button>':'')+(String(t.id).startsWith('u')?'<a class="off-btn off-wa" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('مهمة جديدة من المكتب: '+t.title+' ['+t.tag+']')+'">ابعت المهمة</a>':'')+'</div></article>'}
   h+='</section>'}
  h+='</div>';
  setTimeout(()=>{
@@ -145,5 +150,8 @@ function render(){
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
  $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():room()}
 render();
-(function(){var ctx=null;document.addEventListener('click',function(e){var el=e.target;if(!(el&&el.closest&&el.closest('button')))return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(560,t+0.08);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.2,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.13)}catch(x){}},true)})();
+(function(){var ctx=null,bus=null;document.addEventListener('click',function(e){var el=e.target;if(!(el&&el.closest&&el.closest('button')))return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx){ctx=new AC();var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=6;comp.ratio.value=20;comp.attack.value=0.001;comp.release.value=0.12;var master=ctx.createGain();master.gain.value=0.9;comp.connect(master);master.connect(ctx.destination);bus=comp}
+if(ctx.state==='suspended')ctx.resume();var t=ctx.currentTime;
+function tone(type,f0,f1,peak,dur){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.7);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+0.02)}
+tone('sine',880,560,0.8,0.14);tone('triangle',1320,840,0.5,0.12);tone('square',1800,1200,0.18,0.04)}catch(x){}},true)})();
 </script></body></html>
