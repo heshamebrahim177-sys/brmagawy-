@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتب برمجاوي</title>
+<meta name="theme-color" content="#7c3aed">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتب برمجاوي">
+<style>
+html,body{margin:0;min-height:100%;background:#0b0b0d}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;max-width:1100px;margin:0 auto;padding:8px}
+.off-root { background: #0b0b0d; color: #f2f2f2; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.off-head h1 { margin: 0; font-size: 28px; font-weight: 400; color: #fff; }
+.off-accent { color: #8b5cf6; }
+.off-small { font-size: 12px; line-height: 20px; color: #a9a9ae; margin: 0; }
+.off-small a { color: #8fc5b8; }
+.off-honest { margin: 0; padding: 10px 12px; border: 1px solid #3a3a40; border-radius: 8px; font-size: 13px; line-height: 22px; color: #d6d6da; background: #141417; }
+.off-tabs { display: flex; gap: 8px; border-bottom: 1px solid #2a2a2f; }
+.off-tabs button { background: none; border: 0; color: #a9a9ae; font: inherit; padding: 0 14px; min-height: 44px; cursor: pointer; }
+.off-tabs button.is-on { color: #fff; box-shadow: inset 0 -2px 0 #8b5cf6; }
+.off-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.off-input { flex: 1 1 200px; min-height: 44px; box-sizing: border-box; background: #141417; border: 1px solid #2a2a2f; color: #fff; border-radius: 6px; padding: 0 12px; font: inherit; }
+.off-select { flex: 0 0 120px; }
+.off-btn { min-height: 36px; padding: 0 12px; background: #1b1b1f; border: 1px solid #34343a; color: #e6e6e8; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; }
+.off-btn-accent { background: #7c3aed; border-color: #7c3aed; color: #fff; min-height: 44px; }
+.off-btn:disabled { opacity: .6; cursor: default; }
+.off-board { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 900px) { .off-board { grid-template-columns: repeat(4, 1fr); } }
+.off-col { background: #111114; border: 1px solid #26262b; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.off-col h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #fff; display: flex; justify-content: space-between; }
+.off-count { color: #a9a9ae; font-weight: 350; }
+.off-card { background: #17171b; border: 1px solid #2c2c32; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.off-card-title { font-size: 14px; line-height: 22px; font-weight: 600; color: #fff; }
+.off-meta { display: flex; gap: 8px; align-items: center; }
+.off-tag { font-size: 11px; background: #232328; border-radius: 4px; padding: 1px 6px; color: #cfcfd3; }
+.off-moves { display: flex; gap: 6px; }
+.off-send { display: flex; flex-direction: column; gap: 4px; }
+.off-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 700px) { .off-stats { grid-template-columns: repeat(4, 1fr); } }
+.off-stat { background: #141417; border: 1px solid #26262b; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.off-stat b { font-size: 20px; color: #fff; }
+.off-stat span { font-size: 12px; color: #a9a9ae; }
+.off-h { margin: 8px 0 0; font-size: 16px; font-weight: 600; color: #fff; }
+.off-lessons { display: grid; grid-template-columns: 1fr; gap: 6px; }
+@media (min-width: 900px) { .off-lessons { grid-template-columns: 1fr 1fr; } }
+.off-lesson { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; background: #141417; border: 1px solid #26262b; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.off-ok { color: #73c9a9; }
+.off-wait { color: #d4b36a; }
+.off-links { margin: 0; padding-inline-start: 20px; font-size: 13px; line-height: 24px; color: #d6d6da; }
+.off-team { display: grid; gap: 8px; }
+.off-member { background: #141417; border: 1px solid #26262b; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.off-log { display: flex; flex-direction: column; gap: 6px; }
+.off-log-row { display: grid; grid-template-columns: 56px 80px 1fr; gap: 8px; font-size: 13px; line-height: 22px; background: #141417; border-radius: 8px; padding: 8px 10px; }
+@media (max-width: 480px) { .off-log-row { grid-template-columns: 1fr; gap: 0; } }
+.off-foot { text-align: center; }
+
+.off-head { display: flex; align-items: center; gap: 12px; }
+.off-logo { width: 56px; height: 56px; border-radius: 12px; flex: none; }
+
+</style>
+</head><body>
+<div class="off-root" dir="rtl">
+<header class="off-head"><img class="off-logo" src="icon-192.png" alt="شعار برمجاوي" width="56" height="56">
+<div><h1>مكتب <span class="off-accent">برمجاوي</span></h1><p class="off-small">لوحة شغل ومتابعة القناة بالكامل.</p></div></header>
+<p class="off-honest">دي لوحة متابعة بسيطة. الحالة هنا لقطة وقت ما الصفحة اتنزلت، مش بتتحدث لوحدها. تحريك الكروت واللي بتضيفه بيتحفظ على جهازك بس.</p>
+<nav class="off-tabs" id="tabs"></nav>
+<div id="view"></div>
+<p class="off-small off-foot">الحالة كما هي يوم الجمعة ٢٧ نوفمبر ٢٠٢٦.</p>
+</div>
+<script>
+const COLS=[{id:'new',label:'مهام جديدة'},{id:'doing',label:'شغال دلوقتي'},{id:'review',label:'في المراجعة'},{id:'done',label:'خلصت'}];
+const SEED=[
+    { id: 's1', title: 'إضافة لينك اليوتيوب في بايو انستا', tag: 'انستجرام', who: 'صاحب القناة', col: 'done', note: 'صاحب القناة ضافه بنفسه الساعة ٣:٠٧ م' },
+    { id: 's2', title: 'الدفعة الجاية: الدروس ١١ وما بعدها', tag: 'إنتاج', who: 'المدير', col: 'new', note: 'مخطط لها يوم ١٤ ديسمبر' },
+    { id: 's3', title: 'متابعة شروط الربح من القناة', tag: 'ربح', who: 'المدير', col: 'doing', note: 'فحص أسبوعي، أقرب واحد حوالي ٣ ديسمبر. مفيش أرقام مشتركين أو مشاهدات متسجلة لسه' },
+    { id: 's4', title: 'نشر ريلز انستا (الدروس ٢ إلى ١٠) في معادها', tag: 'انستجرام', who: 'شغال النشر', col: 'doing', note: 'أحد وثلاثاء وخميس ٨ مساءً. أول واحد: الدرس ٢ الأحد ٢٩ نوفمبر' },
+    { id: 's5', title: 'دروس ٢ إلى ١٠ مجدولة على يوتيوب', tag: 'يوتيوب', who: 'المدير', col: 'review', note: 'بتنزل لوحدها. المراجعة بتكون لما كل درس ينزل' },
+    { id: 's6', title: 'الدرس ١ منشور على يوتيوب', tag: 'يوتيوب', who: 'المدير', col: 'done' },
+    { id: 's7', title: 'الدرس ١ منشور على انستا بالكابشن النهائي', tag: 'انستجرام', who: 'المدير', col: 'done' },
+    { id: 's8', title: 'حساب @brmagawy تحول لحساب Creator', tag: 'انستجرام', who: 'المدير', col: 'done' },
+    { id: 's9', title: 'لينك انستا اتضاف في قناة اليوتيوب', tag: 'يوتيوب', who: 'المدير', col: 'done' },
+    { id: 's10', title: 'هاشتاجات موحدة على الدروس ١ إلى ١٠', tag: 'يوتيوب', who: 'المدير', col: 'done' },
+];
+const LESSONS=[
+    { n: 1, date: 'الخميس ٢٦ نوفمبر', yt: 'منشور', ig: 'منشور' },
+    { n: 2, date: 'الأحد ٢٩ نوفمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 3, date: 'الثلاثاء ١ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 4, date: 'الخميس ٣ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 5, date: 'الأحد ٦ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 6, date: 'الثلاثاء ٨ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 7, date: 'الخميس ١٠ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 8, date: 'الأحد ١٣ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 9, date: 'الثلاثاء ١٥ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+    { n: 10, date: 'الخميس ١٧ ديسمبر', yt: 'مجدول', ig: 'مستني معاده' },
+];
+const LOG=[
+    { t: '٢:٣٠ م', who: 'المدير', msg: 'الهاشتاجات الموحدة اتأكدت على الدروس ١ إلى ١٠.' },
+    { t: '٢:٣٧ م', who: 'المدير', msg: 'الحساب بقى Creator. انستا ويب مفيهوش جدولة.' },
+    { t: '٢:٣٨ م', who: 'المدير', msg: 'شغال النشر استلم مهمة ريلز انستا في معاد يوتيوب بالظبط.' },
+    { t: '٢:٤٢ م', who: 'المدير', msg: 'لينك انستا اتضاف في قناة اليوتيوب.' },
+    { t: '٣:٠٧ م', who: 'صاحب القناة', msg: 'ضاف لينك اليوتيوب في بايو انستا بنفسه.' },
+    { t: '٣:٠٨ م', who: 'المدير', msg: 'لوحة المكتب اتحدثت. هتتحدث بعد كل نشر أو تغيير.' },
+];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let tab='board',tag='شغل عام',draft='';
+const TABS=[['board','اللوحة'],['channel','القناة'],['room','الفريق']];
+function board(){
+ const added=load('office.added.v1',[]),moves=load('office.moves.v1',{});
+ const all=[...SEED,...added].map(t=>({...t,col:moves[t.id]||t.col}));
+ let h='<div class="off-add"><input class="off-input" id="txt" value="'+esc(draft)+'" placeholder="مهمة جديدة..."><select class="off-input off-select" id="tag">'+
+ ['شغل عام','يوتيوب','انستجرام','إنتاج','تصميم','ربح'].map(x=>'<option'+(x===tag?' selected':'')+'>'+x+'</option>').join('')+
+ '</select><button type="button" class="off-btn off-btn-accent" id="add">+ أضف</button></div><div class="off-board">';
+ for(const c of COLS){const items=all.filter(t=>t.col===c.id);
+  h+='<section class="off-col"><h3>'+c.label+' <span class="off-count">'+items.length+'</span></h3>'+(items.length?'':'<p class="off-small">فاضي</p>');
+  for(const t of items){h+='<article class="off-card"><div class="off-card-title">'+esc(t.title)+'</div><div class="off-meta"><span class="off-tag">'+esc(t.tag)+'</span><span class="off-small">'+esc(t.who)+'</span></div>'+(t.note?'<div class="off-small">'+esc(t.note)+'</div>':'')+'<div class="off-moves">'+(c.id!=='new'?'<button type="button" class="off-btn" data-m="-1" data-id="'+t.id+'">رجّع</button>':'')+(c.id!=='done'?'<button type="button" class="off-btn" data-m="1" data-id="'+t.id+'">قدّم</button>':'')+'</div></article>'}
+  h+='</section>'}
+ h+='</div>';
+ setTimeout(()=>{
+  $('#txt').oninput=e=>draft=e.target.value;$('#tag').onchange=e=>tag=e.target.value;
+  const add=()=>{const title=draft.trim();if(!title)return;save('office.added.v1',[...added,{id:'u'+Date.now(),title,tag,who:'صاحب القناة',col:'new'}]);draft='';render()};
+  $('#add').onclick=add;$('#txt').onkeydown=e=>{if(e.key==='Enter')add()};
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const t=all.find(x=>x.id===b.dataset.id);const i=COLS.findIndex(c=>c.id===t.col)+Number(b.dataset.m);if(i<0||i>=COLS.length)return;moves[t.id]=COLS[i].id;save('office.moves.v1',moves);render()});
+ });
+ return h}
+function channel(){
+ return '<div class="off-stats"><div class="off-stat"><b>١٠</b><span>دروس جاهزة</span></div><div class="off-stat"><b>١</b><span>منشور على الاتنين</span></div><div class="off-stat"><b>٩</b><span>مجدولين</span></div><div class="off-stat"><b>١٤ ديسمبر</b><span>الدفعة الجاية</span></div></div>'+
+ '<h3 class="off-h">الجدول</h3><p class="off-small">أحد وثلاثاء وخميس الساعة ٨ مساءً بتوقيت القاهرة.</p><div class="off-lessons">'+
+ LESSONS.map(l=>'<div class="off-lesson"><b>الدرس '+l.n+'</b><span>'+l.date+'</span><span class="'+(l.yt==='منشور'?'off-ok':'off-wait')+'">يوتيوب: '+l.yt+'</span><span class="'+(l.ig==='منشور'?'off-ok':'off-wait')+'">انستا: '+l.ig+'</span></div>').join('')+'</div>'+
+ '<h3 class="off-h">الدفعة الجاية</h3><p class="off-small">الدروس ١١ وما بعدها مخطط لها يوم ١٤ ديسمبر. لسه ماتعملتش.</p>'+
+ '<h3 class="off-h">الربح</h3><p class="off-small">حسب صفحة مساعدة يوتيوب: ١٠٠٠ مشترك مع ٤٠٠٠ ساعة مشاهدة عامة في آخر ١٢ شهر، أو ١٠٠٠ مشترك مع ١٠ مليون مشاهدة Shorts في آخر ٩٠ يوم. الشروط ممكن تتغير ولها شروط بلد.</p><p class="off-small"><a href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noreferrer">مصدر الشروط: مساعدة يوتيوب</a></p>'+
+ '<h3 class="off-h">اللينكات</h3><ul class="off-links"><li>انستا: <bdi>@brmagawy</bdi> (Creator، التعليم)</li><li>انستا على يوتيوب: اتضاف</li><li>يوتيوب على انستا: اتضاف</li></ul>'}
+function room(){
+ return '<h3 class="off-h">الفريق</h3><div class="off-team"><div class="off-member"><b>المدير</b><span class="off-small">بيوزع الشغل ويراجع.</span></div><div class="off-member"><b>شغال النشر</b><span class="off-small">بينشر ريلز انستا ويتابع جدول يوتيوب. شغال لحد ١٧ ديسمبر.</span></div></div><h3 class="off-h">آخر اللي حصل</h3><div class="off-log">'+
+ LOG.map(l=>'<div class="off-log-row"><span class="off-small">'+l.t+'</span><b>'+l.who+'</b><span>'+l.msg+'</span></div>').join('')+'</div>'}
+function render(){
+ $('#tabs').innerHTML=TABS.map(([id,l])=>'<button type="button" class="'+(tab===id?'is-on':'')+'" data-t="'+id+'">'+l+'</button>').join('');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+ $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():room()}
+render();
+</script></body></html>
