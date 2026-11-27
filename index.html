@@ -115,14 +115,14 @@ const sumText=all=>'لوحة مكتب برمجاوي:\n'+COLS.map(c=>{const it=a
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const SB='https://rfuuygtgdjeamglvaifs.supabase.co',SK='sb_publishable_RyCFJ9Lfo5bEPQKrBTd1IA_wh-Yqdk-',BK='office-c67fd4e55db47e85edb2443750b5dbe246a4';
+const SB='https://bsonbjdbfbvkberzmuqu.supabase.co',SK='sb_publishable_EADCNYJj-JTWAvoWASQK_w_vW002xj7',BK='office-c67fd4e55db47e85edb2443750b5dbe246a4';
 const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok?r.json().catch(()=>null):Promise.reject(r.status));
 const setSync=t=>{const e=document.getElementById('sync');if(e)e.textContent=t};
 let pushT=null,pending=false;
 function push(){pending=true;clearTimeout(pushT);pushT=setTimeout(()=>{const added=load('office.added.v1',[]),moves=load('office.moves.v1',{});const all=[...SEED,...added].map(t=>({...t,col:moves[t.id]||t.col}));const at=new Date().toISOString();try{localStorage.setItem('office.at',at)}catch(e){}
  rpc('set_board',{p_key:BK,p_state:{added,moves,at,summary:sumText(all)}}).then(()=>{pending=false;setSync('متزامن مع كينج ✓')}).catch(()=>setSync('مش متزامن، هيحاول تاني'))},400)}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k.indexOf('office.')===0&&k!=='office.at')push()};
-function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{setSync('متزامن مع كينج ✓');if(!st||!st.at)return;const mine=load('office.at','');if(st.at>mine){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.at',st.at)}catch(e){}render()}else if(mine>st.at){push()}}).catch(()=>setSync('مش متزامن، هيحاول تاني'))}
+function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{setSync('متزامن مع كينج ✓');if(!st||!st.at){if(load('office.added.v1',[]).length||Object.keys(load('office.moves.v1',{})).length)push();return}const mine=load('office.at','');if(st.at>mine){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.at',st.at)}catch(e){}render()}else if(mine>st.at){push()}}).catch(()=>setSync('مش متزامن، هيحاول تاني'))}
 
 let tab='board',tag='شغل عام',draft='';
 const TABS=[['board','اللوحة'],['channel','القناة'],['room','الفريق']];
