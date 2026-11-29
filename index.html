@@ -77,6 +77,7 @@ a.off-btn{display:inline-flex;align-items:center;justify-content:center;text-dec
 <p class="off-small" id="sync">بيتزامن...</p>
 <nav class="off-tabs" id="tabs"></nav>
 <div id="view"></div>
+<section class="off-card" id="gem" style="margin-top:14px"><div class="off-card-title">اسأل Gemini</div><textarea class="off-input" id="gq" rows="3" style="width:100%" placeholder="اكتب سؤالك..."></textarea><button type="button" class="off-btn off-btn-accent" id="gb">اسأل</button><div id="ga" style="white-space:pre-wrap;margin-top:8px"></div></section>
 </div>
 <script>
 const COLS=[{id:'new',label:'مهام جديدة'},{id:'doing',label:'شغال دلوقتي'},{id:'review',label:'في المراجعة'},{id:'done',label:'خلصت'}];
@@ -177,4 +178,4 @@ render();pull();setInterval(function(){if(!document.hidden)pull()},60000);docume
 if(ctx.state==='suspended')ctx.resume();var t=ctx.currentTime;
 function tone(type,f0,f1,peak,dur){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.7);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+0.02)}
 tone('sine',880,560,0.8,0.14);tone('triangle',1320,840,0.5,0.12);tone('square',1800,1200,0.18,0.04)}catch(x){}},true)})();
-</script></body></html>
+</script><script>(function(){var b=document.getElementById('gb');b.onclick=function(){var q=document.getElementById('gq').value.trim(),a=document.getElementById('ga');if(!q)return;b.disabled=true;a.textContent='بيفكر...';fetch(SB+'/functions/v1/rapid-processor',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({prompt:q})}).then(function(r){return r.json()}).then(function(j){a.textContent=j.text||j.error||'مفيش رد'}).catch(function(){a.textContent='الاتصال فشل. اتأكد إن الفنكشن اترفعت.'}).then(function(){b.disabled=false})}})();</script></body></html>
