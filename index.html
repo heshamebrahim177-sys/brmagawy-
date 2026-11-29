@@ -138,7 +138,7 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k.
 function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{if(st&&st.last)LAST=st.last;renderSync(true);if(!st||!st.at){if(load('office.added.v1',[]).length||Object.keys(load('office.moves.v1',{})).length)push();return}const mine=load('office.at','');if(st.at>mine){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.deleted.v1',JSON.stringify(st.deleted||[]));localStorage.setItem('office.edits.v1',JSON.stringify(st.edits||{}));localStorage.setItem('office.at',st.at)}catch(e){}render()}else if(mine>st.at){push()}}).catch(()=>renderSync(false))}
 
 let tab='board',tag='شغل عام',draft='';
-const TABS=[['board','اللوحة'],['channel','القناة'],['room','الفريق']];
+const TABS=[['board','اللوحة'],['channel','القناة'],['room','الفريق'],['gemini','جيمي']];
 function board(){
  const added=load('office.added.v1',[]),moves=load('office.moves.v1',{}),del=load('office.deleted.v1',[]);
  const all=[...SEED,...added].filter(t=>!del.includes(t.id)).map(t=>({...t,t0:t.title,title:ev('t:'+t.id,t.title),col:moves[t.id]||t.col}));
@@ -166,8 +166,9 @@ function channel(){
  '<h3 class="off-h">الجدول</h3><p class="off-small">'+ET('intro',INTRO)+'</p><div class="off-lessons">'+
  LESSONS.map(l=>{const yt=ev('l'+l.n+'y',l.yt),ig=ev('l'+l.n+'i',l.ig);return '<div class="off-lesson"><b>الدرس '+l.n+'</b><span>'+ET('l'+l.n+'d',l.date)+'</span><span class="'+(yt==='منشور'?'off-ok':'off-wait')+'">يوتيوب: '+ET('l'+l.n+'y',l.yt)+'</span><span class="'+(ig==='منشور'?'off-ok':'off-wait')+'">انستا: '+ET('l'+l.n+'i',l.ig)+'</span></div>'}).join('')+'</div>'}
 const TEAM=[['المدير','بيوزع الشغل ويراجع.'],['شغال النشر','بينشر ريلز انستا ويتابع جدول يوتيوب.'],['جيمي (Gemini)','زميل ذكاء اصطناعي مجاني. بيشوف كروت اللوحة، تديله مهام، وبيضيف كروت وتعليقات عليها.']];
+function gemTab(){return '<h3 class="off-h">جيمي (Gemini)</h3><div class="off-card" id="gem"><div id="glog" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">'+gemLog()+'</div><textarea class="off-input" id="gq" rows="3" style="width:100%" placeholder="اسأل Gemini أو اديله مهمة..."></textarea><button type="button" class="off-btn off-btn-accent" id="gb">ابعت لـ Gemini</button></div>'}
 function room(){
- return '<h3 class="off-h">الفريق</h3><div class="off-team">'+TEAM.map((m,i)=>'<div class="off-member"><b>'+ET('m'+i+'n',m[0])+'</b><span class="off-small">'+ET('m'+i+'d',m[1])+'</span></div>').join('')+'</div><h3 class="off-h">Gemini في الفريق</h3><div class="off-card" id="gem"><div id="glog" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">'+gemLog()+'</div><textarea class="off-input" id="gq" rows="3" style="width:100%" placeholder="اسأل Gemini أو اديله مهمة..."></textarea><button type="button" class="off-btn off-btn-accent" id="gb">ابعت لـ Gemini</button></div><h3 class="off-h">آخر اللي حصل</h3><div class="off-log">'+
+ return '<h3 class="off-h">الفريق</h3><div class="off-team">'+TEAM.map((m,i)=>'<div class="off-member"><b>'+ET('m'+i+'n',m[0])+'</b><span class="off-small">'+ET('m'+i+'d',m[1])+'</span>'+'</div>').join('')+'</div><h3 class="off-h">آخر اللي حصل</h3><div class="off-log">'+
  LOG.map((l,i)=>ev('x'+i,'')?'':'<div class="off-log-row"><span class="off-small">'+ET('g'+i+'t',l.t)+'</span><b>'+ET('g'+i+'w',l.who)+'</b><span>'+ET('g'+i+'m',l.msg)+' <button type="button" class="off-pen" data-x="x'+i+'" aria-label="مسح">✕</button></span></div>').join('')+'</div>'}
 
 const GSB=SB+'/functions/v1/rapid-processor',GN={new:'جديدة',doing:'شغالة',review:'مراجعة',done:'خلصت'};
@@ -189,7 +190,7 @@ function gemBind(){const b=document.getElementById('gb');if(!b)return;b.onclick=
 function render(){
  $('#tabs').innerHTML=TABS.map(([id,l])=>'<button type="button" class="'+(tab===id?'is-on':'')+'" data-t="'+id+'">'+l+'</button>').join('');
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
- $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():room();$('#honest').innerHTML=ET('honest',HONEST);gemBind();
+ $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():tab==='gemini'?gemTab():room();$('#honest').innerHTML=ET('honest',HONEST);gemBind();
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e,e=load('office.edits.v1',{});const v=prompt('عدّل النص (سيبه فاضي علشان يرجع للأصلي)',k in e?e[k]:b.dataset.d);if(v===null)return;if(v.trim()==='')delete e[k];else e[k]=v;save('office.edits.v1',e);render()});
  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('تمسح السطر ده؟'))return;const e=load('office.edits.v1',{});e[b.dataset.x]='1';save('office.edits.v1',e);render()})}
 render();pull();setInterval(function(){if(!document.hidden)pull()},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
