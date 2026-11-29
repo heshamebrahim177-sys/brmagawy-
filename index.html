@@ -77,7 +77,6 @@ a.off-btn{display:inline-flex;align-items:center;justify-content:center;text-dec
 <p class="off-small" id="sync">بيتزامن...</p>
 <nav class="off-tabs" id="tabs"></nav>
 <div id="view"></div>
-<section class="off-card" id="gem" style="margin-top:14px"><div class="off-card-title">اسأل Gemini</div><textarea class="off-input" id="gq" rows="3" style="width:100%" placeholder="اكتب سؤالك..."></textarea><button type="button" class="off-btn off-btn-accent" id="gb">اسأل</button><div id="ga" style="white-space:pre-wrap;margin-top:8px"></div></section>
 </div>
 <script>
 const COLS=[{id:'new',label:'مهام جديدة'},{id:'doing',label:'شغال دلوقتي'},{id:'review',label:'في المراجعة'},{id:'done',label:'خلصت'}];
@@ -129,11 +128,14 @@ const setSync=t=>{const e=document.getElementById('sync');if(e)e.textContent=t};
 const ev=(k,d)=>{const e=load('office.edits.v1',{});return k in e?e[k]:d};
 const pen=(k,d)=>'<button type="button" class="off-pen" data-e="'+k+'" data-d="'+esc(d)+'" aria-label="تعديل">✎</button>';
 const ET=(k,d)=>esc(ev(k,d))+pen(k,d);
+let LAST={},OKAT='',BAD=false,WHO='king';
+const hm=t=>t?new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):null;
+function renderSync(ok){if(ok){OKAT=new Date().toISOString();BAD=false}else BAD=true;const m=(n,k)=>n+': '+(hm(LAST[k])||'لسه ماكتبش');setSync((BAD?'✗ مش متزامن، آخر نجاح '+(hm(OKAT)||'لسه'):'✓ متزامن '+hm(OKAT))+' · '+m('كينج','king')+' · '+m('بيتو','beto')+' · '+m('جيمي','gemini'))}
 let pushT=null,pending=false;
-function push(){pending=true;clearTimeout(pushT);pushT=setTimeout(()=>{const added=load('office.added.v1',[]),moves=load('office.moves.v1',{}),del=load('office.deleted.v1',[]),edits=load('office.edits.v1',{});const all=[...SEED,...added].filter(t=>!del.includes(t.id)).map(t=>({...t,title:ev('t:'+t.id,t.title),col:moves[t.id]||t.col}));const at=new Date().toISOString();try{localStorage.setItem('office.at',at)}catch(e){}
- rpc('set_board',{p_key:BK,p_state:{added,moves,deleted:del,edits,at,summary:sumText(all)}}).then(()=>{pending=false;setSync('متزامن مع كينج ✓')}).catch(()=>setSync('مش متزامن، هيحاول تاني'))},400)}
+function push(){pending=true;clearTimeout(pushT);pushT=setTimeout(()=>{const added=load('office.added.v1',[]),moves=load('office.moves.v1',{}),del=load('office.deleted.v1',[]),edits=load('office.edits.v1',{});const all=[...SEED,...added].filter(t=>!del.includes(t.id)).map(t=>({...t,title:ev('t:'+t.id,t.title),col:moves[t.id]||t.col}));const at=new Date().toISOString();try{localStorage.setItem('office.at',at)}catch(e){}const who=WHO;WHO='king';LAST={...LAST,[who]:at};
+ rpc('set_board',{p_key:BK,p_state:{added,moves,deleted:del,edits,at,last:LAST,summary:sumText(all)}}).then(()=>{pending=false;renderSync(true)}).catch(()=>renderSync(false))},400)}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k.indexOf('office.')===0&&k!=='office.at')push()};
-function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{setSync('متزامن مع كينج ✓');if(!st||!st.at){if(load('office.added.v1',[]).length||Object.keys(load('office.moves.v1',{})).length)push();return}const mine=load('office.at','');if(st.at>mine){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.deleted.v1',JSON.stringify(st.deleted||[]));localStorage.setItem('office.edits.v1',JSON.stringify(st.edits||{}));localStorage.setItem('office.at',st.at)}catch(e){}render()}else if(mine>st.at){push()}}).catch(()=>setSync('مش متزامن، هيحاول تاني'))}
+function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{if(st&&st.last)LAST=st.last;renderSync(true);if(!st||!st.at){if(load('office.added.v1',[]).length||Object.keys(load('office.moves.v1',{})).length)push();return}const mine=load('office.at','');if(st.at>mine){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.deleted.v1',JSON.stringify(st.deleted||[]));localStorage.setItem('office.edits.v1',JSON.stringify(st.edits||{}));localStorage.setItem('office.at',st.at)}catch(e){}render()}else if(mine>st.at){push()}}).catch(()=>renderSync(false))}
 
 let tab='board',tag='شغل عام',draft='';
 const TABS=[['board','اللوحة'],['channel','القناة'],['room','الفريق']];
@@ -145,7 +147,7 @@ function board(){
  '</select><button type="button" class="off-btn off-btn-accent" id="add">+ أضف</button></div><div class="off-wa-row"><a class="off-btn off-btn-accent off-wa" target="_blank" rel="noopener" href="'+WA+encodeURIComponent(sumText(all))+'">ابعت اللوحة لكينج</a></div><div class="off-board">';
  for(const c of COLS){const items=all.filter(t=>t.col===c.id);
   h+='<section class="off-col"><h3>'+c.label+' <span class="off-count">'+items.length+'</span></h3><button type="button" class="off-btn off-btn-accent off-addcol" data-addcol="'+c.id+'">+ كارت جديد</button>'+(items.length?'':'<p class="off-small">فاضي</p>');
-  for(const t of items){h+='<article class="off-card"><div class="off-card-title">'+esc(t.title)+pen('t:'+t.id,t.t0)+'</div><div class="off-meta"><span class="off-tag">'+esc(t.tag)+'</span><span class="off-small">'+esc(t.who)+'</span></div>'+(t.note?'<div class="off-small">'+ET('n:'+t.id,t.note)+'</div>':'')+'<div class="off-moves">'+(c.id!=='new'?'<button type="button" class="off-btn" data-m="-1" data-id="'+t.id+'">رجّع</button>':'')+(c.id!=='done'?'<button type="button" class="off-btn" data-m="1" data-id="'+t.id+'">قدّم</button>':'')+(String(t.id).startsWith('u')?'<a class="off-btn off-wa" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('مهمة جديدة من المكتب: '+t.title+' ['+t.tag+']')+'">ابعت المهمة</a>':'')+'<button type="button" class="off-btn off-del" data-del="'+t.id+'">مسح</button></div></article>'}
+  for(const t of items){h+='<article class="off-card"><div class="off-card-title">'+esc(t.title)+pen('t:'+t.id,t.t0)+'</div><div class="off-meta"><span class="off-tag">'+esc(t.tag)+'</span><span class="off-small">'+esc(t.who)+'</span></div>'+((t.note||ev('n:'+t.id,''))?'<div class="off-small">'+ET('n:'+t.id,t.note||'')+'</div>':'')+'<div class="off-moves">'+(c.id!=='new'?'<button type="button" class="off-btn" data-m="-1" data-id="'+t.id+'">رجّع</button>':'')+(c.id!=='done'?'<button type="button" class="off-btn" data-m="1" data-id="'+t.id+'">قدّم</button>':'')+(String(t.id).startsWith('u')?'<a class="off-btn off-wa" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('مهمة جديدة من المكتب: '+t.title+' ['+t.tag+']')+'">ابعت المهمة</a>':'')+'<button type="button" class="off-btn off-del" data-del="'+t.id+'">مسح</button></div></article>'}
   h+='</section>'}
  h+='</div>';
  setTimeout(()=>{
@@ -163,14 +165,31 @@ function channel(){
  return '<div class="off-stats">'+STATS.map((x,i)=>'<div class="off-stat"><b>'+ET('st'+i+'b',x[0])+'</b><span>'+ET('st'+i+'s',x[1])+'</span></div>').join('')+'</div>'+
  '<h3 class="off-h">الجدول</h3><p class="off-small">'+ET('intro',INTRO)+'</p><div class="off-lessons">'+
  LESSONS.map(l=>{const yt=ev('l'+l.n+'y',l.yt),ig=ev('l'+l.n+'i',l.ig);return '<div class="off-lesson"><b>الدرس '+l.n+'</b><span>'+ET('l'+l.n+'d',l.date)+'</span><span class="'+(yt==='منشور'?'off-ok':'off-wait')+'">يوتيوب: '+ET('l'+l.n+'y',l.yt)+'</span><span class="'+(ig==='منشور'?'off-ok':'off-wait')+'">انستا: '+ET('l'+l.n+'i',l.ig)+'</span></div>'}).join('')+'</div>'}
-const TEAM=[['المدير','بيوزع الشغل ويراجع.'],['شغال النشر','بينشر ريلز انستا ويتابع جدول يوتيوب.']];
+const TEAM=[['المدير','بيوزع الشغل ويراجع.'],['شغال النشر','بينشر ريلز انستا ويتابع جدول يوتيوب.'],['جيمي (Gemini)','زميل ذكاء اصطناعي مجاني. بيشوف كروت اللوحة، تديله مهام، وبيضيف كروت وتعليقات عليها.']];
 function room(){
- return '<h3 class="off-h">الفريق</h3><div class="off-team">'+TEAM.map((m,i)=>'<div class="off-member"><b>'+ET('m'+i+'n',m[0])+'</b><span class="off-small">'+ET('m'+i+'d',m[1])+'</span></div>').join('')+'</div><h3 class="off-h">آخر اللي حصل</h3><div class="off-log">'+
+ return '<h3 class="off-h">الفريق</h3><div class="off-team">'+TEAM.map((m,i)=>'<div class="off-member"><b>'+ET('m'+i+'n',m[0])+'</b><span class="off-small">'+ET('m'+i+'d',m[1])+'</span></div>').join('')+'</div><h3 class="off-h">Gemini في الفريق</h3><div class="off-card" id="gem"><div id="glog" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">'+gemLog()+'</div><textarea class="off-input" id="gq" rows="3" style="width:100%" placeholder="اسأل Gemini أو اديله مهمة..."></textarea><button type="button" class="off-btn off-btn-accent" id="gb">ابعت لـ Gemini</button></div><h3 class="off-h">آخر اللي حصل</h3><div class="off-log">'+
  LOG.map((l,i)=>ev('x'+i,'')?'':'<div class="off-log-row"><span class="off-small">'+ET('g'+i+'t',l.t)+'</span><b>'+ET('g'+i+'w',l.who)+'</b><span>'+ET('g'+i+'m',l.msg)+' <button type="button" class="off-pen" data-x="x'+i+'" aria-label="مسح">✕</button></span></div>').join('')+'</div>'}
+
+const GSB=SB+'/functions/v1/rapid-processor',GN={new:'جديدة',doing:'شغالة',review:'مراجعة',done:'خلصت'};
+const gHist=()=>{try{return JSON.parse(localStorage.getItem('gem.hist'))||[]}catch(e){return[]}};
+const gSave=h=>{try{localStorage.setItem('gem.hist',JSON.stringify(h.slice(-20)))}catch(e){}};
+function gemLog(){const h=gHist();return h.length?h.map(m=>'<div class="off-small" style="white-space:pre-wrap"><b>'+(m.r==='u'?'إنت':'Gemini')+':</b> '+esc(m.t)+'</div>').join(''):'<div class="off-small">لسه مفيش كلام. اكتب مهمة أو سؤال.</div>'}
+function gemCtx(){const added=load('office.added.v1',[]),moves=load('office.moves.v1',{}),del=load('office.deleted.v1',[]);return [...SEED,...added].filter(t=>!del.includes(t.id)).map(t=>'- id='+t.id+' ['+GN[moves[t.id]||t.col]+'] '+ev('t:'+t.id,t.title)+' (من '+t.who+')'+((ev('n:'+t.id,t.note||''))?' ملاحظة: '+ev('n:'+t.id,t.note||''):'')).join('\n')||'(اللوحة فاضية)'}
+const gWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function gCall(prompt){let last='';for(let n=1;n<=3;n++){try{const r=await fetch(GSB,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({prompt})});const j=await r.json();if(j.text)return j.text;last=String(j.error||'')}catch(e){last='net'}if(n<3)await gWait(4000*n)}
+throw new Error(/demand|high|spikes/i.test(last)?'Gemini مشغول دلوقتي (ضغط مؤقت من جوجل). جرب كمان دقيقة.':'Gemini مش متاح دلوقتي. جرب بعد شوية.')}
+async function gAsk(q){const h=gHist();const prompt='إنت Gemini، زميل في فريق مكتب برمجاوي مع المدير وشغال النشر. رد بالمصري وباختصار.\nدي لوحة المكتب الحالية:\n'+gemCtx()+'\n\nالكلام السابق:\n'+h.slice(-6).map(m=>(m.r==='u'?'صاحب القناة: ':'Gemini: ')+m.t).join('\n')+'\n\nطلب صاحب القناة: '+q+'\n\nرد بـ JSON بس بالشكل {"reply":"ردك","cards":[{"title":"","note":"","col":"new"}],"comments":[{"id":"id الكارت","text":"تعليقك"}]}. cards و comments اختياريين، ضيفهم بس لو الطلب محتاج، وحد أقصى 5 كروت.';const raw=await gCall(prompt);let o=null;try{const a=raw.indexOf('{'),b=raw.lastIndexOf('}');o=JSON.parse(raw.slice(a,b+1))}catch(e){}
+if(!o||typeof o.reply!=='string')o={reply:raw};let extra='';
+const cards=(Array.isArray(o.cards)?o.cards:[]).slice(0,5).filter(c=>c&&c.title).map((c,i)=>({id:'u'+Date.now()+i,title:String(c.title).slice(0,120),tag:'Gemini',who:'Gemini',col:['new','doing','review'].includes(c.col)?c.col:'new',note:String(c.note||'').slice(0,300)||undefined}));
+if(cards.length){WHO='gemini';save('office.added.v1',[...load('office.added.v1',[]),...cards]);extra+='\n(ضفت '+cards.length+' كارت على اللوحة)'}
+const cm=(Array.isArray(o.comments)?o.comments:[]).slice(0,5).filter(c=>c&&c.id&&c.text);
+if(cm.length){const e=load('office.edits.v1',{});let n=0;const known=[...SEED,...load('office.added.v1',[])].map(t=>t.id);for(const c of cm){if(!known.includes(c.id))continue;const old=ev('n:'+c.id,(([...SEED,...load('office.added.v1',[])].find(t=>t.id===c.id)||{}).note)||'');e['n:'+c.id]=(old?old+' | ':'')+'Gemini: '+String(c.text).slice(0,200);n++}if(n){WHO='gemini';save('office.edits.v1',e);extra+='\n(علقت على '+n+' كارت)'}}
+return o.reply.slice(0,2000)+extra}
+function gemBind(){const b=document.getElementById('gb');if(!b)return;b.onclick=async()=>{const ta=document.getElementById('gq'),q=ta.value.trim();if(!q)return;b.disabled=true;b.textContent='بيفكر...';const h=gHist();h.push({r:'u',t:q});gSave(h);let t;try{t=await gAsk(q)}catch(e){t=e.message}const h2=gHist();h2.push({r:'g',t});gSave(h2);render()}}
 function render(){
  $('#tabs').innerHTML=TABS.map(([id,l])=>'<button type="button" class="'+(tab===id?'is-on':'')+'" data-t="'+id+'">'+l+'</button>').join('');
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
- $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():room();$('#honest').innerHTML=ET('honest',HONEST);
+ $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():room();$('#honest').innerHTML=ET('honest',HONEST);gemBind();
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e,e=load('office.edits.v1',{});const v=prompt('عدّل النص (سيبه فاضي علشان يرجع للأصلي)',k in e?e[k]:b.dataset.d);if(v===null)return;if(v.trim()==='')delete e[k];else e[k]=v;save('office.edits.v1',e);render()});
  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('تمسح السطر ده؟'))return;const e=load('office.edits.v1',{});e[b.dataset.x]='1';save('office.edits.v1',e);render()})}
 render();pull();setInterval(function(){if(!document.hidden)pull()},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
@@ -178,4 +197,4 @@ render();pull();setInterval(function(){if(!document.hidden)pull()},60000);docume
 if(ctx.state==='suspended')ctx.resume();var t=ctx.currentTime;
 function tone(type,f0,f1,peak,dur){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.7);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+0.02)}
 tone('sine',880,560,0.8,0.14);tone('triangle',1320,840,0.5,0.12);tone('square',1800,1200,0.18,0.04)}catch(x){}},true)})();
-</script><script>(function(){var b=document.getElementById('gb');b.onclick=function(){var q=document.getElementById('gq').value.trim(),a=document.getElementById('ga');if(!q)return;b.disabled=true;a.textContent='بيفكر...';fetch(SB+'/functions/v1/rapid-processor',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({prompt:q})}).then(function(r){return r.json()}).then(function(j){a.textContent=j.text||j.error||'مفيش رد'}).catch(function(){a.textContent='الاتصال فشل. اتأكد إن الفنكشن اترفعت.'}).then(function(){b.disabled=false})}})();</script></body></html>
+</script></body></html>
