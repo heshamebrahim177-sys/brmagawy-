@@ -1,0 +1,3621 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<title>Hevo Arena — ملفات المشروع</title>
+<style>
+body{margin:0;background:#06070d;color:#e8f2ff;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+header{padding:26px 24px 14px;border-bottom:1px solid #1d2740}
+h1{margin:0;font-size:30px;color:#4ff0ff}
+.sub{color:#8fa3bd;margin-top:6px;font-size:15px}
+.wrap{display:flex;align-items:flex-start}
+nav{position:sticky;top:0;width:280px;max-height:100vh;overflow:auto;padding:14px;border-left:1px solid #1d2740;flex:0 0 280px}
+nav a{display:block;color:#9fb6d0;text-decoration:none;font-size:13px;padding:4px 6px;border-radius:6px;font-family:ui-monospace,monospace}
+nav a:hover{background:#101a2e;color:#4ff0ff}
+main{flex:1;padding:16px 22px;min-width:0}
+section{margin-bottom:26px;border:1px solid #17233a;border-radius:10px;overflow:hidden;background:#080c15}
+h2{margin:0;padding:10px 14px;background:#0d1524;font-size:15px;display:flex;gap:12px;align-items:center;font-family:ui-monospace,monospace;color:#bfe6ff}
+.ln{color:#5d7793;font-size:12px;font-weight:400}
+pre{margin:0;padding:14px;overflow:auto;font-size:12.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#d5e6f7;white-space:pre;direction:ltr;display:block;text-align:left}
+.copy,.dl{background:#12314a;border:1px solid #2b6f8f;color:#7fe9ff;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;margin-inline-start:auto}
+.copy:hover{background:#1a4a6b}
+.meta{color:#8fa3bd;padding:10px 14px;margin:0;font-size:13px}
+.dl{font-size:15px;padding:8px 16px;text-decoration:none;display:inline-block;margin:0 0 18px}
+</style>
+<header><h1>Hevo Arena — كل ملفات المشروع</h1>
+<div class="sub">اضغط "نسخ الكود" وانسخ أي سكربت على طول في جودو 4. تحميل المشروع كامل: <a class="dl" href="../godot-arena/hevo-arena-godot.zip">ZIP</a></div></header>
+<div class="wrap"><nav><a href="#dev/capture.gd">dev/capture.gd <span class="ln">95</span></a><a href="#dev/capture.gd.uid">dev/capture.gd.uid <span class="ln">2</span></a><a href="#dev/capture.tscn">dev/capture.tscn <span class="ln">7</span></a><a href="#dev/modeltest.gd">dev/modeltest.gd <span class="ln">31</span></a><a href="#dev/modeltest.tscn">dev/modeltest.tscn <span class="ln">7</span></a><a href="#dev/probe.gd">dev/probe.gd <span class="ln">30</span></a><a href="#dev/probe.tscn">dev/probe.tscn <span class="ln">7</span></a><a href="#dev/probe2.gd">dev/probe2.gd <span class="ln">15</span></a><a href="#dev/probe2.tscn">dev/probe2.tscn <span class="ln">7</span></a><a href="#project.godot">project.godot <span class="ln">124</span></a><a href="#scenes/arena.tscn">scenes/arena.tscn <span class="ln">7</span></a><a href="#scenes/bot.tscn">scenes/bot.tscn <span class="ln">25</span></a><a href="#scenes/game.tscn">scenes/game.tscn <span class="ln">7</span></a><a href="#scenes/hud.tscn">scenes/hud.tscn <span class="ln">7</span></a><a href="#scenes/main_menu.tscn">scenes/main_menu.tscn <span class="ln">7</span></a><a href="#scenes/pickup.tscn">scenes/pickup.tscn <span class="ln">16</span></a><a href="#scenes/player.tscn">scenes/player.tscn <span class="ln">36</span></a><a href="#scripts/actor.gd">scripts/actor.gd <span class="ln">101</span></a><a href="#scripts/actor.gd.uid">scripts/actor.gd.uid <span class="ln">2</span></a><a href="#scripts/arena.gd">scripts/arena.gd <span class="ln">381</span></a><a href="#scripts/arena.gd.uid">scripts/arena.gd.uid <span class="ln">2</span></a><a href="#scripts/bot.gd">scripts/bot.gd <span class="ln">277</span></a><a href="#scripts/bot.gd.uid">scripts/bot.gd.uid <span class="ln">2</span></a><a href="#scripts/character_model.gd">scripts/character_model.gd <span class="ln">259</span></a><a href="#scripts/character_model.gd.uid">scripts/character_model.gd.uid <span class="ln">2</span></a><a href="#scripts/fx.gd">scripts/fx.gd <span class="ln">191</span></a><a href="#scripts/fx.gd.uid">scripts/fx.gd.uid <span class="ln">2</span></a><a href="#scripts/game.gd">scripts/game.gd <span class="ln">204</span></a><a href="#scripts/game.gd.uid">scripts/game.gd.uid <span class="ln">2</span></a><a href="#scripts/hud.gd">scripts/hud.gd <span class="ln">485</span></a><a href="#scripts/hud.gd.uid">scripts/hud.gd.uid <span class="ln">2</span></a><a href="#scripts/main_menu.gd">scripts/main_menu.gd <span class="ln">265</span></a><a href="#scripts/main_menu.gd.uid">scripts/main_menu.gd.uid <span class="ln">2</span></a><a href="#scripts/pickup.gd">scripts/pickup.gd <span class="ln">132</span></a><a href="#scripts/pickup.gd.uid">scripts/pickup.gd.uid <span class="ln">2</span></a><a href="#scripts/player.gd">scripts/player.gd <span class="ln">214</span></a><a href="#scripts/player.gd.uid">scripts/player.gd.uid <span class="ln">2</span></a><a href="#scripts/rocket.gd">scripts/rocket.gd <span class="ln">111</span></a><a href="#scripts/rocket.gd.uid">scripts/rocket.gd.uid <span class="ln">2</span></a><a href="#scripts/sfx.gd">scripts/sfx.gd <span class="ln">139</span></a><a href="#scripts/sfx.gd.uid">scripts/sfx.gd.uid <span class="ln">2</span></a><a href="#scripts/ui_theme.gd">scripts/ui_theme.gd <span class="ln">92</span></a><a href="#scripts/ui_theme.gd.uid">scripts/ui_theme.gd.uid <span class="ln">2</span></a><a href="#scripts/weapon.gd">scripts/weapon.gd <span class="ln">214</span></a><a href="#scripts/weapon.gd.uid">scripts/weapon.gd.uid <span class="ln">2</span></a><a href="#scripts/weapon_db.gd">scripts/weapon_db.gd <span class="ln">111</span></a><a href="#scripts/weapon_db.gd.uid">scripts/weapon_db.gd.uid <span class="ln">2</span></a><a href="#fonts/NotoKufiArabic-Bold.ttf">fonts/NotoKufiArabic-Bold.ttf <span class="ln"></span></a><a href="#fonts/NotoSansArabic-Bold.ttf">fonts/NotoSansArabic-Bold.ttf <span class="ln"></span></a><a href="#fonts/NotoSansArabic-Regular.ttf">fonts/NotoSansArabic-Regular.ttf <span class="ln"></span></a></nav><main><section id="dev/capture.gd"><h2>dev/capture.gd <span class="ln">95 سطر</span><button class="copy" data-i="0">نسخ الكود</button></h2><pre><code id="c0">extends Node
+## سكريبت مساعد للتصوير (مش جزء من اللعب)
+##
+## بيشغّل الساحة أو القائمة وياخد صور PNG عشان نتأكد إن اللعبة شغالة بجد.
+## الاستخدام: godot --path . res://dev/capture.tscn -- --mode=game
+
+var _out := &quot;/downloads/shots&quot;
+var _mode := &quot;game&quot;
+
+
+func _ready() -&gt; void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with(&quot;--mode=&quot;):
+			_mode = a.split(&quot;=&quot;)[1]
+		if a.begins_with(&quot;--out=&quot;):
+			_out = a.split(&quot;=&quot;)[1]
+	DirAccess.make_dir_recursive_absolute(_out)
+	if _mode == &quot;menu&quot;:
+		add_child(load(&quot;res://scenes/main_menu.tscn&quot;).instantiate())
+		await _wait(2.0)
+		await _shot(&quot;01_menu&quot;)
+		get_tree().quit()
+		return
+	await _run_game()
+
+
+func _wait(seconds: float) -&gt; void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _shot(name: String) -&gt; void:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	var path := &quot;%s/%s.png&quot; % [_out, name]
+	img.save_png(path)
+	print(&quot;SHOT &quot;, path, &quot; &quot;, img.get_width(), &quot;x&quot;, img.get_height())
+
+
+func _run_game() -&gt; void:
+	var scene: PackedScene = load(&quot;res://scenes/game.tscn&quot;)
+	var game = scene.instantiate()
+	add_child(game)
+	await _wait(1.2)
+	await _shot(&quot;01_countdown&quot;)
+	await _wait(3.2)
+	await _shot(&quot;02_arena&quot;)
+	print(&quot;PLAYER POS &quot;, game.player.global_position, &quot; CAM POS &quot;, game.player.camera.global_position, &quot; SPRING LEN &quot;, game.player.spring.spring_length, &quot; MODEL CHILDREN &quot;, game.player.model.get_child_count())
+
+	var player = game.player
+	if player == null:
+		get_tree().quit()
+		return
+
+	for i in 4:
+		_aim_at_nearest(game, player)
+		player.weapon.try_fire()
+		await _wait(0.35)
+	await _shot(&quot;03_fight&quot;)
+
+	player.weapon.equip(&quot;rocket&quot;)
+	_aim_at_nearest(game, player)
+	player.weapon.try_fire()
+	await _wait(0.6)
+	await _shot(&quot;04_rocket&quot;)
+	await _wait(1.2)
+	await _shot(&quot;05_after&quot;)
+
+	var bot = game.bots[0]
+	if bot != null and is_instance_valid(bot):
+		player.global_position = bot.global_position + Vector3(0, 0.3, 4.0)
+		player.rotation.y = PI
+		_aim_at_nearest(game, player)
+		await _wait(0.8)
+		await _shot(&quot;06_close&quot;)
+
+	get_tree().quit()
+
+
+func _aim_at_nearest(game, player: Player) -&gt; void:
+	var best = null
+	var best_d := 1e9
+	for b in game.bots:
+		if b == null or not is_instance_valid(b) or not b.alive:
+			continue
+		var d: float = b.global_position.distance_to(player.global_position)
+		if d &lt; best_d:
+			best_d = d
+			best = b
+	if best == null:
+		return
+	var to: Vector3 = best.global_position - player.global_position
+	player.rotation.y = atan2(-to.x, -to.z)
+	player.pitch = atan2(to.y + 0.6, Vector2(to.x, to.z).length())
+	player.spring.rotation = Vector3(-player.pitch, PI, 0.0)
+</code></pre></section><section id="dev/capture.gd.uid"><h2>dev/capture.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="1">نسخ الكود</button></h2><pre><code id="c1">uid://b41q34443ha88
+</code></pre></section><section id="dev/capture.tscn"><h2>dev/capture.tscn <span class="ln">7 سطر</span><button class="copy" data-i="2">نسخ الكود</button></h2><pre><code id="c2">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://dev/capture.gd&quot; id=&quot;1_capture&quot;]
+
+[node name=&quot;Capture&quot; type=&quot;Node&quot;]
+script = ExtResource(&quot;1_capture&quot;)
+</code></pre></section><section id="dev/modeltest.gd"><h2>dev/modeltest.gd <span class="ln">31 سطر</span><button class="copy" data-i="3">نسخ الكود</button></h2><pre><code id="c3">extends Node3D
+
+func _ready() -&gt; void:
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.05, 0.06, 0.1)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.6, 0.7, 1.0)
+	env.ambient_light_energy = 1.2
+	we.environment = env
+	add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-40, -35, 0)
+	sun.light_energy = 1.4
+	add_child(sun)
+	var ps: PackedScene = load(&quot;res://scenes/player.tscn&quot;)
+	var p = ps.instantiate()
+	add_child(p)
+	p.global_position = Vector3.ZERO
+	var cam := Camera3D.new()
+	add_child(cam)
+	cam.global_position = Vector3(1.6, 1.6, 3.2)
+	cam.look_at(Vector3(0, 1.0, 0))
+	cam.current = true
+	await get_tree().create_timer(0.6).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(&quot;/downloads/shots/model_test.png&quot;)
+	print(&quot;MODELTEST model_children=&quot;, p.model.get_child_count(), &quot; visible=&quot;, p.model.visible, &quot; model_pos=&quot;, p.model.global_position)
+	get_tree().quit()
+</code></pre></section><section id="dev/modeltest.tscn"><h2>dev/modeltest.tscn <span class="ln">7 سطر</span><button class="copy" data-i="4">نسخ الكود</button></h2><pre><code id="c4">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://dev/modeltest.gd&quot; id=&quot;1_mt&quot;]
+
+[node name=&quot;ModelTest&quot; type=&quot;Node3D&quot;]
+script = ExtResource(&quot;1_mt&quot;)
+</code></pre></section><section id="dev/probe.gd"><h2>dev/probe.gd <span class="ln">30 سطر</span><button class="copy" data-i="5">نسخ الكود</button></h2><pre><code id="c5">extends Node
+## فحص سريع: بيتأكد إن البوتات بتتحرك وبتضرب والضرر شغال.
+
+func _ready() -&gt; void:
+	var scene: PackedScene = load(&quot;res://scenes/game.tscn&quot;)
+	var game = scene.instantiate()
+	add_child(game)
+	for i in 10:
+		await get_tree().create_timer(2.0).timeout
+		print(&quot;T=&quot;, (i + 1) * 2,
+			&quot; | player hp=&quot;, round(game.player.health), &quot; alive=&quot;, game.player.alive,
+			&quot; | kills=&quot;, game.player_kills, &quot;/&quot;, game.enemy_kills)
+		var line := &quot;&quot;
+		for b in game.bots:
+			line += &quot;[%s hp=%s alive=%s state=%s d=%.1f] &quot; % [b.actor_name, round(b.health), b.alive, b.state, b.global_position.distance_to(game.player.global_position)]
+		print(&quot;   &quot;, line)
+		var best = null
+		var bd := 1e9
+		for b in game.bots:
+			if b.alive and b.global_position.distance_to(game.player.global_position) &lt; bd:
+				bd = b.global_position.distance_to(game.player.global_position)
+				best = b
+		if best != null:
+			var to: Vector3 = best.global_position - game.player.global_position
+			game.player.rotation.y = atan2(-to.x, -to.z)
+			for k in 6:
+				game.player.weapon.try_fire()
+				await get_tree().create_timer(0.12).timeout
+	get_tree().quit()
+</code></pre></section><section id="dev/probe.tscn"><h2>dev/probe.tscn <span class="ln">7 سطر</span><button class="copy" data-i="6">نسخ الكود</button></h2><pre><code id="c6">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://dev/probe.gd&quot; id=&quot;1_probe&quot;]
+
+[node name=&quot;Probe&quot; type=&quot;Node&quot;]
+script = ExtResource(&quot;1_probe&quot;)
+</code></pre></section><section id="dev/probe2.gd"><h2>dev/probe2.gd <span class="ln">15 سطر</span><button class="copy" data-i="7">نسخ الكود</button></h2><pre><code id="c7">extends Node
+
+func _ready() -&gt; void:
+	var scene: PackedScene = load(&quot;res://scenes/game.tscn&quot;)
+	var game = scene.instantiate()
+	add_child(game)
+	await get_tree().create_timer(8.0).timeout
+	for b in game.bots:
+		print(b.actor_name, &quot; pos=&quot;, b.global_position.snapped(Vector3(0.01,0.01,0.01)),
+			&quot; vel=&quot;, b.velocity.snapped(Vector3(0.01,0.01,0.01)),
+			&quot; floor=&quot;, b.is_on_floor(), &quot; state=&quot;, b.state, &quot; unstick=&quot;, b._unstick,
+			&quot; roam_n=&quot;, b.roam_points.size(), &quot; can_move=&quot;, b.can_move, &quot; alive=&quot;, b.alive,
+			&quot; weapon=&quot;, b.weapon.weapon_id if b.weapon else &quot;none&quot;)
+	get_tree().quit()
+</code></pre></section><section id="dev/probe2.tscn"><h2>dev/probe2.tscn <span class="ln">7 سطر</span><button class="copy" data-i="8">نسخ الكود</button></h2><pre><code id="c8">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://dev/probe2.gd&quot; id=&quot;1_p2&quot;]
+
+[node name=&quot;Probe2&quot; type=&quot;Node&quot;]
+script = ExtResource(&quot;1_p2&quot;)
+</code></pre></section><section id="project.godot"><h2>project.godot <span class="ln">124 سطر</span><button class="copy" data-i="9">نسخ الكود</button></h2><pre><code id="c9">; إعدادات مشروع Hevo Arena
+; شغّله بـ F5 من محرر جودو 4
+
+config_version=5
+
+[application]
+
+config/name=&quot;Hevo Arena - ساحة هيفو&quot;
+config/description=&quot;لعبة أرينا ثالثة الشخصية: بوتات، ٤ أسلحة، ساحة نيون. كل الشغل بالكود.&quot;
+run/main_scene=&quot;res://scenes/main_menu.tscn&quot;
+config/features=PackedStringArray(&quot;4.2&quot;, &quot;GL Compatibility&quot;)
+
+[autoload]
+
+Sfx=&quot;*res://scripts/sfx.gd&quot;
+Fx=&quot;*res://scripts/fx.gd&quot;
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode=&quot;canvas_items&quot;
+window/stretch/aspect=&quot;expand&quot;
+
+[input]
+
+move_forward={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:87,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+move_back={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:83,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+move_left={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:65,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+move_right={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:68,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+jump={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:32,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+sprint={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:4194325,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+reload={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:82,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+fire={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventMouseButton,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;button_mask&quot;:0,&quot;position&quot;:Vector2(0, 0),&quot;global_position&quot;:Vector2(0, 0),&quot;factor&quot;:1.0,&quot;button_index&quot;:1,&quot;canceled&quot;:false,&quot;pressed&quot;:false,&quot;double_click&quot;:false,&quot;script&quot;:null)
+]
+}
+aim={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventMouseButton,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;button_mask&quot;:0,&quot;position&quot;:Vector2(0, 0),&quot;global_position&quot;:Vector2(0, 0),&quot;factor&quot;:1.0,&quot;button_index&quot;:2,&quot;canceled&quot;:false,&quot;pressed&quot;:false,&quot;double_click&quot;:false,&quot;script&quot;:null)
+]
+}
+weapon_1={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:49,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+weapon_2={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:50,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+weapon_3={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:51,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+weapon_4={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:52,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+weapon_next={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventMouseButton,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;button_mask&quot;:0,&quot;position&quot;:Vector2(0, 0),&quot;global_position&quot;:Vector2(0, 0),&quot;factor&quot;:1.0,&quot;button_index&quot;:5,&quot;canceled&quot;:false,&quot;pressed&quot;:false,&quot;double_click&quot;:false,&quot;script&quot;:null)
+]
+}
+weapon_prev={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventMouseButton,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;button_mask&quot;:0,&quot;position&quot;:Vector2(0, 0),&quot;global_position&quot;:Vector2(0, 0),&quot;factor&quot;:1.0,&quot;button_index&quot;:4,&quot;canceled&quot;:false,&quot;pressed&quot;:false,&quot;double_click&quot;:false,&quot;script&quot;:null)
+]
+}
+pause={
+&quot;deadzone&quot;: 0.2,
+&quot;events&quot;: [Object(InputEventKey,&quot;resource_local_to_scene&quot;:false,&quot;resource_name&quot;:&quot;&quot;,&quot;device&quot;:-1,&quot;window_id&quot;:0,&quot;alt_pressed&quot;:false,&quot;shift_pressed&quot;:false,&quot;ctrl_pressed&quot;:false,&quot;meta_pressed&quot;:false,&quot;pressed&quot;:false,&quot;keycode&quot;:0,&quot;physical_keycode&quot;:4194305,&quot;key_label&quot;:0,&quot;unicode&quot;:0,&quot;location&quot;:0,&quot;echo&quot;:false,&quot;script&quot;:null)
+]
+}
+
+[layer_names]
+
+3d_physics/layer_1=&quot;world&quot;
+3d_physics/layer_2=&quot;actors&quot;
+3d_physics/layer_3=&quot;pickups&quot;
+
+[physics]
+
+3d/default_gravity=24.0
+
+[rendering]
+
+renderer/rendering_method=&quot;gl_compatibility&quot;
+renderer/rendering_method.mobile=&quot;gl_compatibility&quot;
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.03, 0.04, 0.07, 1)
+</code></pre></section><section id="scenes/arena.tscn"><h2>scenes/arena.tscn <span class="ln">7 سطر</span><button class="copy" data-i="10">نسخ الكود</button></h2><pre><code id="c10">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/arena.gd&quot; id=&quot;1_arena&quot;]
+
+[node name=&quot;Arena&quot; type=&quot;Node3D&quot;]
+script = ExtResource(&quot;1_arena&quot;)
+</code></pre></section><section id="scenes/bot.tscn"><h2>scenes/bot.tscn <span class="ln">25 سطر</span><button class="copy" data-i="11">نسخ الكود</button></h2><pre><code id="c11">[gd_scene load_steps=5 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/bot.gd&quot; id=&quot;1_bot&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/character_model.gd&quot; id=&quot;2_model&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/weapon.gd&quot; id=&quot;3_weapon&quot;]
+
+[sub_resource type=&quot;CapsuleShape3D&quot; id=&quot;CapsuleShape3D_bot&quot;]
+radius = 0.4
+height = 1.8
+
+[node name=&quot;Bot&quot; type=&quot;CharacterBody3D&quot;]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource(&quot;1_bot&quot;)
+
+[node name=&quot;Collision&quot; type=&quot;CollisionShape3D&quot; parent=&quot;.&quot;]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource(&quot;CapsuleShape3D_bot&quot;)
+
+[node name=&quot;Model&quot; type=&quot;Node3D&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;2_model&quot;)
+
+[node name=&quot;Weapon&quot; type=&quot;Node3D&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;3_weapon&quot;)
+</code></pre></section><section id="scenes/game.tscn"><h2>scenes/game.tscn <span class="ln">7 سطر</span><button class="copy" data-i="12">نسخ الكود</button></h2><pre><code id="c12">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/game.gd&quot; id=&quot;1_game&quot;]
+
+[node name=&quot;Game&quot; type=&quot;Node3D&quot;]
+script = ExtResource(&quot;1_game&quot;)
+</code></pre></section><section id="scenes/hud.tscn"><h2>scenes/hud.tscn <span class="ln">7 سطر</span><button class="copy" data-i="13">نسخ الكود</button></h2><pre><code id="c13">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/hud.gd&quot; id=&quot;1_hud&quot;]
+
+[node name=&quot;HUD&quot; type=&quot;CanvasLayer&quot;]
+script = ExtResource(&quot;1_hud&quot;)
+</code></pre></section><section id="scenes/main_menu.tscn"><h2>scenes/main_menu.tscn <span class="ln">7 سطر</span><button class="copy" data-i="14">نسخ الكود</button></h2><pre><code id="c14">[gd_scene load_steps=2 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/main_menu.gd&quot; id=&quot;1_menu&quot;]
+
+[node name=&quot;MainMenu&quot; type=&quot;Node3D&quot;]
+script = ExtResource(&quot;1_menu&quot;)
+</code></pre></section><section id="scenes/pickup.tscn"><h2>scenes/pickup.tscn <span class="ln">16 سطر</span><button class="copy" data-i="15">نسخ الكود</button></h2><pre><code id="c15">[gd_scene load_steps=3 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/pickup.gd&quot; id=&quot;1_pickup&quot;]
+
+[sub_resource type=&quot;SphereShape3D&quot; id=&quot;SphereShape3D_pickup&quot;]
+radius = 1.4
+
+[node name=&quot;Pickup&quot; type=&quot;Area3D&quot;]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource(&quot;1_pickup&quot;)
+
+[node name=&quot;Collision&quot; type=&quot;CollisionShape3D&quot; parent=&quot;.&quot;]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource(&quot;SphereShape3D_pickup&quot;)
+</code></pre></section><section id="scenes/player.tscn"><h2>scenes/player.tscn <span class="ln">36 سطر</span><button class="copy" data-i="16">نسخ الكود</button></h2><pre><code id="c16">[gd_scene load_steps=5 format=3]
+
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/player.gd&quot; id=&quot;1_player&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/character_model.gd&quot; id=&quot;2_model&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://scripts/weapon.gd&quot; id=&quot;3_weapon&quot;]
+
+[sub_resource type=&quot;CapsuleShape3D&quot; id=&quot;CapsuleShape3D_player&quot;]
+radius = 0.4
+height = 1.8
+
+[node name=&quot;Player&quot; type=&quot;CharacterBody3D&quot;]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource(&quot;1_player&quot;)
+
+[node name=&quot;Collision&quot; type=&quot;CollisionShape3D&quot; parent=&quot;.&quot;]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource(&quot;CapsuleShape3D_player&quot;)
+
+[node name=&quot;Model&quot; type=&quot;Node3D&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;2_model&quot;)
+
+[node name=&quot;Weapon&quot; type=&quot;Node3D&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;3_weapon&quot;)
+
+[node name=&quot;SpringArm3D&quot; type=&quot;SpringArm3D&quot; parent=&quot;.&quot;]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.55, 1.5, 0)
+spring_length = 3.7
+margin = 0.25
+collision_mask = 1
+
+[node name=&quot;Camera3D&quot; type=&quot;Camera3D&quot; parent=&quot;SpringArm3D&quot;]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+fov = 74.0
+near = 0.05
+</code></pre></section><section id="scripts/actor.gd"><h2>scripts/actor.gd <span class="ln">101 سطر</span><button class="copy" data-i="17">نسخ الكود</button></h2><pre><code id="c17">class_name Actor
+extends CharacterBody3D
+## Actor — الأساس المشترك بين اللاعب والبوت
+##
+## فيه الصحة والدرع، استقبال الضرر، الموت، وإعادة الظهور.
+## Player و Bot بيورّثوا منه وبيضيفوا الحركة والتصويب بس.
+
+signal died(victim: Actor, killer: Actor)
+signal health_changed(health: float, armor: float)
+signal respawned(actor: Actor)
+
+@export var actor_name := &quot;لاعب&quot;
+@export var team := 0                 # 0 = فريق اللاعب (سماوي)، 1 = البوتات (أحمر)
+@export var max_health := 100.0
+@export var max_armor := 50.0
+
+var health := 100.0
+var armor := 50.0
+var alive := true
+var model: CharacterModel
+var weapon: Weapon
+
+
+func _ready() -&gt; void:
+	add_to_group(&quot;actors&quot;)
+	health = max_health
+	armor = max_armor
+	model = get_node_or_null(&quot;Model&quot;) as CharacterModel
+	weapon = get_node_or_null(&quot;Weapon&quot;) as Weapon
+	if weapon != null:
+		weapon.actor = self
+	if model != null:
+		# كل فريق له ألوانه: اللاعب سماوي، البوتات حمراء
+		var main_c := Color(0.16, 0.42, 0.85) if team == 0 else Color(0.74, 0.16, 0.26)
+		var accent := Color(0.25, 0.95, 1.00) if team == 0 else Color(1.00, 0.32, 0.45)
+		model.build({&quot;main&quot;: main_c, &quot;accent&quot;: accent})
+		model.show_health(team != 0)
+
+
+## الضرر: الدرع بيمتص جزء، والباقي بيروح على الصحة.
+func take_damage(amount: float, from: Actor = null, _hit_pos: Vector3 = Vector3.ZERO, _headshot: bool = false) -&gt; void:
+	if not alive or amount &lt;= 0.0:
+		return
+	var absorbed: float = minf(armor, amount * 0.55)
+	armor -= absorbed
+	health -= amount - absorbed
+	if model != null:
+		model.flash_hit()
+		model.set_health_ratio(maxf(health, 0.0) / max_health)
+	health_changed.emit(maxf(health, 0.0), maxf(armor, 0.0))
+	if health &lt;= 0.0:
+		die(from)
+
+
+func die(killer: Actor = null) -&gt; void:
+	if not alive:
+		return
+	alive = false
+	health = 0.0
+	armor = 0.0
+	velocity = Vector3.ZERO
+	set_collision_layer_value(2, false)   # الميت مش بيتصاب تاني
+	if model != null:
+		model.play_death()
+		model.show_health(false)
+	died.emit(self, killer)
+
+
+func respawn(pos: Vector3) -&gt; void:
+	global_position = pos
+	velocity = Vector3.ZERO
+	health = max_health
+	armor = max_armor
+	alive = true
+	set_collision_layer_value(2, true)
+	if model != null:
+		model.reset_pose()
+		model.show_health(team != 0)
+	if weapon != null:
+		weapon.refill()
+	health_changed.emit(health, armor)
+	respawned.emit(self)
+
+
+func is_enemy_of(other: Actor) -&gt; bool:
+	return other != null and other != self and other.team != team
+
+
+# ---------------------------------------------------------------- التصويب
+
+## من فين بتطلع الرصاصة (فوهة السلاح).
+func shot_origin() -&gt; Vector3:
+	if model != null and model.muzzle != null:
+		return model.muzzle.global_position
+	return global_position + Vector3(0.0, 1.35, 0.0)
+
+
+## فين بتتجه الرصاصة. اللاعب بيحسبها من الكاميرا، والبوت بيحسبها من الهدف.
+func shot_direction(_origin: Vector3) -&gt; Vector3:
+	return -global_transform.basis.z
+</code></pre></section><section id="scripts/actor.gd.uid"><h2>scripts/actor.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="18">نسخ الكود</button></h2><pre><code id="c18">uid://bdjwvl8p0als6
+</code></pre></section><section id="scripts/arena.gd"><h2>scripts/arena.gd <span class="ln">381 سطر</span><button class="copy" data-i="19">نسخ الكود</button></h2><pre><code id="c19">extends Node3D
+## Arena — الساحة
+##
+## الساحة كلها بتتبني بالكود من مجسّمات أولية (مكعبات، أسطوانات): أرضية، حيطة، منصة
+## في النص، سلالم، حتت تستخبى وراها، ونور نيون. مفيش أي ملف خريطة خارجي.
+## عايز تغيّر التصميم؟ كل الأرقام تحت في الجداول دي.
+
+const HALF := 28.0            # نص عرض الساحة (الساحة 56x56)
+const WALL_H := 9.0
+
+var blue_spawns: Array[Vector3] = [
+	Vector3(0, 0.3, 23),
+	Vector3(5, 0.3, 22),
+	Vector3(-5, 0.3, 22),
+]
+var red_spawns: Array[Vector3] = [
+	Vector3(0, 0.3, -23),
+	Vector3(8, 0.3, -21),
+	Vector3(-8, 0.3, -21),
+	Vector3(14, 0.3, -14),
+]
+var roam_points: Array[Vector3] = [
+	Vector3(0, 0.3, 10), Vector3(12, 0.3, 6), Vector3(-12, 0.3, 6),
+	Vector3(18, 0.3, -4), Vector3(-18, 0.3, -4), Vector3(0, 0.3, 0),
+	Vector3(10, 0.3, -12), Vector3(-10, 0.3, -12), Vector3(20, 0.3, 16),
+	Vector3(-20, 0.3, 16), Vector3(6, 0.3, 18), Vector3(-6, 0.3, 18),
+]
+var pickup_spots: Array[Vector3] = [
+	Vector3(0, 0.0, 16), Vector3(0, 0.0, -16),
+	Vector3(18, 0.0, 0), Vector3(-18, 0.0, 0),
+	Vector3(9, 0.0, 9), Vector3(-9, 0.0, -9),
+]
+
+var _cyan := Color(0.20, 0.90, 1.00)
+var _red := Color(1.00, 0.26, 0.42)
+var _violet := Color(0.62, 0.35, 1.00)
+
+
+var nav: AStarGrid2D
+
+const NAV_CELL := 2.0
+const NAV_SIZE := 28
+
+
+func _ready() -&gt; void:
+	add_to_group(&quot;arena&quot;)
+	_build_environment()
+	_build_floor()
+	_build_walls()
+	_build_center()
+	_build_cover()
+	_build_bases()
+	_build_lights()
+	await get_tree().physics_frame
+	_build_nav()
+
+
+# ---------------------------------------------------------------- مساعدات
+
+func _mat(color: Color, metallic: float = 0.35, roughness: float = 0.6, emission: float = 0.0) -&gt; StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.metallic = metallic
+	m.roughness = roughness
+	if emission &gt; 0.0:
+		m.emission_enabled = true
+		m.emission = color
+		m.emission_energy_multiplier = emission
+	return m
+
+
+## مجسّم صلب: شكل + تصادم في نفس الحاجة.
+func _solid(pos: Vector3, size: Vector3, mat: Material, rot: Vector3 = Vector3.ZERO) -&gt; StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	add_child(body)
+	body.position = pos
+	body.rotation = rot
+
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat
+	body.add_child(mi)
+
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	cs.shape = shape
+	body.add_child(cs)
+	return body
+
+
+## شكل ديكوري بس (من غير تصادم).
+func _deco(pos: Vector3, size: Vector3, mat: Material, rot: Vector3 = Vector3.ZERO) -&gt; MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	mi.position = pos
+	mi.rotation = rot
+	return mi
+
+
+func _cylinder(pos: Vector3, radius: float, height: float, mat: Material) -&gt; StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	add_child(body)
+	body.position = pos
+
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius
+	cm.bottom_radius = radius
+	cm.height = height
+	cm.radial_segments = 16
+	mi.mesh = cm
+	mi.material_override = mat
+	body.add_child(mi)
+
+	var cs := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	cs.shape = shape
+	body.add_child(cs)
+	return body
+
+
+# ---------------------------------------------------------------- البيئة
+
+func _build_environment() -&gt; void:
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.02, 0.03, 0.09)
+	sky_mat.sky_horizon_color = Color(0.17, 0.11, 0.28)
+	sky_mat.ground_bottom_color = Color(0.01, 0.01, 0.03)
+	sky_mat.ground_horizon_color = Color(0.07, 0.05, 0.12)
+	sky_mat.sun_angle_max = 8.0
+	sky_mat.sun_curve = 0.05
+	sky.sky_material = sky_mat
+	env.sky = sky
+
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.95
+	env.ambient_light_sky_contribution = 1.0
+
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.10, 0.09, 0.20)
+	env.fog_density = 0.007
+	env.fog_sky_affect = 0.4
+
+	env.glow_enabled = true
+	env.glow_intensity = 0.85
+	env.glow_bloom = 0.12
+	env.glow_strength = 1.05
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
+
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.05
+	we.environment = env
+	add_child(we)
+
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color(0.55, 0.62, 0.95)
+	sun.light_energy = 0.70
+	sun.rotation_degrees = Vector3(-52, -35, 0)
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 70.0
+	add_child(sun)
+
+
+func _build_floor() -&gt; void:
+	# أرضية معدنية فيها نويز خفيف (بدل اللون الواحد المسطّح)
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.035
+	noise.fractal_octaves = 4
+	var tex := NoiseTexture2D.new()
+	tex.width = 512
+	tex.height = 512
+	tex.noise = noise
+	tex.seamless = true
+
+	var floor_mat := StandardMaterial3D.new()
+	floor_mat.albedo_color = Color(0.16, 0.17, 0.22)
+	floor_mat.albedo_texture = tex
+	floor_mat.uv1_scale = Vector3(10, 10, 10)
+	floor_mat.metallic = 0.55
+	floor_mat.roughness = 0.55
+	_solid(Vector3(0, -0.5, 0), Vector3(HALF * 2.0, 1.0, HALF * 2.0), floor_mat)
+
+	# خطوط نيون على الأرض بتقسّم الساحة
+	var line_mat := _mat(_cyan, 0.0, 0.3, 3.0)
+	_deco(Vector3(0, 0.02, 0), Vector3(0.25, 0.02, HALF * 2.0 - 2.0), line_mat)
+	var line_mat2 := _mat(_red, 0.0, 0.3, 3.0)
+	_deco(Vector3(-14, 0.02, 0), Vector3(0.18, 0.02, HALF * 2.0 - 6.0), line_mat2)
+	_deco(Vector3(14, 0.02, 0), Vector3(0.18, 0.02, HALF * 2.0 - 6.0), line_mat2)
+
+
+func _build_walls() -&gt; void:
+	var wall_mat := _mat(Color(0.13, 0.14, 0.19), 0.5, 0.6)
+	var trim := _mat(_violet, 0.0, 0.3, 2.6)
+
+	var t := 1.0
+	_solid(Vector3(0, WALL_H * 0.5, -HALF), Vector3(HALF * 2.0, WALL_H, t), wall_mat)
+	_solid(Vector3(0, WALL_H * 0.5, HALF), Vector3(HALF * 2.0, WALL_H, t), wall_mat)
+	_solid(Vector3(-HALF, WALL_H * 0.5, 0), Vector3(t, WALL_H, HALF * 2.0), wall_mat)
+	_solid(Vector3(HALF, WALL_H * 0.5, 0), Vector3(t, WALL_H, HALF * 2.0), wall_mat)
+
+	# شريط نيون فوق الحيطة
+	var y := WALL_H - 0.5
+	_deco(Vector3(0, y, -HALF + 0.6), Vector3(HALF * 2.0 - 2.0, 0.12, 0.12), trim)
+	_deco(Vector3(0, y, HALF - 0.6), Vector3(HALF * 2.0 - 2.0, 0.12, 0.12), trim)
+	_deco(Vector3(-HALF + 0.6, y, 0), Vector3(0.12, 0.12, HALF * 2.0 - 2.0), trim)
+	_deco(Vector3(HALF - 0.6, y, 0), Vector3(0.12, 0.12, HALF * 2.0 - 2.0), trim)
+
+
+func _build_center() -&gt; void:
+	var plat_mat := _mat(Color(0.20, 0.21, 0.27), 0.5, 0.5)
+	var edge_mat := _mat(_cyan, 0.0, 0.3, 2.2)
+
+	# منصة النص
+	_solid(Vector3(0, 2.2, 0), Vector3(14, 0.8, 14), plat_mat)
+	_deco(Vector3(0, 2.62, 7.05), Vector3(14, 0.10, 0.16), edge_mat)
+	_deco(Vector3(0, 2.62, -7.05), Vector3(14, 0.10, 0.16), edge_mat)
+	_deco(Vector3(7.05, 2.62, 0), Vector3(0.16, 0.10, 14), edge_mat)
+	_deco(Vector3(-7.05, 2.62, 0), Vector3(0.16, 0.10, 14), edge_mat)
+
+	# برج في النص فوق المنصة
+	_solid(Vector3(0, 4.2, 0), Vector3(3.2, 3.2, 3.2), _mat(Color(0.24, 0.25, 0.32), 0.6, 0.4))
+	_deco(Vector3(0, 5.9, 0), Vector3(3.4, 0.14, 3.4), _mat(_violet, 0.0, 0.3, 3.0))
+	# سقف البرج
+	_solid(Vector3(0, 6.6, 0), Vector3(5.0, 0.4, 5.0), _mat(Color(0.18, 0.19, 0.24), 0.5, 0.5))
+
+	# منحدر (رامب) على الجهة الجنوبية
+	_solid(Vector3(0, 1.3, 11.0), Vector3(5.0, 0.4, 8.6), plat_mat, Vector3(deg_to_rad(18.0), 0, 0))
+
+	# سلالم على الجهة الشمالية (4 درجات)
+	for i in 4:
+		var h := 0.65 * float(i + 1)
+		_solid(Vector3(0, h * 0.5, -7.6 - float(i) * 1.1), Vector3(5.0, h, 1.1), plat_mat)
+
+	# 4 أعمدة حوالين المنصة
+	var pillar_mat := _mat(Color(0.15, 0.16, 0.21), 0.5, 0.5)
+	for p in [Vector3(9.5, 3.0, 9.5), Vector3(-9.5, 3.0, 9.5), Vector3(9.5, 3.0, -9.5), Vector3(-9.5, 3.0, -9.5)]:
+		_solid(p, Vector3(1.0, 6.0, 1.0), pillar_mat)
+		_deco(p + Vector3(0, 3.1, 0), Vector3(1.1, 0.2, 1.1), _mat(_cyan, 0.0, 0.3, 3.0))
+
+
+func _build_cover() -&gt; void:
+	var crate_mat := _mat(Color(0.30, 0.24, 0.18), 0.2, 0.75)
+	var crate_mat2 := _mat(Color(0.22, 0.26, 0.34), 0.4, 0.6)
+	var crates := [
+		Vector3(16, 1.0, 8), Vector3(-16, 1.0, 8),
+		Vector3(16, 1.0, -8), Vector3(-16, 1.0, -8),
+		Vector3(6, 1.0, -18), Vector3(-6, 1.0, -18),
+		Vector3(6, 1.0, 18), Vector3(-6, 1.0, 18),
+		Vector3(21, 1.0, 0), Vector3(-21, 1.0, 0),
+	]
+	for i in crates.size():
+		var m: Material = crate_mat if i % 2 == 0 else crate_mat2
+		var s := Vector3(2.0, 2.0, 2.0)
+		_solid(crates[i], s, m)
+		if i % 3 == 0:
+			_solid(crates[i] + Vector3(0, 2.0, 0), Vector3(1.4, 1.4, 1.4), m)
+
+	# حواجز منخفضة (تستخبى وراها وانت واقف)
+	var low_mat := _mat(Color(0.17, 0.18, 0.23), 0.5, 0.55)
+	_solid(Vector3(11, 0.65, 14), Vector3(6.0, 1.3, 0.7), low_mat)
+	_solid(Vector3(-11, 0.65, 14), Vector3(6.0, 1.3, 0.7), low_mat)
+	_solid(Vector3(11, 0.65, -14), Vector3(6.0, 1.3, 0.7), low_mat)
+	_solid(Vector3(-11, 0.65, -14), Vector3(6.0, 1.3, 0.7), low_mat)
+	_solid(Vector3(0, 0.65, 19), Vector3(9.0, 1.3, 0.7), low_mat)
+
+	# أسطوانات للتغطية
+	_cylinder(Vector3(20, 1.5, 12), 1.1, 3.0, _mat(Color(0.24, 0.22, 0.28), 0.6, 0.4))
+	_cylinder(Vector3(-20, 1.5, -12), 1.1, 3.0, _mat(Color(0.24, 0.22, 0.28), 0.6, 0.4))
+
+
+func _build_bases() -&gt; void:
+	# قاعدة الفريق السماوي (اللاعب) - جنوب
+	_deco(Vector3(0, 0.03, 23), Vector3(16, 0.04, 10), _mat(Color(0.05, 0.25, 0.35), 0.3, 0.5, 0.6))
+	_deco(Vector3(0, 0.05, 28.4), Vector3(16, 0.06, 0.25), _mat(_cyan, 0.0, 0.3, 3.0))
+	# قاعدة الفريق الأحمر (البوتات) - شمال
+	_deco(Vector3(0, 0.03, -23), Vector3(16, 0.04, 10), _mat(Color(0.30, 0.05, 0.12), 0.3, 0.5, 0.6))
+	_deco(Vector3(0, 0.05, -28.4), Vector3(16, 0.06, 0.25), _mat(_red, 0.0, 0.3, 3.0))
+
+	# حواف مضيئة على القواعد
+	for x in [-8.0, 8.0]:
+		_deco(Vector3(x, 0.06, 23), Vector3(0.2, 0.06, 10), _mat(_cyan, 0.0, 0.3, 2.4))
+		_deco(Vector3(x, 0.06, -23), Vector3(0.2, 0.06, 10), _mat(_red, 0.0, 0.3, 2.4))
+
+
+func _build_lights() -&gt; void:
+	# نور القواعد
+	var l1 := OmniLight3D.new()
+	l1.light_color = _cyan
+	l1.light_energy = 6.0
+	l1.omni_range = 22.0
+	l1.position = Vector3(0, 7.0, 21.0)
+	add_child(l1)
+
+	var l2 := OmniLight3D.new()
+	l2.light_color = _red
+	l2.light_energy = 6.0
+	l2.omni_range = 22.0
+	l2.position = Vector3(0, 7.0, -21.0)
+	add_child(l2)
+
+	# نور فوق المنصة
+	var l3 := OmniLight3D.new()
+	l3.light_color = _violet
+	l3.light_energy = 8.0
+	l3.omni_range = 26.0
+	l3.position = Vector3(0, 9.0, 0)
+	add_child(l3)
+
+	# أضواء الأعمدة
+	for p in [Vector3(9.5, 6.2, 9.5), Vector3(-9.5, 6.2, 9.5), Vector3(9.5, 6.2, -9.5), Vector3(-9.5, 6.2, -9.5)]:
+		var l := OmniLight3D.new()
+		l.light_color = _cyan if p.x &gt; 0 else _red
+		l.light_energy = 2.4
+		l.omni_range = 12.0
+		l.position = p
+		add_child(l)
+
+
+# ---------------------------------------------------------------- الملاحة
+
+## شبكة ملاحة بسيطة: كل خلية 2x2 متر، بنعلّم المسدود منها بحاجة بتنزل من فوق.
+## البوتات بتستخدمها عشان تلف حوالين العوائق بدل ما تخبط فيها.
+func _build_nav() -&gt; void:
+	nav = AStarGrid2D.new()
+	nav.region = Rect2i(0, 0, NAV_SIZE, NAV_SIZE)
+	nav.cell_size = Vector2(NAV_CELL, NAV_CELL)
+	nav.offset = Vector2(-HALF, -HALF)
+	nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	nav.update()
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return
+	for x in NAV_SIZE:
+		for y in NAV_SIZE:
+			var cx := nav.offset.x + (float(x) + 0.5) * NAV_CELL
+			var cz := nav.offset.y + (float(y) + 0.5) * NAV_CELL
+			var q := PhysicsRayQueryParameters3D.create(Vector3(cx, 14.0, cz), Vector3(cx, 0.15, cz), 1)
+			if not space.intersect_ray(q).is_empty():
+				nav.set_point_solid(Vector2i(x, y), true)
+
+
+func _cell_of(p: Vector3) -&gt; Vector2i:
+	var x := int(floor((p.x - nav.offset.x) / NAV_CELL))
+	var y := int(floor((p.z - nav.offset.y) / NAV_CELL))
+	return Vector2i(clampi(x, 0, NAV_SIZE - 1), clampi(y, 0, NAV_SIZE - 1))
+
+
+## مسار من نقطة لنقطة على شكل نقاط في العالم.
+func find_path(from: Vector3, to: Vector3) -&gt; Array:
+	var out: Array = []
+	if nav == null:
+		return out
+	var a := _cell_of(from)
+	var b := _cell_of(to)
+	if nav.is_point_solid(a):
+		nav.set_point_solid(a, false)
+	var ids := nav.get_id_path(a, b)
+	for id in ids:
+		var pos := nav.get_point_position(id)
+		out.append(Vector3(pos.x, 0.2, pos.y))
+	return out
+</code></pre></section><section id="scripts/arena.gd.uid"><h2>scripts/arena.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="20">نسخ الكود</button></h2><pre><code id="c20">uid://dtccuru66mmn2
+</code></pre></section><section id="scripts/bot.gd"><h2>scripts/bot.gd <span class="ln">277 سطر</span><button class="copy" data-i="21">نسخ الكود</button></h2><pre><code id="c21">class_name Bot
+extends Actor
+## Bot — البوت (العدو)
+##
+## بيدور على أقرب عدو، بيلاحقه في مسار حوالين العوائق، وبيقاتل: بيقرب/بيبعد،
+## بيتحرك يمين وشمال، وبيطلق نار. فيه كشف خط نظر عشان ميرميش من ورا الحيطة.
+
+enum State { ROAM, CHASE, FIGHT }
+
+@export var move_speed := 5.2
+@export var sprint_speed := 6.8
+@export var aim_skill := 0.70        # 0 = بيصوّب غلط كتير، 1 = دقيق
+@export var engage_range := 42.0
+@export var preferred_range := 13.0
+@export var reaction_time := 0.35
+
+var state := State.ROAM
+var target: Actor = null
+var can_move := true
+var roam_points: Array[Vector3] = []
+
+var _gravity := 24.0
+var _think := 0.0
+var _strafe := 1.0
+var _reaction := 0.0
+var _los := false
+var _jump_cool := 0.0
+var _burst := 0
+var _burst_cool := 0.0
+var _roam_target := Vector3.ZERO
+var _path: Array = []
+var _path_t := 0.0
+var _arena: Node = null
+var _last_pos := Vector3.ZERO
+var _check_t := 0.0
+
+
+func _ready() -&gt; void:
+	super._ready()
+	_gravity = float(ProjectSettings.get_setting(&quot;physics/3d/default_gravity&quot;, 24.0))
+	_arena = get_tree().get_first_node_in_group(&quot;arena&quot;)
+	if weapon != null:
+		weapon.infinite_reserve = true
+	if model != null:
+		model.show_health(true)
+	_last_pos = global_position
+
+
+## نجهّز البوت: نوع السلاح ومستوى المهارة.
+func setup(weapon_id: String, skill: float) -&gt; void:
+	aim_skill = clampf(skill, 0.35, 0.95)
+	if weapon != null:
+		weapon.equip(weapon_id)
+
+
+func _physics_process(delta: float) -&gt; void:
+	_path_t = maxf(_path_t - delta, 0.0)
+	if not alive or not can_move:
+		velocity.x = move_toward(velocity.x, 0.0, 24.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, 24.0 * delta)
+		if not is_on_floor():
+			velocity.y -= _gravity * delta
+		move_and_slide()
+		return
+
+	_think -= delta
+	if _think &lt;= 0.0:
+		_think = 0.22
+		_update_state()
+
+	var desired := Vector3.ZERO
+	match state:
+		State.FIGHT:
+			desired = _strafe_dir()
+			_face_point(_aim_point(), delta)
+			_try_shoot(delta)
+		State.CHASE:
+			desired = _chase_dir()
+			_face_dir(desired, delta)
+		State.ROAM:
+			desired = _dir_roam()
+			_face_dir(desired, delta)
+
+	var speed := sprint_speed if state == State.CHASE else move_speed
+	velocity.x = lerpf(velocity.x, desired.x * speed, delta * 9.0)
+	velocity.z = lerpf(velocity.z, desired.z * speed, delta * 9.0)
+
+	_jump_cool = maxf(_jump_cool - delta, 0.0)
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	elif _jump_cool &lt;= 0.0 and desired.length() &gt; 0.2 and randf() &lt; 0.02:
+		velocity.y = 7.2
+		_jump_cool = 2.5
+	move_and_slide()
+
+	# كشف التعليق: لو عايز يتحرك ومش بيتحرك، بنغيّر اتجاه اللفة ونعيد المسار
+	_check_t += delta
+	if _check_t &gt;= 0.9:
+		if global_position.distance_to(_last_pos) &lt; 0.4 and desired.length() &gt; 0.2:
+			_strafe = -_strafe
+			_path_t = 0.0
+			_path.clear()
+		_last_pos = global_position
+		_check_t = 0.0
+
+	if model != null:
+		model.animate(delta, Vector2(velocity.x, velocity.z).length() / maxf(sprint_speed, 0.1), is_on_floor())
+
+
+# ---------------------------------------------------------------- التفكير
+
+func _update_state() -&gt; void:
+	var best: Actor = null
+	var best_d := 1e9
+	for a in get_tree().get_nodes_in_group(&quot;actors&quot;):
+		var act := a as Actor
+		if act == null or not act.alive or act.team == team:
+			continue
+		var d := act.global_position.distance_to(global_position)
+		if d &lt; best_d:
+			best_d = d
+			best = act
+	target = best
+
+	if target == null:
+		state = State.ROAM
+		return
+
+	_los = _has_los(target)
+	if _los and best_d &lt;= engage_range:
+		if state != State.FIGHT:
+			_reaction = reaction_time
+		state = State.FIGHT
+	elif best_d &lt;= engage_range * 2.0:
+		state = State.CHASE
+	else:
+		state = State.ROAM
+
+	if randf() &lt; 0.25:
+		_strafe = -_strafe
+
+
+func _has_los(t: Actor) -&gt; bool:
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return false
+	var from := global_position + Vector3(0.0, 1.45, 0.0)
+	var to := t.global_position + Vector3(0.0, 1.10, 0.0)
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1)
+	return space.intersect_ray(q).is_empty()
+
+
+func _aim_point() -&gt; Vector3:
+	if target == null:
+		return global_position - global_transform.basis.z * 10.0
+	return target.global_position + Vector3(0.0, 1.05, 0.0)
+
+
+# ---------------------------------------------------------------- الحركة
+
+func _strafe_dir() -&gt; Vector3:
+	if target == null:
+		return Vector3.ZERO
+	var to_t := target.global_position - global_position
+	to_t.y = 0.0
+	var dist := to_t.length()
+	if dist &lt; 0.1:
+		return Vector3.ZERO
+	var fwd := to_t.normalized()
+	var side := Vector3(-fwd.z, 0.0, fwd.x) * _strafe
+	var dir := Vector3.ZERO
+	if dist &gt; preferred_range + 4.0:
+		dir = fwd * 0.9 + side * 0.45
+	elif dist &lt; preferred_range - 5.0:
+		dir = -fwd * 0.8 + side * 0.45
+	else:
+		dir = side
+	return dir.normalized()
+
+
+## في حالة الملاحقة: بنمشي على مسار محسوب حوالين العوائق.
+func _chase_dir() -&gt; Vector3:
+	if target == null:
+		return Vector3.ZERO
+	if _path_t &lt;= 0.0 or _path.size() &lt; 2:
+		_path_t = 0.7
+		if _arena != null and _arena.has_method(&quot;find_path&quot;):
+			_path = _arena.find_path(global_position, target.global_position)
+		else:
+			_path = []
+	if _path.size() &gt;= 2:
+		var wp: Vector3 = _path[1]
+		var flat := Vector2(wp.x - global_position.x, wp.z - global_position.z)
+		while flat.length() &lt; 1.5 and _path.size() &gt; 2:
+			_path.remove_at(1)
+			wp = _path[1]
+			flat = Vector2(wp.x - global_position.x, wp.z - global_position.z)
+		if flat.length() &gt; 0.1:
+			return Vector3(flat.x, 0.0, flat.y).normalized()
+	return _dir_to_target()
+
+
+func _dir_to_target() -&gt; Vector3:
+	if target == null:
+		return Vector3.ZERO
+	var d := target.global_position - global_position
+	d.y = 0.0
+	if d.length() &lt; 0.1:
+		return Vector3.ZERO
+	return d.normalized()
+
+
+func _dir_roam() -&gt; Vector3:
+	if roam_points.is_empty():
+		return Vector3.ZERO
+	var d := _roam_target - global_position
+	d.y = 0.0
+	if d.length() &lt; 2.0:
+		_roam_target = roam_points[randi() % roam_points.size()]
+		d = _roam_target - global_position
+		d.y = 0.0
+	if d.length() &lt; 0.1:
+		return Vector3.ZERO
+	return d.normalized()
+
+
+func _face_dir(dir: Vector3, delta: float) -&gt; void:
+	if dir.length() &lt; 0.05:
+		return
+	var yaw := atan2(-dir.x, -dir.z)
+	rotation.y = lerp_angle(rotation.y, yaw, delta * 7.0)
+
+
+func _face_point(p: Vector3, delta: float) -&gt; void:
+	var d := p - global_position
+	d.y = 0.0
+	if d.length() &lt; 0.1:
+		return
+	var yaw := atan2(-d.x, -d.z)
+	rotation.y = lerp_angle(rotation.y, yaw, delta * 10.0)
+
+
+# ---------------------------------------------------------------- الطلق
+
+func _try_shoot(delta: float) -&gt; void:
+	if _reaction &gt; 0.0:
+		_reaction -= delta
+		return
+	if not _los or weapon == null:
+		return
+	if _burst_cool &gt; 0.0:
+		_burst_cool -= delta
+		return
+	if weapon.try_fire():
+		_burst += 1
+		if _burst &gt;= randi_range(3, 7):
+			_burst = 0
+			_burst_cool = randf_range(0.25, 0.8)
+
+
+## البوت بيصوّب على الهدف، ومهارته بتحدد قد إيه بيغلط.
+func shot_direction(origin: Vector3) -&gt; Vector3:
+	var aim := _aim_point()
+	var err := (1.0 - aim_skill) * 3.2
+	aim += Vector3(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * err
+	var dir := (aim - origin).normalized()
+	if dir.length() &lt; 0.1:
+		return -global_transform.basis.z
+	return dir
+
+
+func take_damage(amount: float, from: Actor = null, hit_pos: Vector3 = Vector3.ZERO, headshot: bool = false) -&gt; void:
+	super.take_damage(amount, from, hit_pos, headshot)
+	if alive and from != null and from.alive:
+		target = from
+		_reaction = 0.0
+</code></pre></section><section id="scripts/bot.gd.uid"><h2>scripts/bot.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="22">نسخ الكود</button></h2><pre><code id="c22">uid://cn6dvckqs3nq8
+</code></pre></section><section id="scripts/character_model.gd"><h2>scripts/character_model.gd <span class="ln">259 سطر</span><button class="copy" data-i="23">نسخ الكود</button></h2><pre><code id="c23">class_name CharacterModel
+extends Node3D
+## CharacterModel — موديل الشخصية
+##
+## مبنية من مكعبات (بلوكي): رأس، كتفين، دراعات، رجلين، وشنطة على الظهر، والسلاح في الإيد.
+## كل حاجة بتتبني بالكود، فمفيش أي ملف موديل أو أصل خارجي.
+## اللون الأساسي + لون النيون بيجوا من الـ palette عشان كل فريق يبان مختلف.
+
+var head: Node3D
+var torso: Node3D
+var gun: Node3D
+var muzzle: Node3D
+var leg_l: Node3D
+var leg_r: Node3D
+var arm_l: Node3D
+var arm_r: Node3D
+
+var _body_mat: StandardMaterial3D
+var _accent_mat: StandardMaterial3D
+var _health_bar: MeshInstance3D
+var _health_bg: MeshInstance3D
+var _phase := 0.0
+var _time := 0.0
+var _arm_base := -1.25
+var _dead := false
+
+
+func _mat(color: Color, metallic: float = 0.25, roughness: float = 0.55, emission: float = 0.0) -&gt; StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.metallic = metallic
+	m.roughness = roughness
+	if emission &gt; 0.0:
+		m.emission_enabled = true
+		m.emission = color
+		m.emission_energy_multiplier = emission
+	return m
+
+
+func _box(parent: Node3D, size: Vector3, mat: Material, pos: Vector3) -&gt; MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = pos
+	parent.add_child(mi)
+	return mi
+
+
+## بنبني الشخصية. palette فيها: main، accent، dark، skin.
+func build(palette: Dictionary) -&gt; void:
+	var main_c: Color = palette.get(&quot;main&quot;, Color(0.18, 0.45, 0.85))
+	var accent: Color = palette.get(&quot;accent&quot;, Color(0.20, 1.00, 0.90))
+	var dark_c: Color = palette.get(&quot;dark&quot;, Color(0.10, 0.11, 0.14))
+	var skin_c: Color = palette.get(&quot;skin&quot;, Color(0.80, 0.62, 0.48))
+
+	_body_mat = _mat(main_c, 0.30, 0.50)
+	_accent_mat = _mat(accent, 0.10, 0.35, 2.6)
+	var dark_mat := _mat(dark_c, 0.55, 0.45)
+	var skin_mat := _mat(skin_c, 0.00, 0.70)
+	var boot_mat := _mat(Color(0.06, 0.07, 0.09), 0.4, 0.5)
+
+	# --- الجسم ---
+	torso = _box(self, Vector3(0.62, 0.62, 0.34), _body_mat, Vector3(0, 1.22, 0))
+	_box(self, Vector3(0.50, 0.09, 0.37), _accent_mat, Vector3(0, 1.42, 0))     # شريط نيون على الصدر
+	_box(self, Vector3(0.30, 0.30, 0.16), dark_mat, Vector3(0, 1.24, 0.24))     # شنطة الظهر
+	_box(self, Vector3(0.10, 0.10, 0.06), _accent_mat, Vector3(0.10, 1.30, 0.33))
+
+	# --- الكتفين ---
+	_box(self, Vector3(0.24, 0.22, 0.32), _body_mat, Vector3(0.40, 1.44, 0))
+	_box(self, Vector3(0.24, 0.22, 0.32), _body_mat, Vector3(-0.40, 1.44, 0))
+	_box(self, Vector3(0.25, 0.05, 0.33), _accent_mat, Vector3(0.40, 1.55, 0))
+	_box(self, Vector3(0.25, 0.05, 0.33), _accent_mat, Vector3(-0.40, 1.55, 0))
+
+	# --- الرأس ---
+	head = Node3D.new()
+	head.name = &quot;Head&quot;
+	head.position = Vector3(0, 1.58, 0)
+	add_child(head)
+	_box(head, Vector3(0.30, 0.30, 0.30), skin_mat, Vector3(0, 0.10, 0))
+	_box(head, Vector3(0.34, 0.08, 0.34), dark_mat, Vector3(0, 0.27, 0))        # خوذة
+	_box(head, Vector3(0.26, 0.07, 0.03), _accent_mat, Vector3(0, 0.13, -0.16)) # ڤايزر نيون
+
+	# --- الدراعات ---
+	arm_l = Node3D.new()
+	arm_l.name = &quot;ArmL&quot;
+	arm_l.position = Vector3(-0.42, 1.40, 0)
+	add_child(arm_l)
+	_box(arm_l, Vector3(0.15, 0.34, 0.17), _body_mat, Vector3(0, -0.17, 0))
+	_box(arm_l, Vector3(0.13, 0.28, 0.15), skin_mat, Vector3(0, -0.46, 0))
+	_box(arm_l, Vector3(0.14, 0.12, 0.16), dark_mat, Vector3(0, -0.62, 0))
+
+	arm_r = Node3D.new()
+	arm_r.name = &quot;ArmR&quot;
+	arm_r.position = Vector3(0.42, 1.40, 0)
+	add_child(arm_r)
+	_box(arm_r, Vector3(0.15, 0.34, 0.17), _body_mat, Vector3(0, -0.17, 0))
+	_box(arm_r, Vector3(0.13, 0.28, 0.15), skin_mat, Vector3(0, -0.46, 0))
+	_box(arm_r, Vector3(0.14, 0.12, 0.16), dark_mat, Vector3(0, -0.62, 0))
+
+	# --- الرجلين ---
+	leg_l = Node3D.new()
+	leg_l.name = &quot;LegL&quot;
+	leg_l.position = Vector3(-0.16, 0.92, 0)
+	add_child(leg_l)
+	_box(leg_l, Vector3(0.20, 0.44, 0.22), _body_mat, Vector3(0, -0.22, 0))
+	_box(leg_l, Vector3(0.17, 0.40, 0.19), dark_mat, Vector3(0, -0.62, 0))
+	_box(leg_l, Vector3(0.21, 0.12, 0.30), boot_mat, Vector3(0, -0.85, -0.04))
+
+	leg_r = Node3D.new()
+	leg_r.name = &quot;LegR&quot;
+	leg_r.position = Vector3(0.16, 0.92, 0)
+	add_child(leg_r)
+	_box(leg_r, Vector3(0.20, 0.44, 0.22), _body_mat, Vector3(0, -0.22, 0))
+	_box(leg_r, Vector3(0.17, 0.40, 0.19), dark_mat, Vector3(0, -0.62, 0))
+	_box(leg_r, Vector3(0.21, 0.12, 0.30), boot_mat, Vector3(0, -0.85, -0.04))
+
+	# --- السلاح في الإيد اليمين ---
+	gun = Node3D.new()
+	gun.name = &quot;Gun&quot;
+	gun.position = Vector3(0, -0.62, -0.10)
+	arm_r.add_child(gun)
+	hold_weapon(&quot;pistol&quot;)
+
+	# --- شريط الصحة فوق الرأس ---
+	_health_bg = MeshInstance3D.new()
+	var q1 := QuadMesh.new()
+	q1.size = Vector2(0.92, 0.12)
+	_health_bg.mesh = q1
+	_health_bg.material_override = _billboard(Color(0.0, 0.0, 0.0, 0.65))
+	_health_bg.position = Vector3(0, 2.06, 0)
+	add_child(_health_bg)
+
+	_health_bar = MeshInstance3D.new()
+	var q2 := QuadMesh.new()
+	q2.size = Vector2(0.88, 0.08)
+	_health_bar.mesh = q2
+	_health_bar.material_override = _billboard(accent)
+	_health_bar.position = Vector3(0, 2.06, 0.004)
+	add_child(_health_bar)
+
+	_arm_base = -1.25
+	arm_r.rotation.x = _arm_base
+
+
+func _billboard(color: Color) -&gt; StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = color
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.disable_receive_shadows = true
+	return m
+
+
+## بنغيّر شكل السلاح في الإيد حسب نوعه.
+func hold_weapon(id: String) -&gt; void:
+	if gun == null:
+		return
+	for c in gun.get_children():
+		gun.remove_child(c)
+		c.queue_free()
+	muzzle = null
+	var st := WeaponDB.stats(id)
+	var size: Vector3 = st.get(&quot;gun&quot;, Vector3(0.09, 0.15, 0.40))
+	var color: Color = st.get(&quot;gun_color&quot;, Color(0.30, 0.34, 0.40))
+	var gmat := _mat(color, 0.65, 0.35)
+	var body := _box(gun, size, gmat, Vector3(0, 0, -size.z * 0.45))
+	body.name = &quot;Body&quot;
+	_box(gun, Vector3(size.x * 0.45, size.y * 0.45, size.z * 0.5), _mat(Color(0.07, 0.08, 0.10), 0.8, 0.3),
+		Vector3(0, size.y * 0.12, -size.z * 1.0))
+	_box(gun, Vector3(size.x * 0.55, 0.022, size.z * 0.45), _accent_mat,
+		Vector3(0, size.y * 0.55, -size.z * 0.45))
+	var m := Node3D.new()
+	m.name = &quot;Muzzle&quot;
+	gun.add_child(m)
+	m.position = Vector3(0, size.y * 0.12, -size.z * 1.35)
+	muzzle = m
+
+
+func show_health(on: bool) -&gt; void:
+	if _health_bar != null:
+		_health_bar.visible = on
+	if _health_bg != null:
+		_health_bg.visible = on
+
+
+func set_health_ratio(r: float) -&gt; void:
+	if _health_bar == null:
+		return
+	var ratio := clampf(r, 0.0, 1.0)
+	_health_bar.scale = Vector3(ratio, 1.0, 1.0)
+	_health_bar.position.x = -0.44 * (1.0 - ratio)
+
+
+## حركة المشي/الجري + تنفّس في الوقوف.
+func animate(delta: float, speed_ratio: float, on_floor: bool) -&gt; void:
+	if _dead:
+		return
+	_time += delta
+	var sr := clampf(speed_ratio, 0.0, 1.5)
+	if on_floor:
+		_phase += delta * (7.0 + 7.0 * sr)
+	else:
+		_phase += delta * 2.0
+	var swing := sin(_phase) * 0.62 * sr
+	if leg_l != null:
+		leg_l.rotation.x = swing
+	if leg_r != null:
+		leg_r.rotation.x = -swing
+	if arm_l != null:
+		arm_l.rotation.x = -swing * 0.75
+	if arm_r != null:
+		arm_r.rotation.x = _arm_base + sin(_phase) * 0.04 * sr
+	if torso != null:
+		torso.position.y = 1.22 + sin(_time * 2.0) * 0.008 * (1.0 - minf(sr, 1.0))
+
+
+## وميض أحمر لحظة الإصابة.
+func flash_hit() -&gt; void:
+	if _body_mat == null:
+		return
+	_body_mat.emission_enabled = true
+	_body_mat.emission = Color(1.0, 0.25, 0.20)
+	_body_mat.emission_energy_multiplier = 1.8
+	var tw := create_tween()
+	tw.tween_property(_body_mat, &quot;emission_energy_multiplier&quot;, 0.0, 0.22)
+
+
+## موت: الشخصية بتقع على ضهرها وتهبط شوية.
+func play_death() -&gt; void:
+	_dead = true
+	if _health_bar != null:
+		_health_bar.visible = false
+	if _health_bg != null:
+		_health_bg.visible = false
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(self, &quot;rotation:x&quot;, 1.45, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, &quot;position:y&quot;, -0.30, 0.55)
+
+
+func reset_pose() -&gt; void:
+	_dead = false
+	rotation = Vector3.ZERO
+	position = Vector3.ZERO
+	if arm_r != null:
+		arm_r.rotation.x = _arm_base
+	if leg_l != null:
+		leg_l.rotation.x = 0.0
+	if leg_r != null:
+		leg_r.rotation.x = 0.0
+	if _health_bar != null:
+		_health_bar.visible = true
+	if _health_bg != null:
+		_health_bg.visible = true
+	set_health_ratio(1.0)
+</code></pre></section><section id="scripts/character_model.gd.uid"><h2>scripts/character_model.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="24">نسخ الكود</button></h2><pre><code id="c24">uid://bf3eo7yag5fia
+</code></pre></section><section id="scripts/fx.gd"><h2>scripts/fx.gd <span class="ln">191 سطر</span><button class="copy" data-i="25">نسخ الكود</button></h2><pre><code id="c25">extends Node
+## Fx — المؤثرات البصرية
+##
+## كل المؤثرات هنا بتتبني بالكود وقت التشغيل: ترايسر (خط الرصاصة)، شرارات الاصطدام،
+## فلاش الفوهة، الانفجار، وأثر الطلقة على الحيط. وكمان بنبعت إشارة shake لاهتزاز الكاميرا.
+
+signal shake(amount: float)
+
+const MAX_DECALS := 40
+
+var _decals: Array[Node] = []
+
+
+func _root() -&gt; Node3D:
+	var s := get_tree().current_scene
+	if s is Node3D:
+		return s as Node3D
+	return null
+
+
+func _unshaded(color: Color) -&gt; StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = color
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
+
+
+## خط الرصاصة من الفوهة لنقطة الاصطدام، بيختفي في أقل من عُشر ثانية.
+func tracer(from: Vector3, to: Vector3, color: Color, width: float = 0.04) -&gt; void:
+	var root := _root()
+	if root == null:
+		return
+	var length := from.distance_to(to)
+	if length &lt; 0.1:
+		return
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(width, width, 1.0)
+	mi.mesh = bm
+	var mat := _unshaded(color)
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	mi.global_position = (from + to) * 0.5
+	mi.look_at(to, Vector3.UP)
+	mi.scale = Vector3(1.0, 1.0, length)
+	var tw := create_tween()
+	tw.tween_property(mat, &quot;albedo_color:a&quot;, 0.0, 0.09)
+	tw.tween_callback(mi.queue_free)
+
+
+## فلاش لحظة الطلقة + ضوء سريع.
+func muzzle_flash(pos: Vector3, color: Color) -&gt; void:
+	var root := _root()
+	if root == null:
+		return
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.10
+	sm.height = 0.20
+	sm.radial_segments = 8
+	sm.rings = 4
+	mi.mesh = sm
+	var mat := _unshaded(Color(color.r, color.g, color.b, 1.0))
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	mi.global_position = pos
+
+	var light := OmniLight3D.new()
+	light.light_color = color
+	light.light_energy = 4.0
+	light.omni_range = 5.0
+	root.add_child(light)
+	light.global_position = pos
+
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(mi, &quot;scale&quot;, Vector3(2.6, 2.6, 2.6), 0.07)
+	tw.tween_property(mat, &quot;albedo_color:a&quot;, 0.0, 0.10)
+	tw.tween_property(light, &quot;light_energy&quot;, 0.0, 0.10)
+	tw.chain().tween_callback(mi.queue_free)
+	tw.chain().tween_callback(light.queue_free)
+
+
+## شرارات الاصطدام + أثر صغير على السطح.
+func impact(pos: Vector3, normal: Vector3, color: Color) -&gt; void:
+	var root := _root()
+	if root == null:
+		return
+	var p := CPUParticles3D.new()
+	p.amount = 12
+	p.lifetime = 0.35
+	p.one_shot = true
+	p.explosiveness = 0.95
+	p.direction = normal
+	p.spread = 40.0
+	p.initial_velocity_min = 2.5
+	p.initial_velocity_max = 7.0
+	p.gravity = Vector3(0.0, -14.0, 0.0)
+	p.scale_amount_min = 0.02
+	p.scale_amount_max = 0.06
+	p.color = color
+	var qm := QuadMesh.new()
+	qm.size = Vector2(1.0, 1.0)
+	p.mesh = qm
+	p.material_override = _unshaded(color)
+	root.add_child(p)
+	p.global_position = pos
+	p.emitting = true
+	get_tree().create_timer(1.2).timeout.connect(p.queue_free)
+
+	# أثر (ديكال) بسيط: مربع غامق ملزوق على السطح
+	var d := MeshInstance3D.new()
+	var dq := QuadMesh.new()
+	dq.size = Vector2(0.20, 0.20)
+	d.mesh = dq
+	var dm := _unshaded(Color(0.02, 0.02, 0.03, 0.85))
+	dm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	d.material_override = dm
+	d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(d)
+	d.global_position = pos + normal * 0.012
+	var up := Vector3.UP
+	if absf(normal.dot(Vector3.UP)) &gt; 0.95:
+		up = Vector3.FORWARD
+	d.look_at(pos - normal, up)
+	_decals.append(d)
+	if _decals.size() &gt; MAX_DECALS:
+		var old: Node = _decals.pop_front()
+		if is_instance_valid(old):
+			old.queue_free()
+
+
+## انفجار الصاروخ: كورة ضوء بتكبر + شرارات + فلاش ضوء + اهتزاز.
+func explosion(pos: Vector3, radius: float) -&gt; void:
+	var root := _root()
+	if root == null:
+		return
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.5
+	sm.height = 1.0
+	sm.radial_segments = 16
+	sm.rings = 8
+	mi.mesh = sm
+	var mat := _unshaded(Color(1.0, 0.72, 0.30, 0.95))
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	mi.global_position = pos
+
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.65, 0.30)
+	light.light_energy = 14.0
+	light.omni_range = radius * 2.4
+	root.add_child(light)
+	light.global_position = pos
+
+	var p := CPUParticles3D.new()
+	p.amount = 40
+	p.lifetime = 0.9
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.direction = Vector3.UP
+	p.spread = 180.0
+	p.initial_velocity_min = 6.0
+	p.initial_velocity_max = 18.0
+	p.gravity = Vector3(0.0, -10.0, 0.0)
+	p.scale_amount_min = 0.05
+	p.scale_amount_max = 0.16
+	p.color = Color(1.0, 0.55, 0.20)
+	var qm := QuadMesh.new()
+	qm.size = Vector2(1.0, 1.0)
+	p.mesh = qm
+	p.material_override = _unshaded(Color(1.0, 0.6, 0.25))
+	root.add_child(p)
+	p.global_position = pos
+	p.emitting = true
+
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(mi, &quot;scale&quot;, Vector3.ONE * radius * 1.7, 0.28)
+	tw.tween_property(mat, &quot;albedo_color:a&quot;, 0.0, 0.38)
+	tw.tween_property(light, &quot;light_energy&quot;, 0.0, 0.45)
+	tw.chain().tween_callback(mi.queue_free)
+	tw.chain().tween_callback(light.queue_free)
+	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
+	shake.emit(clampf(radius * 0.16, 0.2, 1.0))
+</code></pre></section><section id="scripts/fx.gd.uid"><h2>scripts/fx.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="26">نسخ الكود</button></h2><pre><code id="c26">uid://nlmnlkkvr03p
+</code></pre></section><section id="scripts/game.gd"><h2>scripts/game.gd <span class="ln">204 سطر</span><button class="copy" data-i="27">نسخ الكود</button></h2><pre><code id="c27">extends Node3D
+## Game — مدير المباراة
+##
+## بيبني الساحة، بينزّل اللاعب والبوتات والأسلحة، وبيتابع النتيجة وآخر القتلات
+## وإعادة الظهور، ولحد ما حد يوصل لعدد القتلات المطلوب.
+
+const BOT_NAMES := [&quot;نمر&quot;, &quot;صقر&quot;, &quot;ظل&quot;, &quot;فهد&quot;]
+const BOT_WEAPONS := [&quot;smg&quot;, &quot;shotgun&quot;, &quot;pistol&quot;, &quot;rocket&quot;]
+const BOT_SKILL := [0.62, 0.70, 0.66, 0.55]
+const PICKUP_WEAPONS := [&quot;shotgun&quot;, &quot;rocket&quot;, &quot;smg&quot;, &quot;pistol&quot;, &quot;smg&quot;, &quot;shotgun&quot;]
+const RESPAWN_TIME := 3.0
+
+@export var kill_target := 20
+
+var arena: Node3D
+var player: Player
+var bots: Array[Bot] = []
+var hud: CanvasLayer
+
+var blue_spawns: Array[Vector3] = []
+var red_spawns: Array[Vector3] = []
+var roam_points: Array[Vector3] = []
+
+var player_kills := 0
+var enemy_kills := 0
+var round_active := false
+var ended := false
+var paused := false
+
+
+func _ready() -&gt; void:
+	randomize()
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	# الساحة
+	var arena_scene := load(&quot;res://scenes/arena.tscn&quot;) as PackedScene
+	arena = arena_scene.instantiate()
+	add_child(arena)
+	blue_spawns = arena.blue_spawns
+	red_spawns = arena.red_spawns
+	roam_points = arena.roam_points
+
+	# الواجهة
+	var hud_scene := load(&quot;res://scenes/hud.tscn&quot;) as PackedScene
+	hud = hud_scene.instantiate()
+	add_child(hud)
+	hud.pause_requested.connect(_toggle_pause)
+	hud.restart_requested.connect(_restart)
+	hud.menu_requested.connect(_to_menu)
+
+	_spawn_player()
+	_spawn_bots()
+	_spawn_pickups()
+
+	hud.bind_player(player)
+	hud.set_score(0, 0, kill_target)
+	_start_countdown()
+
+
+# ---------------------------------------------------------------- التجهيز
+
+func _spawn_player() -&gt; void:
+	var scene := load(&quot;res://scenes/player.tscn&quot;) as PackedScene
+	player = scene.instantiate()
+	player.team = 0
+	player.actor_name = &quot;أنت&quot;
+	add_child(player)
+	var spawn := blue_spawns[randi() % blue_spawns.size()]
+	player.global_position = spawn
+	player.rotation.y = 0.0
+	player.died.connect(_on_actor_died)
+
+
+func _spawn_bots() -&gt; void:
+	var scene := load(&quot;res://scenes/bot.tscn&quot;) as PackedScene
+	for i in BOT_NAMES.size():
+		var b := scene.instantiate() as Bot
+		b.team = 1
+		b.actor_name = BOT_NAMES[i]
+		b.roam_points = roam_points
+		add_child(b)
+		var spawn := red_spawns[i % red_spawns.size()]
+		b.global_position = spawn
+		b.rotation.y = PI
+		b.setup(BOT_WEAPONS[i % BOT_WEAPONS.size()], BOT_SKILL[i % BOT_SKILL.size()])
+		b.died.connect(_on_actor_died)
+		bots.append(b)
+
+
+func _spawn_pickups() -&gt; void:
+	var scene := load(&quot;res://scenes/pickup.tscn&quot;) as PackedScene
+	for i in PICKUP_WEAPONS.size():
+		if i &gt;= arena.pickup_spots.size():
+			break
+		var p := scene.instantiate()
+		p.weapon_id = PICKUP_WEAPONS[i]
+		add_child(p)
+		p.global_position = arena.pickup_spots[i]
+
+
+func _start_countdown() -&gt; void:
+	round_active = false
+	ended = false
+	player.can_move = false
+	for b in bots:
+		b.can_move = false
+	await get_tree().create_timer(0.7).timeout
+	for i in 3:
+		hud.show_center(str(3 - i), 0.75)
+		Sfx.play(&quot;beep&quot;, -3.0)
+		await get_tree().create_timer(0.75).timeout
+	hud.show_center(&quot;ابدأ!&quot;, 0.8)
+	Sfx.play(&quot;go&quot;, -3.0)
+	player.can_move = true
+	for b in bots:
+		b.can_move = true
+	round_active = true
+	hud.hide_hint()
+
+
+# ---------------------------------------------------------------- الموت والنتيجة
+
+func _on_actor_died(victim: Actor, killer: Actor) -&gt; void:
+	if ended:
+		return
+
+	var weapon_name := &quot;&quot;
+	if killer != null and killer.weapon != null:
+		weapon_name = WeaponDB.display_name(killer.weapon.weapon_id)
+
+	if victim == player:
+		enemy_kills += 1
+		var kname := killer.actor_name if killer != null else &quot;الساحة&quot;
+		hud.feed(kname, &quot;أنت&quot;, weapon_name, false)
+		Sfx.play(&quot;death&quot;, -3.0)
+		hud.show_respawn(RESPAWN_TIME)
+	elif killer == player:
+		player_kills += 1
+		hud.feed(&quot;أنت&quot;, victim.actor_name, weapon_name, true)
+
+	hud.set_score(player_kills, enemy_kills, kill_target)
+
+	if player_kills &gt;= kill_target:
+		_end_round(true)
+		return
+	if enemy_kills &gt;= kill_target:
+		_end_round(false)
+		return
+
+	_respawn_later(victim)
+
+
+func _respawn_later(actor: Actor) -&gt; void:
+	var is_player := actor == player
+	var spawn: Vector3
+	if is_player:
+		spawn = blue_spawns[randi() % blue_spawns.size()]
+	else:
+		spawn = red_spawns[randi() % red_spawns.size()]
+	await get_tree().create_timer(RESPAWN_TIME).timeout
+	if ended or not is_instance_valid(actor):
+		return
+	actor.respawn(spawn)
+	if actor is Bot:
+		(actor as Bot).state = Bot.State.ROAM
+	if is_player:
+		hud.show_respawn(0.0)
+		hud._sub.text = &quot;&quot;
+
+
+func _end_round(won: bool) -&gt; void:
+	ended = true
+	round_active = false
+	player.can_move = false
+	for b in bots:
+		b.can_move = false
+	hud.show_end(won, player_kills, enemy_kills)
+	Sfx.play(&quot;win&quot; if won else &quot;lose&quot;, -3.0)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+# ---------------------------------------------------------------- التحكم
+
+func _toggle_pause() -&gt; void:
+	if ended:
+		return
+	paused = not paused
+	get_tree().paused = paused
+	hud.set_paused(paused)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
+
+
+func _restart() -&gt; void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	get_tree().reload_current_scene()
+
+
+func _to_menu() -&gt; void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file(&quot;res://scenes/main_menu.tscn&quot;)
+</code></pre></section><section id="scripts/game.gd.uid"><h2>scripts/game.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="28">نسخ الكود</button></h2><pre><code id="c28">uid://bpuktf1u2hfa3
+</code></pre></section><section id="scripts/hud.gd"><h2>scripts/hud.gd <span class="ln">485 سطر</span><button class="copy" data-i="29">نسخ الكود</button></h2><pre><code id="c29">extends CanvasLayer
+## HUD — واجهة اللعب
+##
+## كل الواجهة بتتبني بالكود: الصحة والدرع، السلاح والذخيرة، النتيجة، آخر القتلات،
+## العلامة في النص (crosshair)، عدّاد البداية، شاشة الفوز/الخسارة، وقائمة الإيقاف.
+
+signal pause_requested
+signal restart_requested
+signal menu_requested
+
+const FEED_LIFE := 5.0
+
+
+# ---------------------------------------------------------------- عناصر مرسومة
+
+## شريط (صحة/درع/إعادة تذخير) مرسوم بالكود.
+class StatBar extends Control:
+	var ratio := 1.0
+	var color := Color(0.4, 1.0, 0.6)
+	var back := Color(0.0, 0.0, 0.0, 0.55)
+
+	func set_ratio(r: float) -&gt; void:
+		ratio = clampf(r, 0.0, 1.0)
+		queue_redraw()
+
+	func set_color(c: Color) -&gt; void:
+		color = c
+		queue_redraw()
+
+	func _draw() -&gt; void:
+		var full := Rect2(Vector2.ZERO, size)
+		draw_rect(full, back)
+		var inner_w: float = maxf(0.0, (size.x - 4.0) * ratio)
+		draw_rect(Rect2(Vector2(2, 2), Vector2(inner_w, size.y - 4.0)), color)
+		draw_rect(full, Color(color.r, color.g, color.b, 0.85), false, 2.0)
+
+
+## علامة التصويب + علامة الإصابة.
+class Crosshair extends Control:
+	var gap := 8.0
+	var length := 11.0
+	var thickness := 2.0
+	var color := Color(0.95, 1.0, 1.0, 0.85)
+	var hit_timer := 0.0
+	var headshot := false
+
+	func _draw() -&gt; void:
+		var c := size * 0.5
+		for dir in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			draw_line(c + dir * gap, c + dir * (gap + length), color, thickness)
+		draw_circle(c, 1.5, color)
+		if hit_timer &gt; 0.0:
+			var hc := Color(1.0, 0.35, 0.35, clampf(hit_timer * 4.0, 0.0, 1.0))
+			if headshot:
+				hc = Color(1.0, 0.85, 0.25, clampf(hit_timer * 4.0, 0.0, 1.0))
+			var r := 13.0
+			for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+				draw_line(c + d * 6.0, c + d * r, hc, 2.5)
+
+
+# ---------------------------------------------------------------- حالة
+
+var player: Player = null
+
+var _root: Control
+var _crosshair: Crosshair
+var _flash: ColorRect
+
+var _hp_bar: StatBar
+var _ar_bar: StatBar
+var _hp_label: Label
+var _ar_label: Label
+
+var _weapon_label: Label
+var _ammo_label: Label
+var _reserve_label: Label
+var _reload_bar: StatBar
+
+var _score_label: Label
+var _target_label: Label
+var _feed: VBoxContainer
+var _center: Label
+var _sub: Label
+var _hint: Label
+
+var _end_panel: PanelContainer
+var _end_title: Label
+var _end_score: Label
+var _pause_panel: PanelContainer
+
+var _center_time := 0.0
+var _reload_duration := 1.0
+var _feed_items: Array[Node] = []
+
+
+func _ready() -&gt; void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 10
+	_build()
+
+
+func _build() -&gt; void:
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+
+	# فلاش أحمر لما تتضرب
+	_flash = ColorRect.new()
+	_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_flash.color = Color(0.8, 0.05, 0.05, 0.0)
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_flash)
+
+	# علامة التصويب
+	_crosshair = Crosshair.new()
+	_crosshair.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_crosshair)
+
+	# --- الصحة والدرع (تحت شمال) ---
+	var hp_panel := PanelContainer.new()
+	hp_panel.add_theme_stylebox_override(&quot;panel&quot;, UITheme.panel_style(UITheme.NEON, 2, 12))
+	_root.add_child(hp_panel)
+	hp_panel.anchor_left = 0.0
+	hp_panel.anchor_top = 1.0
+	hp_panel.anchor_right = 0.0
+	hp_panel.anchor_bottom = 1.0
+	hp_panel.offset_left = 26
+	hp_panel.offset_top = -188
+	hp_panel.offset_right = 356
+	hp_panel.offset_bottom = -26
+
+	var hp_box := VBoxContainer.new()
+	hp_box.add_theme_constant_override(&quot;separation&quot;, 6)
+	hp_panel.add_child(hp_box)
+
+	var hp_head := HBoxContainer.new()
+	hp_box.add_child(hp_head)
+	_hp_label = UITheme.label(&quot;الصحة ١٠٠&quot;, 20, UITheme.TEXT, true)
+	hp_head.add_child(_hp_label)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hp_head.add_child(spacer)
+	_ar_label = UITheme.label(&quot;الدرع ٥٠&quot;, 18, UITheme.NEON, false)
+	hp_head.add_child(_ar_label)
+
+	_hp_bar = StatBar.new()
+	_hp_bar.custom_minimum_size = Vector2(280, 22)
+	_hp_bar.set_color(Color(0.30, 0.95, 0.55))
+	hp_box.add_child(_hp_bar)
+
+	_ar_bar = StatBar.new()
+	_ar_bar.custom_minimum_size = Vector2(280, 14)
+	_ar_bar.set_color(Color(0.30, 0.80, 1.00))
+	hp_box.add_child(_ar_bar)
+
+	# --- السلاح والذخيرة (تحت يمين) ---
+	var wp_panel := PanelContainer.new()
+	wp_panel.add_theme_stylebox_override(&quot;panel&quot;, UITheme.panel_style(UITheme.PINK, 2, 12))
+	_root.add_child(wp_panel)
+	wp_panel.anchor_left = 1.0
+	wp_panel.anchor_top = 1.0
+	wp_panel.anchor_right = 1.0
+	wp_panel.anchor_bottom = 1.0
+	wp_panel.offset_left = -356
+	wp_panel.offset_top = -188
+	wp_panel.offset_right = -26
+	wp_panel.offset_bottom = -26
+
+	var wp_box := VBoxContainer.new()
+	wp_box.add_theme_constant_override(&quot;separation&quot;, 2)
+	wp_panel.add_child(wp_box)
+
+	_weapon_label = UITheme.label(&quot;مسدس&quot;, 20, UITheme.TEXT, true)
+	_weapon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	wp_box.add_child(_weapon_label)
+
+	var ammo_row := HBoxContainer.new()
+	ammo_row.alignment = BoxContainer.ALIGNMENT_END
+	wp_box.add_child(ammo_row)
+	_ammo_label = UITheme.label(&quot;١٢&quot;, 36, UITheme.NEON, true)
+	ammo_row.add_child(_ammo_label)
+	_reserve_label = UITheme.label(&quot; / ٩٦&quot;, 22, UITheme.TEXT_DIM, false)
+	ammo_row.add_child(_reserve_label)
+
+	_reload_bar = StatBar.new()
+	_reload_bar.custom_minimum_size = Vector2(280, 8)
+	_reload_bar.set_color(Color(1.0, 0.80, 0.30))
+	_reload_bar.set_ratio(0.0)
+	wp_box.add_child(_reload_bar)
+
+	# --- النتيجة (فوق في النص) ---
+	var score_panel := PanelContainer.new()
+	score_panel.add_theme_stylebox_override(&quot;panel&quot;, UITheme.panel_style(UITheme.NEON_DIM, 2, 14, UITheme.PANEL_BG_SOFT))
+	_root.add_child(score_panel)
+	score_panel.anchor_left = 0.5
+	score_panel.anchor_top = 0.0
+	score_panel.anchor_right = 0.5
+	score_panel.anchor_bottom = 0.0
+	score_panel.offset_left = -230
+	score_panel.offset_top = 16
+	score_panel.offset_right = 230
+	score_panel.offset_bottom = 92
+
+	var score_box := VBoxContainer.new()
+	score_box.add_theme_constant_override(&quot;separation&quot;, 0)
+	score_panel.add_child(score_box)
+	_score_label = UITheme.label(&quot;أنت ٠    —    ٠ الأعداء&quot;, 26, UITheme.TEXT, true)
+	_score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	score_box.add_child(_score_label)
+	_target_label = UITheme.label(&quot;أول من يوصل ٢٠ قتلة يفوز&quot;, 15, UITheme.TEXT_DIM, false)
+	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	score_box.add_child(_target_label)
+
+	# --- آخر القتلات (فوق يمين) ---
+	_feed = VBoxContainer.new()
+	_feed.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_feed.add_theme_constant_override(&quot;separation&quot;, 6)
+	_root.add_child(_feed)
+	_feed.anchor_left = 1.0
+	_feed.anchor_top = 0.0
+	_feed.anchor_right = 1.0
+	_feed.anchor_bottom = 0.0
+	_feed.offset_left = -420
+	_feed.offset_top = 104
+	_feed.offset_right = -26
+	_feed.offset_bottom = 420
+
+	# --- رسايل النص (عدّاد، قتل، فوز) ---
+	_center = UITheme.label(&quot;&quot;, 84, Color(1, 1, 1), true)
+	_center.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_center.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_center.add_theme_color_override(&quot;font_outline_color&quot;, Color(0, 0, 0, 0.85))
+	_center.add_theme_constant_override(&quot;outline_size&quot;, 12)
+	_root.add_child(_center)
+	_center.anchor_left = 0.0
+	_center.anchor_top = 0.35
+	_center.anchor_right = 1.0
+	_center.anchor_bottom = 0.35
+	_center.offset_top = -70
+	_center.offset_bottom = 70
+
+	_sub = UITheme.label(&quot;&quot;, 30, UITheme.TEXT, true)
+	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sub.add_theme_color_override(&quot;font_outline_color&quot;, Color(0, 0, 0, 0.85))
+	_sub.add_theme_constant_override(&quot;outline_size&quot;, 8)
+	_root.add_child(_sub)
+	_sub.anchor_left = 0.0
+	_sub.anchor_top = 0.58
+	_sub.anchor_right = 1.0
+	_sub.anchor_bottom = 0.58
+	_sub.offset_top = -30
+	_sub.offset_bottom = 30
+
+	# --- تلميح التحكم (أول اللعب) ---
+	_hint = UITheme.label(&quot;WASD حركة • Shift جري • مسافة نطة • كليك طلق • كليك يمين تصويب • R تذخير • ١-٤ تبديل سلاح • Esc إيقاف&quot;, 17, UITheme.TEXT_DIM, false)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_root.add_child(_hint)
+	_hint.anchor_left = 0.0
+	_hint.anchor_top = 1.0
+	_hint.anchor_right = 1.0
+	_hint.anchor_bottom = 1.0
+	_hint.offset_top = -104
+	_hint.offset_bottom = -76
+
+	# --- شاشة النهاية ---
+	_end_panel = _make_center_panel()
+	var end_box := VBoxContainer.new()
+	end_box.add_theme_constant_override(&quot;separation&quot;, 14)
+	end_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_end_panel.add_child(end_box)
+	_end_title = UITheme.label(&quot;فزت!&quot;, 64, UITheme.NEON, true)
+	_end_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	end_box.add_child(_end_title)
+	_end_score = UITheme.label(&quot;&quot;, 24, UITheme.TEXT, false)
+	_end_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	end_box.add_child(_end_score)
+	var end_hint := UITheme.label(&quot;R إعادة اللعب  •  Esc القائمة الرئيسية&quot;, 20, UITheme.TEXT_DIM, false)
+	end_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	end_box.add_child(end_hint)
+	_end_panel.visible = false
+
+	# --- قائمة الإيقاف ---
+	_pause_panel = _make_center_panel()
+	var pause_box := VBoxContainer.new()
+	pause_box.add_theme_constant_override(&quot;separation&quot;, 12)
+	pause_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_pause_panel.add_child(pause_box)
+	var pause_title := UITheme.label(&quot;إيقاف مؤقت&quot;, 42, UITheme.NEON, true)
+	pause_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_box.add_child(pause_title)
+
+	var b_resume := UITheme.button(&quot;استمرار&quot;, 24)
+	b_resume.pressed.connect(func(): pause_requested.emit())
+	pause_box.add_child(b_resume)
+	var b_restart := UITheme.button(&quot;إعادة من الأول&quot;, 24)
+	b_restart.pressed.connect(func(): restart_requested.emit())
+	pause_box.add_child(b_restart)
+	var b_menu := UITheme.button(&quot;القائمة الرئيسية&quot;, 24)
+	b_menu.pressed.connect(func(): menu_requested.emit())
+	pause_box.add_child(b_menu)
+	_pause_panel.visible = false
+
+
+func _make_center_panel() -&gt; PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override(&quot;panel&quot;, UITheme.panel_style(UITheme.NEON, 3, 18, Color(0.02, 0.04, 0.08, 0.92)))
+	_root.add_child(p)
+	p.anchor_left = 0.5
+	p.anchor_top = 0.5
+	p.anchor_right = 0.5
+	p.anchor_bottom = 0.5
+	p.offset_left = -300
+	p.offset_top = -190
+	p.offset_right = 300
+	p.offset_bottom = 190
+	return p
+
+
+# ---------------------------------------------------------------- الربط باللاعب
+
+func bind_player(p: Player) -&gt; void:
+	player = p
+	p.health_changed.connect(_on_health)
+	p.died.connect(_on_player_died)
+	if p.weapon != null:
+		p.weapon.ammo_changed.connect(_on_ammo)
+		p.weapon.weapon_changed.connect(_on_weapon_changed)
+		p.weapon.reload_started.connect(_on_reload_started)
+		p.weapon.hit_confirmed.connect(_on_hit)
+		_on_ammo(p.weapon.mag, p.weapon.reserve)
+		_on_weapon_changed(p.weapon.weapon_id)
+	_on_health(p.health, p.armor)
+
+
+func _on_health(hp: float, ar: float) -&gt; void:
+	_hp_bar.set_ratio(hp / 100.0)
+	_ar_bar.set_ratio(ar / 50.0)
+	_hp_label.text = &quot;الصحة %s&quot; % _ar_num(int(round(hp)))
+	_ar_label.text = &quot;الدرع %s&quot; % _ar_num(int(round(ar)))
+
+
+func _on_ammo(mag: int, reserve: int) -&gt; void:
+	_ammo_label.text = _ar_num(mag)
+	_reserve_label.text = &quot; / %s&quot; % _ar_num(reserve)
+
+
+func _on_weapon_changed(id: String) -&gt; void:
+	_weapon_label.text = WeaponDB.display_name(id)
+	_reload_bar.set_ratio(0.0)
+
+
+func _on_reload_started(duration: float) -&gt; void:
+	_reload_duration = maxf(duration, 0.1)
+
+
+func _on_hit(headshot: bool) -&gt; void:
+	_crosshair.hit_timer = 0.22
+	_crosshair.headshot = headshot
+	Sfx.play(&quot;hit&quot;, -12.0, 1.35 if headshot else 1.0)
+
+
+func _on_player_died(_victim: Actor, _killer: Actor) -&gt; void:
+	_flash.color = Color(0.8, 0.05, 0.05, 0.35)
+	var tw := create_tween()
+	tw.tween_property(_flash, &quot;color:a&quot;, 0.0, 0.5)
+
+
+# ---------------------------------------------------------------- واجهة برمجية
+
+func set_score(player_kills: int, enemy_kills: int, target: int) -&gt; void:
+	_score_label.text = &quot;أنت %s    —    %s الأعداء&quot; % [_ar_num(player_kills), _ar_num(enemy_kills)]
+	_target_label.text = &quot;أول من يوصل %s قتلة يفوز&quot; % _ar_num(target)
+
+
+func feed(killer: String, victim: String, weapon: String, killer_is_player: bool) -&gt; void:
+	var p := PanelContainer.new()
+	var col := UITheme.NEON if killer_is_player else UITheme.PINK
+	p.add_theme_stylebox_override(&quot;panel&quot;, UITheme.panel_style(col, 2, 8, Color(0.02, 0.04, 0.08, 0.75)))
+	var txt := &quot;%s  ⚔  %s&quot; % [killer, victim]
+	if weapon != &quot;&quot;:
+		txt = &quot;%s  ⚔  %s   (%s)&quot; % [killer, victim, weapon]
+	var l := UITheme.label(txt, 17, UITheme.TEXT, false)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	p.add_child(l)
+	_feed.add_child(p)
+	_feed_items.append(p)
+	while _feed_items.size() &gt; 5:
+		var old: Node = _feed_items.pop_front()
+		if is_instance_valid(old):
+			old.queue_free()
+	var tw := create_tween()
+	tw.tween_interval(FEED_LIFE)
+	tw.tween_property(p, &quot;modulate:a&quot;, 0.0, 0.6)
+	tw.tween_callback(p.queue_free)
+
+
+## رسالة كبيرة في نص الشاشة.
+func show_center(text: String, seconds: float = 1.0, sub: String = &quot;&quot;) -&gt; void:
+	_center.text = text
+	_sub.text = sub
+	_center_time = seconds
+	_center.modulate.a = 1.0
+	_sub.modulate.a = 1.0
+	_center.scale = Vector2(1.25, 1.25)
+	_center.pivot_offset = _center.size * 0.5
+	var tw := create_tween()
+	tw.tween_property(_center, &quot;scale&quot;, Vector2.ONE, 0.22)
+
+
+func show_respawn(seconds: float) -&gt; void:
+	_sub.text = &quot;هترجع للساحة بعد %s&quot; % _ar_num(int(ceil(seconds)))
+	_sub.modulate.a = 1.0
+
+
+func show_end(won: bool, player_kills: int = 0, enemy_kills: int = 0) -&gt; void:
+	_end_title.text = &quot;فزت يا كينج!&quot; if won else &quot;خسرت الجولة&quot;
+	_end_title.add_theme_color_override(&quot;font_color&quot;, UITheme.NEON if won else UITheme.PINK)
+	_end_score.text = &quot;أنت %s  —  %s الأعداء&quot; % [_ar_num(player_kills), _ar_num(enemy_kills)]
+	_end_panel.visible = true
+	_center.text = &quot;&quot;
+	_sub.text = &quot;&quot;
+
+
+func set_paused(on: bool) -&gt; void:
+	_pause_panel.visible = on
+
+
+func hide_hint() -&gt; void:
+	var tw := create_tween()
+	tw.tween_property(_hint, &quot;modulate:a&quot;, 0.0, 0.8)
+
+
+# ---------------------------------------------------------------- كل فريم
+
+func _process(delta: float) -&gt; void:
+	if _center_time &gt; 0.0:
+		_center_time -= delta
+		if _center_time &lt;= 0.0:
+			var tw := create_tween()
+			tw.tween_property(_center, &quot;modulate:a&quot;, 0.0, 0.35)
+			tw.parallel().tween_property(_sub, &quot;modulate:a&quot;, 0.0, 0.35)
+
+	if _crosshair.hit_timer &gt; 0.0:
+		_crosshair.hit_timer = maxf(_crosshair.hit_timer - delta, 0.0)
+
+	# علامة التصويب بتتوسع مع التششيت وبتضيق وقت التصويب
+	if player != null and player.weapon != null:
+		var gap: float = 7.0 + player.weapon.bloom * 5.5
+		if player.aiming:
+			gap = 4.0 + player.weapon.bloom * 2.0
+		_crosshair.gap = gap
+		if player.weapon.reload_left &gt; 0.0:
+			_reload_bar.set_ratio(1.0 - player.weapon.reload_left / _reload_duration)
+		else:
+			_reload_bar.set_ratio(0.0)
+	_crosshair.queue_redraw()
+
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+	if event.is_action_pressed(&quot;pause&quot;):
+		pause_requested.emit()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo:
+		var key := event as InputEventKey
+		if _end_panel.visible and (key.physical_keycode == KEY_R or key.physical_keycode == KEY_ENTER):
+			restart_requested.emit()
+			get_viewport().set_input_as_handled()
+
+
+# ---------------------------------------------------------------- أرقام عربية
+
+## بنحوّل الأرقام لأرقام عربية-هندية (٠١٢٣٤٥٦٧٨٩) عشان الشكل يبقى عربي بالكامل.
+func _ar_num(n: int) -&gt; String:
+	var digits := [&quot;٠&quot;, &quot;١&quot;, &quot;٢&quot;, &quot;٣&quot;, &quot;٤&quot;, &quot;٥&quot;, &quot;٦&quot;, &quot;٧&quot;, &quot;٨&quot;, &quot;٩&quot;]
+	var s := str(absi(n))
+	var out := &quot;&quot;
+	for ch in s:
+		var idx := int(ch)
+		out += digits[idx]
+	if n &lt; 0:
+		out = &quot;-&quot; + out
+	return out
+</code></pre></section><section id="scripts/hud.gd.uid"><h2>scripts/hud.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="30">نسخ الكود</button></h2><pre><code id="c30">uid://c0ribl12njny8
+</code></pre></section><section id="scripts/main_menu.gd"><h2>scripts/main_menu.gd <span class="ln">265 سطر</span><button class="copy" data-i="31">نسخ الكود</button></h2><pre><code id="c31">extends Node3D
+## MainMenu — القائمة الرئيسية
+##
+## خلفية 3D (شخصيتين واقفين في ساحة نيون) + واجهة عربية: العب، التحكم، خروج.
+
+var camera: Camera3D
+var _t := 0.0
+var _controls_panel: PanelContainer
+var _ui: CanvasLayer
+
+
+func _ready() -&gt; void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_build_world()
+	_build_ui()
+
+
+func _process(delta: float) -&gt; void:
+	_t += delta
+	if camera != null:
+		var r := 5.4
+		camera.position = Vector3(sin(_t * 0.18) * r, 2.1 + sin(_t * 0.5) * 0.08, cos(_t * 0.18) * r)
+		camera.look_at(Vector3(0, 1.15, 0), Vector3.UP)
+
+
+# ---------------------------------------------------------------- الخلفية 3D
+
+func _build_world() -&gt; void:
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.01, 0.02, 0.06)
+	sky_mat.sky_horizon_color = Color(0.08, 0.05, 0.16)
+	sky_mat.ground_bottom_color = Color(0.01, 0.01, 0.02)
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.5
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.09, 0.07, 0.18)
+	env.fog_density = 0.02
+	env.glow_enabled = true
+	env.glow_intensity = 0.9
+	env.glow_bloom = 0.15
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	we.environment = env
+	add_child(we)
+
+	camera = Camera3D.new()
+	camera.fov = 55.0
+	camera.position = Vector3(0, 2.1, 5.4)
+	add_child(camera)
+	camera.look_at(Vector3(0, 1.15, 0), Vector3.UP)
+	camera.current = true
+
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color(0.6, 0.65, 1.0)
+	sun.light_energy = 0.5
+	sun.rotation_degrees = Vector3(-45, -30, 0)
+	sun.shadow_enabled = true
+	add_child(sun)
+
+	# أرضية دائرية
+	var floor_mi := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 3.6
+	cyl.bottom_radius = 3.6
+	cyl.height = 0.4
+	floor_mi.mesh = cyl
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color(0.10, 0.11, 0.15)
+	fm.metallic = 0.6
+	fm.roughness = 0.4
+	floor_mi.material_override = fm
+	floor_mi.position = Vector3(0, -0.2, 0)
+	add_child(floor_mi)
+
+	# حلقة نيون على الأرض
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 3.35
+	torus.outer_radius = 3.6
+	torus.rings = 48
+	torus.ring_segments = 8
+	ring.mesh = torus
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = Color(0.25, 0.95, 1.0)
+	rm.emission_enabled = true
+	rm.emission = Color(0.25, 0.95, 1.0)
+	rm.emission_energy_multiplier = 3.0
+	ring.material_override = rm
+	ring.position = Vector3(0, 0.02, 0)
+	add_child(ring)
+
+	# شخصيتين: واحدة بتبص للتانية
+	var blue := CharacterModel.new()
+	add_child(blue)
+	blue.build({&quot;main&quot;: Color(0.16, 0.42, 0.85), &quot;accent&quot;: Color(0.25, 0.95, 1.0)})
+	blue.position = Vector3(-1.1, 0, 0.2)
+	blue.rotation.y = deg_to_rad(70.0)
+	blue.hold_weapon(&quot;smg&quot;)
+	blue.show_health(false)
+
+	var red := CharacterModel.new()
+	add_child(red)
+	red.build({&quot;main&quot;: Color(0.72, 0.16, 0.26), &quot;accent&quot;: Color(1.0, 0.30, 0.45)})
+	red.position = Vector3(1.1, 0, -0.2)
+	red.rotation.y = deg_to_rad(-110.0)
+	red.hold_weapon(&quot;shotgun&quot;)
+	red.show_health(false)
+
+	var l1 := OmniLight3D.new()
+	l1.light_color = Color(0.25, 0.95, 1.0)
+	l1.light_energy = 4.0
+	l1.omni_range = 9.0
+	l1.position = Vector3(-2.4, 2.6, 2.0)
+	add_child(l1)
+
+	var l2 := OmniLight3D.new()
+	l2.light_color = Color(1.0, 0.30, 0.45)
+	l2.light_energy = 4.0
+	l2.omni_range = 9.0
+	l2.position = Vector3(2.4, 2.6, 2.0)
+	add_child(l2)
+
+
+# ---------------------------------------------------------------- الواجهة
+
+func _build_ui() -&gt; void:
+	_ui = CanvasLayer.new()
+	_ui.layer = 10
+	add_child(_ui)
+
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(root)
+
+	# تعتيم خفيف تحت الكلام
+	var grad := ColorRect.new()
+	grad.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	grad.color = Color(0.0, 0.0, 0.02, 0.35)
+	grad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(grad)
+
+	var title := UITheme.label(&quot;هيفو أرينا&quot;, 92, Color(1, 1, 1), true)
+	title.add_theme_color_override(&quot;font_color&quot;, Color(0.85, 1.0, 1.0))
+	title.add_theme_color_override(&quot;font_outline_color&quot;, Color(0.10, 0.75, 0.95, 0.9))
+	title.add_theme_constant_override(&quot;outline_size&quot;, 16)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(title)
+	title.anchor_left = 0.0
+	title.anchor_right = 1.0
+	title.anchor_top = 0.0
+	title.anchor_bottom = 0.0
+	title.offset_top = 54
+	title.offset_bottom = 168
+
+	var sub := UITheme.label(&quot;ساحة قتال — بوتات وأسلحة ونيون&quot;, 24, UITheme.TEXT_DIM, false)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(sub)
+	sub.anchor_left = 0.0
+	sub.anchor_right = 1.0
+	sub.anchor_top = 0.0
+	sub.anchor_bottom = 0.0
+	sub.offset_top = 168
+	sub.offset_bottom = 202
+
+	# الأزرار
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override(&quot;separation&quot;, 14)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	root.add_child(box)
+	box.anchor_left = 0.5
+	box.anchor_right = 0.5
+	box.anchor_top = 1.0
+	box.anchor_bottom = 1.0
+	box.offset_left = -160
+	box.offset_right = 160
+	box.offset_top = -280
+	box.offset_bottom = -60
+
+	var b_play := UITheme.button(&quot;ابدأ اللعب&quot;, 28)
+	b_play.pressed.connect(_on_play)
+	box.add_child(b_play)
+
+	var b_controls := UITheme.button(&quot;التحكم&quot;, 24)
+	b_controls.pressed.connect(_on_controls)
+	box.add_child(b_controls)
+
+	var b_quit := UITheme.button(&quot;خروج&quot;, 24)
+	b_quit.pressed.connect(func(): get_tree().quit())
+	box.add_child(b_quit)
+
+	var foot := UITheme.label(&quot;Hevo Arena — Godot 4&quot;, 15, UITheme.TEXT_DIM, false)
+	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(foot)
+	foot.anchor_left = 0.0
+	foot.anchor_right = 1.0
+	foot.anchor_top = 1.0
+	foot.anchor_bottom = 1.0
+	foot.offset_top = -40
+	foot.offset_bottom = -16
+
+	# بانل التحكم
+	_controls_panel = PanelContainer.new()
+	_controls_panel.add_theme_stylebox_override(&quot;panel&quot;, UITheme.panel_style(UITheme.NEON, 2, 16, Color(0.02, 0.04, 0.08, 0.94)))
+	root.add_child(_controls_panel)
+	_controls_panel.anchor_left = 0.5
+	_controls_panel.anchor_right = 0.5
+	_controls_panel.anchor_top = 0.5
+	_controls_panel.anchor_bottom = 0.5
+	_controls_panel.offset_left = -320
+	_controls_panel.offset_right = 320
+	_controls_panel.offset_top = -230
+	_controls_panel.offset_bottom = 230
+	_controls_panel.visible = false
+
+	var cbox := VBoxContainer.new()
+	cbox.add_theme_constant_override(&quot;separation&quot;, 10)
+	_controls_panel.add_child(cbox)
+
+	var ctitle := UITheme.label(&quot;التحكم&quot;, 34, UITheme.NEON, true)
+	ctitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cbox.add_child(ctitle)
+
+	var rows := [
+		[&quot;W A S D&quot;, &quot;حركة&quot;],
+		[&quot;Shift&quot;, &quot;جري&quot;],
+		[&quot;مسافة&quot;, &quot;نطة&quot;],
+		[&quot;كليك شمال&quot;, &quot;ضرب نار&quot;],
+		[&quot;كليك يمين&quot;, &quot;تصويب (تششيت أقل)&quot;],
+		[&quot;R&quot;, &quot;إعادة تذخير&quot;],
+		[&quot;١ ٢ ٣ ٤&quot;, &quot;تبديل السلاح&quot;],
+		[&quot;عجلة الماوس&quot;, &quot;تبديل السلاح&quot;],
+		[&quot;Esc&quot;, &quot;إيقاف مؤقت&quot;],
+	]
+	for row in rows:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override(&quot;separation&quot;, 16)
+		var k := UITheme.label(String(row[0]), 20, UITheme.NEON, true)
+		k.custom_minimum_size = Vector2(150, 0)
+		h.add_child(k)
+		var v := UITheme.label(String(row[1]), 20, UITheme.TEXT, false)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(v)
+		cbox.add_child(h)
+
+	var close := UITheme.button(&quot;تمام&quot;, 22)
+	close.pressed.connect(_on_controls)
+	cbox.add_child(close)
+
+
+func _on_play() -&gt; void:
+	Sfx.play(&quot;pickup&quot;, -6.0)
+	get_tree().change_scene_to_file(&quot;res://scenes/game.tscn&quot;)
+
+
+func _on_controls() -&gt; void:
+	_controls_panel.visible = not _controls_panel.visible
+</code></pre></section><section id="scripts/main_menu.gd.uid"><h2>scripts/main_menu.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="32">نسخ الكود</button></h2><pre><code id="c32">uid://b2ey6cqm5ckou
+</code></pre></section><section id="scripts/pickup.gd"><h2>scripts/pickup.gd <span class="ln">132 سطر</span><button class="copy" data-i="33">نسخ الكود</button></h2><pre><code id="c33">extends Area3D
+## Pickup — سلاح مرمي في الساحة
+##
+## بيلف ويطلع وينزل، وأول ما اللاعب يلمسه بياخد السلاح + ذخيرة، وبعدين بيختفي
+## ويرجع تاني بعد شوية.
+
+@export var weapon_id := &quot;smg&quot;
+@export var respawn_time := 12.0
+
+var _visual: Node3D
+var _light: OmniLight3D
+var _label: Label3D
+var _active := true
+var _t := 0.0
+var _respawn_left := 0.0
+
+
+func _ready() -&gt; void:
+	add_to_group(&quot;pickups&quot;)
+	collision_layer = 4
+	collision_mask = 2          # بس الشخصيات
+	monitoring = true
+	body_entered.connect(_on_body_entered)
+	_build()
+
+
+func _build() -&gt; void:
+	var st := WeaponDB.stats(weapon_id)
+	var color: Color = st.get(&quot;color&quot;, Color(0.5, 0.9, 1.0))
+
+	_visual = Node3D.new()
+	add_child(_visual)
+	_visual.position = Vector3(0, 1.0, 0)
+
+	# جسم السلاح
+	var body := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	var size: Vector3 = st.get(&quot;gun&quot;, Vector3(0.1, 0.15, 0.45))
+	bm.size = size * 1.6
+	body.mesh = bm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = st.get(&quot;gun_color&quot;, Color(0.3, 0.3, 0.35))
+	m.metallic = 0.75
+	m.roughness = 0.3
+	m.emission_enabled = true
+	m.emission = color
+	m.emission_energy_multiplier = 0.8
+	body.material_override = m
+	_visual.add_child(body)
+
+	# حلقة نيون حوالين السلاح
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.55
+	tm.outer_radius = 0.62
+	tm.rings = 24
+	tm.ring_segments = 8
+	ring.mesh = tm
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = color
+	rm.emission_enabled = true
+	rm.emission = color
+	rm.emission_energy_multiplier = 2.5
+	ring.material_override = rm
+	_visual.add_child(ring)
+
+	# عمود ضوء خفيف من الأرض
+	var beam := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.28
+	cyl.bottom_radius = 0.42
+	cyl.height = 2.0
+	beam.mesh = cyl
+	var bmat := StandardMaterial3D.new()
+	bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bmat.albedo_color = Color(color.r, color.g, color.b, 0.16)
+	bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	beam.material_override = bmat
+	beam.position = Vector3(0, 1.0, 0)
+	add_child(beam)
+
+	_light = OmniLight3D.new()
+	_light.light_color = color
+	_light.light_energy = 1.8
+	_light.omni_range = 3.6
+	_light.position = Vector3(0, 1.1, 0)
+	add_child(_light)
+
+	_label = Label3D.new()
+	_label.text = String(st.get(&quot;name&quot;, weapon_id))
+	_label.font = UITheme.font_bold()
+	_label.font_size = 48
+	_label.pixel_size = 0.004
+	_label.modulate = color
+	_label.outline_size = 10
+	_label.outline_modulate = Color(0, 0, 0, 0.8)
+	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_label.position = Vector3(0, 2.0, 0)
+	add_child(_label)
+
+
+func _process(delta: float) -&gt; void:
+	_t += delta
+	if _visual != null and _active:
+		_visual.rotation.y += delta * 1.6
+		_visual.position.y = 1.0 + sin(_t * 2.2) * 0.12
+	if not _active:
+		_respawn_left -= delta
+		if _respawn_left &lt;= 0.0:
+			_set_active(true)
+
+
+func _set_active(on: bool) -&gt; void:
+	_active = on
+	visible = on
+	monitoring = on
+	if _light != null:
+		_light.visible = on
+
+
+func _on_body_entered(body: Node3D) -&gt; void:
+	if not _active:
+		return
+	var p := body as Player
+	if p == null or not p.alive:
+		return
+	p.give_weapon(weapon_id)
+	_set_active(false)
+	_respawn_left = respawn_time
+</code></pre></section><section id="scripts/pickup.gd.uid"><h2>scripts/pickup.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="34">نسخ الكود</button></h2><pre><code id="c34">uid://ci1h46oc3ltx3
+</code></pre></section><section id="scripts/player.gd"><h2>scripts/player.gd <span class="ln">214 سطر</span><button class="copy" data-i="35">نسخ الكود</button></h2><pre><code id="c35">class_name Player
+extends Actor
+## Player — اللاعب
+##
+## كاميرا تالتة شخص (خلف الكتف) + حركة + جري + نطة + تصويب + طلق.
+## بيستخدم Weapon نفسه اللي البوت بيستخدمه، وبيعرف ياخد أسلحة من الأرض.
+
+@export var walk_speed := 6.2
+@export var sprint_speed := 9.8
+@export var jump_velocity := 8.4
+@export var mouse_sensitivity := 0.0026
+@export var fov_normal := 74.0
+@export var fov_aim := 52.0
+@export var spring_normal := 3.7
+@export var spring_aim := 1.9
+
+var camera: Camera3D
+var spring: SpringArm3D
+var pitch := -0.08
+var aiming := false
+var can_move := true
+var shake := 0.0
+var owned_weapons: Array[String] = [&quot;pistol&quot;, &quot;smg&quot;]
+
+var _gravity := 24.0
+var _step_timer := 0.0
+
+
+func _ready() -&gt; void:
+	super._ready()
+	_gravity = float(ProjectSettings.get_setting(&quot;physics/3d/default_gravity&quot;, 24.0))
+	spring = get_node_or_null(&quot;SpringArm3D&quot;) as SpringArm3D
+	camera = get_node_or_null(&quot;SpringArm3D/Camera3D&quot;) as Camera3D
+	if camera != null:
+		camera.current = true
+		camera.fov = fov_normal
+	if model != null:
+		model.show_health(false)
+	if weapon != null:
+		weapon.fired.connect(_on_weapon_fired)
+		weapon.equip(&quot;pistol&quot;)
+	Fx.shake.connect(_on_shake)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and alive and can_move:
+		var mm := event as InputEventMouseMotion
+		rotate_y(-mm.relative.x * mouse_sensitivity)
+		pitch = clampf(pitch - mm.relative.y * mouse_sensitivity, deg_to_rad(-68.0), deg_to_rad(52.0))
+		_apply_pitch()
+
+
+func _physics_process(delta: float) -&gt; void:
+	# اهتزاز الكاميرا (انفجار الصاروخ)
+	shake = maxf(shake - delta * 2.4, 0.0)
+	if camera != null:
+		camera.h_offset = randf_range(-1.0, 1.0) * shake * 0.28
+		camera.v_offset = randf_range(-1.0, 1.0) * shake * 0.28
+
+	if not alive:
+		velocity.x = move_toward(velocity.x, 0.0, 26.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, 26.0 * delta)
+		if not is_on_floor():
+			velocity.y -= _gravity * delta
+		move_and_slide()
+		if camera != null:
+			camera.fov = lerpf(camera.fov, fov_normal, delta * 4.0)
+		return
+
+	if not can_move:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity.y -= _gravity * delta
+		move_and_slide()
+		return
+
+	# --- التصويب (زر الماوس اليمين) ---
+	aiming = Input.is_action_pressed(&quot;aim&quot;)
+	if weapon != null:
+		weapon.aim_spread_mult = 0.45 if aiming else 1.0
+	if spring != null:
+		spring.spring_length = lerpf(spring.spring_length, spring_aim if aiming else spring_normal, delta * 10.0)
+	if camera != null:
+		camera.fov = lerpf(camera.fov, fov_aim if aiming else fov_normal, delta * 8.0)
+
+	# --- الحركة ---
+	var input_dir := Vector2(
+		Input.get_axis(&quot;move_left&quot;, &quot;move_right&quot;),
+		Input.get_axis(&quot;move_forward&quot;, &quot;move_back&quot;))
+	var dir := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y))
+	dir.y = 0.0
+	if dir.length() &gt; 1.0:
+		dir = dir.normalized()
+
+	var sprinting := Input.is_action_pressed(&quot;sprint&quot;) and input_dir.length() &gt; 0.1 and not aiming
+	var speed := sprint_speed if sprinting else walk_speed
+	if aiming:
+		speed *= 0.62
+	var accel := 14.0 if is_on_floor() else 4.0
+	velocity.x = lerpf(velocity.x, dir.x * speed, delta * accel)
+	velocity.z = lerpf(velocity.z, dir.z * speed, delta * accel)
+
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	elif Input.is_action_just_pressed(&quot;jump&quot;):
+		velocity.y = jump_velocity
+	move_and_slide()
+
+	# --- موديل الشخصية والخطوات ---
+	var flat_speed := Vector2(velocity.x, velocity.z).length()
+	if model != null:
+		model.animate(delta, flat_speed / maxf(sprint_speed, 0.1), is_on_floor())
+	if is_on_floor() and flat_speed &gt; 1.5:
+		_step_timer -= delta
+		if _step_timer &lt;= 0.0:
+			_step_timer = 0.30 if sprinting else 0.42
+			Sfx.play(&quot;step&quot;, -14.0, randf_range(0.85, 1.15))
+	else:
+		_step_timer = 0.0
+
+	# --- الطلق والتبديل ---
+	_handle_weapons(delta)
+
+
+func _handle_weapons(_delta: float) -&gt; void:
+	if weapon == null:
+		return
+	var st := weapon.stats()
+	if Input.is_action_pressed(&quot;fire&quot;):
+		if bool(st.get(&quot;auto&quot;, false)):
+			weapon.try_fire()
+		elif Input.is_action_just_pressed(&quot;fire&quot;):
+			weapon.try_fire()
+	if Input.is_action_just_pressed(&quot;reload&quot;):
+		weapon.start_reload()
+	if Input.is_action_just_pressed(&quot;weapon_1&quot;):
+		_select_slot(0)
+	if Input.is_action_just_pressed(&quot;weapon_2&quot;):
+		_select_slot(1)
+	if Input.is_action_just_pressed(&quot;weapon_3&quot;):
+		_select_slot(2)
+	if Input.is_action_just_pressed(&quot;weapon_4&quot;):
+		_select_slot(3)
+	if Input.is_action_just_pressed(&quot;weapon_next&quot;):
+		_cycle_weapon(1)
+	if Input.is_action_just_pressed(&quot;weapon_prev&quot;):
+		_cycle_weapon(-1)
+
+
+func _select_slot(index: int) -&gt; void:
+	if index &lt; owned_weapons.size():
+		weapon.equip(owned_weapons[index])
+
+
+func _cycle_weapon(step: int) -&gt; void:
+	if owned_weapons.is_empty():
+		return
+	var i := owned_weapons.find(weapon.weapon_id)
+	if i &lt; 0:
+		i = 0
+	i = (i + step + owned_weapons.size()) % owned_weapons.size()
+	weapon.equip(owned_weapons[i])
+
+
+## بتتنادى لما تاخد سلاح من الأرض.
+func give_weapon(id: String) -&gt; void:
+	if not WeaponDB.DATA.has(id):
+		return
+	if not owned_weapons.has(id):
+		owned_weapons.append(id)
+	weapon.add_ammo(id, int(WeaponDB.stats(id).get(&quot;pickup_ammo&quot;, 20)))
+	if weapon.weapon_id != id:
+		weapon.equip(id)
+	Sfx.play(&quot;pickup&quot;, -3.0)
+
+
+func _on_weapon_fired(_id: String, recoil: float) -&gt; void:
+	# النطر: الكاميرا بتطلع لفوق شوية
+	pitch = clampf(pitch + recoil * deg_to_rad(0.55), deg_to_rad(-68.0), deg_to_rad(52.0))
+	_apply_pitch()
+	shake = minf(shake + recoil * 0.05, 1.2)
+
+
+## ذراع الكاميرا ملتفّة 180 درجة عشان تطلع ورا اللاعب، فبنعكس النطر هنا.
+func _apply_pitch() -&gt; void:
+	if spring != null:
+		spring.rotation = Vector3(-pitch, PI, 0.0)
+
+
+func _on_shake(amount: float) -&gt; void:
+	shake = maxf(shake, amount)
+
+
+## اتجاه الرصاصة: بنعمل راي من الكاميرا لنص الشاشة، وبنصوّب من الفوهة على النقطة دي.
+func shot_direction(origin: Vector3) -&gt; Vector3:
+	if camera == null:
+		return -global_transform.basis.z
+	var from := camera.global_position
+	var to := from - camera.global_transform.basis.z * 250.0
+	var space := get_world_3d().direct_space_state
+	var aim_point := to
+	if space != null:
+		var q := PhysicsRayQueryParameters3D.create(from, to, 3)
+		q.exclude = [get_rid()]
+		var hit := space.intersect_ray(q)
+		if not hit.is_empty():
+			aim_point = hit.position
+	var dir := (aim_point - origin).normalized()
+	if dir.length() &lt; 0.1:
+		dir = -camera.global_transform.basis.z
+	return dir
+</code></pre></section><section id="scripts/player.gd.uid"><h2>scripts/player.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="36">نسخ الكود</button></h2><pre><code id="c36">uid://bjha0vlra0oy7
+</code></pre></section><section id="scripts/rocket.gd"><h2>scripts/rocket.gd <span class="ln">111 سطر</span><button class="copy" data-i="37">نسخ الكود</button></h2><pre><code id="c37">class_name Rocket
+extends Node3D
+## Rocket — صاروخ الرشاش الصاروخي
+##
+## بيتحرك في خط مستقيم، وكل فريم بيعمل راي بين مكانه القديم والجديد عشان مفيش حاجة تفوته.
+## لما يخبط في حاجة (أو في شخص) بينفجر ويوزّع ضرر على كل اللي حواليه.
+
+var shooter: Actor
+var direction := Vector3.FORWARD
+var speed := 34.0
+var splash_radius := 5.5
+var splash_damage := 62.0
+var direct_damage := 100.0
+var life := 5.0
+var _prev := Vector3.ZERO
+
+
+func setup(actor: Actor, dir: Vector3, st: Dictionary) -&gt; void:
+	shooter = actor
+	direction = dir.normalized()
+	speed = float(st.get(&quot;projectile_speed&quot;, 34.0))
+	splash_radius = float(st.get(&quot;splash_radius&quot;, 5.5))
+	splash_damage = float(st.get(&quot;splash_damage&quot;, 62.0))
+	direct_damage = float(st.get(&quot;damage&quot;, 100.0))
+	_prev = global_position
+	_build_visual()
+
+
+func _build_visual() -&gt; void:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.07
+	cm.bottom_radius = 0.07
+	cm.height = 0.42
+	mi.mesh = cm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.35, 0.33, 0.30)
+	m.metallic = 0.8
+	m.roughness = 0.3
+	m.emission_enabled = true
+	m.emission = Color(1.0, 0.55, 0.20)
+	m.emission_energy_multiplier = 3.0
+	mi.material_override = m
+	add_child(mi)
+	mi.rotation.x = PI * 0.5     # المخروط في اتجاه الحركة
+
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.6, 0.3)
+	light.light_energy = 2.5
+	light.omni_range = 4.0
+	add_child(light)
+
+	var p := CPUParticles3D.new()
+	p.amount = 24
+	p.lifetime = 0.4
+	p.direction = Vector3.BACK
+	p.spread = 12.0
+	p.initial_velocity_min = 0.5
+	p.initial_velocity_max = 2.0
+	p.gravity = Vector3.ZERO
+	p.scale_amount_min = 0.04
+	p.scale_amount_max = 0.12
+	var qm := QuadMesh.new()
+	qm.size = Vector2(1.0, 1.0)
+	p.mesh = qm
+	var pm := StandardMaterial3D.new()
+	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pm.albedo_color = Color(1.0, 0.55, 0.25, 0.8)
+	p.material_override = pm
+	add_child(p)
+	p.emitting = true
+
+
+func _physics_process(delta: float) -&gt; void:
+	_prev = global_position
+	global_position += direction * speed * delta
+	life -= delta
+
+	var space := get_world_3d().direct_space_state
+	if space != null:
+		var ex: Array[RID] = []
+		if shooter != null:
+			ex.append(shooter.get_rid())
+		var q := PhysicsRayQueryParameters3D.create(_prev, global_position, 3, ex)
+		var hit := space.intersect_ray(q)
+		if not hit.is_empty():
+			global_position = hit.position
+			var col = hit.collider
+			if col is Actor and col != shooter:
+				(col as Actor).take_damage(direct_damage, shooter, hit.position, false)
+			_explode()
+			return
+
+	if life &lt;= 0.0 or global_position.y &lt; -6.0:
+		_explode()
+
+
+func _explode() -&gt; void:
+	Fx.explosion(global_position, splash_radius)
+	Sfx.play(&quot;explosion&quot;, 3.0)
+	for a in get_tree().get_nodes_in_group(&quot;actors&quot;):
+		var act := a as Actor
+		if act == null or not act.alive or act == shooter:
+			continue
+		var d := act.global_position.distance_to(global_position)
+		if d &lt;= splash_radius:
+			var falloff: float = 1.0 - clampf(d / splash_radius, 0.0, 1.0)
+			act.take_damage(splash_damage * falloff, shooter, act.global_position, false)
+	queue_free()
+</code></pre></section><section id="scripts/rocket.gd.uid"><h2>scripts/rocket.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="38">نسخ الكود</button></h2><pre><code id="c38">uid://cpe5v8ywokayt
+</code></pre></section><section id="scripts/sfx.gd"><h2>scripts/sfx.gd <span class="ln">139 سطر</span><button class="copy" data-i="39">نسخ الكود</button></h2><pre><code id="c39">extends Node
+## Sfx — مولّد الأصوات
+##
+## كل صوت في اللعبة بيتولّد هنا بالكود (موجات رياضية + نويز)، مفيش أي ملف صوت خارجي.
+## بنبني الـ AudioStreamWAV من مصفوفة أرقام، وبعدين بنشغّله من Pool من المشغّلات
+## عشان نقدر نشغّل أكتر من صوت في نفس اللحظة (طلقات + خطوات + انفجار).
+
+const RATE := 22050        # معدل العينات (22050 عينة في الثانية)
+const POOL_SIZE := 18      # عدد المشغّلات الجاهزة
+
+var master_db := -5.0      # مستوى الصوت العام
+var _streams: Dictionary = {}
+var _players: Array[AudioStreamPlayer] = []
+var _next := 0
+
+
+func _ready() -&gt; void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for i in POOL_SIZE:
+		var p := AudioStreamPlayer.new()
+		p.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(p)
+		_players.append(p)
+	_build_all()
+
+
+## نشغّل صوت بالاسم. volume_db بالسالب = أهدى، pitch أكبر = حِدّة أعلى.
+func play(sound: String, volume_db: float = 0.0, pitch: float = 1.0) -&gt; void:
+	var s: AudioStream = _streams.get(sound, null)
+	if s == null:
+		return
+	var p := _players[_next]
+	_next = (_next + 1) % _players.size()
+	p.stream = s
+	p.volume_db = master_db + volume_db
+	p.pitch_scale = clampf(pitch, 0.5, 2.2)
+	p.play()
+
+
+# ---------------------------------------------------------------- توليد الأصوات
+
+func _buf(seconds: float) -&gt; PackedFloat32Array:
+	var b := PackedFloat32Array()
+	b.resize(int(RATE * seconds))
+	return b
+
+
+## نويز متصفّح (lowpass) باضمحلال — أساس صوت الطلقة والانفجار.
+func _noise(seconds: float, decay: float, cut: float, gain: float, seed_val: int) -&gt; PackedFloat32Array:
+	var b := _buf(seconds)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var a := clampf(cut / float(RATE), 0.0, 1.0)
+	var y := 0.0
+	for i in b.size():
+		var t := float(i) / float(RATE)
+		y += (rng.randf_range(-1.0, 1.0) - y) * a
+		b[i] = y * exp(-t / decay) * gain
+	return b
+
+
+## نغمة (sine) بتردد بيتغيّر من f0 لـ f1 + اضمحلال.
+func _tone(seconds: float, f0: float, f1: float, decay: float, gain: float, drive: float = 0.0) -&gt; PackedFloat32Array:
+	var b := _buf(seconds)
+	var phase := 0.0
+	for i in b.size():
+		var t := float(i) / float(RATE)
+		var f: float = lerpf(f0, f1, clampf(t / seconds, 0.0, 1.0))
+		phase += TAU * f / float(RATE)
+		var s := sin(phase)
+		if drive &gt; 0.0:
+			s = tanh(s * (1.0 + drive * 8.0)) * 0.7
+		b[i] = s * exp(-t / decay) * gain
+	return b
+
+
+## بنجمع صوتين فوق بعض (offset بالثواني).
+func _mix(a: PackedFloat32Array, b: PackedFloat32Array, offset: float = 0.0) -&gt; PackedFloat32Array:
+	var off := int(offset * RATE)
+	var out := PackedFloat32Array()
+	out.resize(max(a.size(), b.size() + off))
+	for i in out.size():
+		var v := 0.0
+		if i &lt; a.size():
+			v += a[i]
+		var j := i - off
+		if j &gt;= 0 and j &lt; b.size():
+			v += b[j]
+		out[i] = v
+	return out
+
+
+## توزيع المستوى عشان مفيش صوت يقطع (clipping).
+func _norm(b: PackedFloat32Array, peak: float = 0.9) -&gt; PackedFloat32Array:
+	var m := 0.0001
+	for v in b:
+		m = maxf(m, absf(v))
+	var k := peak / m
+	for i in b.size():
+		b[i] *= k
+	return b
+
+
+## بنحوّل المصفوفة لـ AudioStreamWAV (16-bit mono) جاهز للتشغيل.
+func _wav(samples: PackedFloat32Array) -&gt; AudioStreamWAV:
+	var data := PackedByteArray()
+	data.resize(samples.size() * 2)
+	for i in samples.size():
+		data.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = RATE
+	w.stereo = false
+	w.data = data
+	return w
+
+
+func _build_all() -&gt; void:
+	# --- طلقات: نويز حاد + ضربة بيس (thump) ---
+	_streams[&quot;pistol&quot;] = _wav(_norm(_mix(_noise(0.20, 0.045, 2800, 1.0, 11), _tone(0.20, 190, 70, 0.05, 0.8))))
+	_streams[&quot;smg&quot;] = _wav(_norm(_mix(_noise(0.12, 0.025, 4200, 1.0, 23), _tone(0.12, 260, 120, 0.03, 0.55))))
+	_streams[&quot;shotgun&quot;] = _wav(_norm(_mix(_noise(0.45, 0.13, 1700, 1.0, 37), _tone(0.45, 130, 42, 0.14, 0.95))))
+	_streams[&quot;rocket&quot;] = _wav(_norm(_mix(_noise(0.75, 0.34, 900, 0.8, 41), _tone(0.75, 320, 950, 0.28, 0.45))))
+
+	# --- انفجار: هدير غليظ + سب-بيس ---
+	_streams[&quot;explosion&quot;] = _wav(_norm(_mix(_noise(1.30, 0.42, 700, 1.0, 53), _tone(1.30, 70, 32, 0.45, 0.9))))
+
+	# --- واجهة وإحساس ---
+	_streams[&quot;hit&quot;] = _wav(_norm(_mix(_tone(0.07, 1250, 900, 0.02, 0.6), _noise(0.07, 0.01, 6000, 0.35, 61))))
+	_streams[&quot;hurt&quot;] = _wav(_norm(_mix(_noise(0.26, 0.07, 900, 0.8, 67), _tone(0.26, 220, 90, 0.08, 0.6))))
+	_streams[&quot;step&quot;] = _wav(_norm(_noise(0.10, 0.018, 800, 0.6, 71), 0.5))
+	_streams[&quot;pickup&quot;] = _wav(_norm(_mix(_tone(0.26, 520, 1050, 0.12, 0.5), _tone(0.26, 780, 1560, 0.09, 0.28), 0.04)))
+	_streams[&quot;reload&quot;] = _wav(_norm(_mix(_noise(0.06, 0.008, 3200, 0.7, 83), _noise(0.06, 0.008, 2400, 0.7, 89), 0.22), 0.55))
+	_streams[&quot;beep&quot;] = _wav(_norm(_tone(0.16, 720, 720, 0.08, 0.55), 0.7))
+	_streams[&quot;go&quot;] = _wav(_norm(_tone(0.55, 880, 880, 0.30, 0.55), 0.75))
+	_streams[&quot;death&quot;] = _wav(_norm(_mix(_tone(0.8, 320, 90, 0.28, 0.6), _noise(0.8, 0.2, 1200, 0.5, 97))))
+	_streams[&quot;win&quot;] = _wav(_norm(_mix(_mix(_tone(0.5, 523, 523, 0.4, 0.4), _tone(0.5, 659, 659, 0.4, 0.4), 0.16), _tone(0.9, 784, 784, 0.6, 0.45), 0.32), 0.8))
+	_streams[&quot;lose&quot;] = _wav(_norm(_mix(_mix(_tone(0.6, 392, 392, 0.45, 0.4), _tone(0.6, 311, 311, 0.45, 0.4), 0.2), _tone(1.1, 233, 233, 0.8, 0.45), 0.4), 0.8))
+</code></pre></section><section id="scripts/sfx.gd.uid"><h2>scripts/sfx.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="40">نسخ الكود</button></h2><pre><code id="c40">uid://b7gbfasx38kh5
+</code></pre></section><section id="scripts/ui_theme.gd"><h2>scripts/ui_theme.gd <span class="ln">92 سطر</span><button class="copy" data-i="41">نسخ الكود</button></h2><pre><code id="c41">class_name UITheme
+## UITheme — شكل الواجهة (الخط، الألوان، ستايل الأزرار والبانلات)
+##
+## بنحمّل خط عربي من فولدر fonts (خط Noto، مجاني بترخيص OFL)، ولو مش موجود
+## بنرجع لخط النظام اللي فيه عربي.
+
+const NEON := Color(0.25, 0.95, 1.0)        # سماوي نيون
+const NEON_DIM := Color(0.16, 0.52, 0.62)
+const PINK := Color(1.0, 0.24, 0.52)        # بمبي/أحمر للعدو
+const LIME := Color(0.45, 1.0, 0.55)        # أخضر للصحة
+const TEXT := Color(0.93, 0.97, 1.0)
+const TEXT_DIM := Color(0.62, 0.70, 0.80)
+const PANEL_BG := Color(0.02, 0.035, 0.07, 0.80)
+const PANEL_BG_SOFT := Color(0.03, 0.05, 0.09, 0.55)
+
+static var _regular: Font = null
+static var _bold: Font = null
+
+
+static func _load_font(path: String, names: PackedStringArray) -&gt; Font:
+	if FileAccess.file_exists(path):
+		var ff := FontFile.new()
+		ff.data = FileAccess.get_file_as_bytes(path)
+		ff.multichannel_signed_distance_field = true
+		ff.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+		return ff
+	var sf := SystemFont.new()
+	sf.font_names = names
+	sf.allow_system_fallback = true
+	return sf
+
+
+static func font_regular() -&gt; Font:
+	if _regular == null:
+		_regular = _load_font(&quot;res://fonts/NotoSansArabic-Regular.ttf&quot;,
+			PackedStringArray([&quot;Noto Sans Arabic&quot;, &quot;Segoe UI&quot;, &quot;Tahoma&quot;, &quot;Arial&quot;]))
+	return _regular
+
+
+static func font_bold() -&gt; Font:
+	if _bold == null:
+		_bold = _load_font(&quot;res://fonts/NotoKufiArabic-Bold.ttf&quot;,
+			PackedStringArray([&quot;Noto Kufi Arabic&quot;, &quot;Segoe UI&quot;, &quot;Tahoma&quot;, &quot;Arial&quot;]))
+	return _bold
+
+
+static func panel_style(border: Color, width: int = 2, radius: int = 10, bg: Color = PANEL_BG) -&gt; StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(width)
+	sb.set_corner_radius_all(radius)
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	return sb
+
+
+## زرار نيون: خلفية غامقة + إطار سماوي، وبيلمع أكتر لما تقف عليه.
+static func button(text: String, size: int = 26) -&gt; Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(300, 58)
+	b.add_theme_font_override(&quot;font&quot;, font_bold())
+	b.add_theme_font_size_override(&quot;font_size&quot;, size)
+	b.add_theme_color_override(&quot;font_color&quot;, TEXT)
+	b.add_theme_color_override(&quot;font_hover_color&quot;, Color(1, 1, 1))
+	b.add_theme_color_override(&quot;font_pressed_color&quot;, NEON)
+	b.add_theme_stylebox_override(&quot;normal&quot;, panel_style(NEON_DIM, 2, 12, PANEL_BG_SOFT))
+	b.add_theme_stylebox_override(&quot;hover&quot;, panel_style(NEON, 3, 12, Color(0.06, 0.16, 0.22, 0.85)))
+	b.add_theme_stylebox_override(&quot;pressed&quot;, panel_style(NEON, 3, 12, Color(0.10, 0.26, 0.34, 0.95)))
+	b.add_theme_stylebox_override(&quot;focus&quot;, panel_style(Color(NEON.r, NEON.g, NEON.b, 0.5), 2, 12, Color(0, 0, 0, 0)))
+	return b
+
+
+## ليبل جاهز بخط ولون وحجم.
+static func label(text: String, size: int = 20, color: Color = TEXT, bold: bool = false) -&gt; Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override(&quot;font&quot;, font_bold() if bold else font_regular())
+	l.add_theme_font_size_override(&quot;font_size&quot;, size)
+	l.add_theme_color_override(&quot;font_color&quot;, color)
+	return l
+
+
+static func make_theme() -&gt; Theme:
+	var t := Theme.new()
+	t.default_font = font_regular()
+	t.default_font_size = 18
+	return t
+</code></pre></section><section id="scripts/ui_theme.gd.uid"><h2>scripts/ui_theme.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="42">نسخ الكود</button></h2><pre><code id="c42">uid://07be4i5w0b3x
+</code></pre></section><section id="scripts/weapon.gd"><h2>scripts/weapon.gd <span class="ln">214 سطر</span><button class="copy" data-i="43">نسخ الكود</button></h2><pre><code id="c43">class_name Weapon
+extends Node3D
+## Weapon — منطق السلاح
+##
+## نفس السكريبت بيستخدمه اللاعب والبوت. فيه: الطلق، التششيت (spread)، النطر (recoil)،
+## إعادة التذخير، والتبديل بين الأسلحة مع الاحتفاظ بذخيرة كل سلاح.
+## الأرقام كلها في WeaponDB.
+
+signal ammo_changed(mag: int, reserve: int)
+signal fired(weapon_id: String, recoil: float)
+signal reload_started(duration: float)
+signal reload_finished()
+signal hit_confirmed(headshot: bool)
+signal weapon_changed(weapon_id: String)
+
+const HIT_MASK := 3          # 1 = الحيطان/الأرض، 2 = الشخصيات
+
+var actor: Actor
+var weapon_id := &quot;&quot;
+var mag := 0
+var reserve := 0
+var cooldown := 0.0
+var reload_left := 0.0
+var bloom := 0.0             # التششيت المتراكم من الطلق المتواصل
+var aim_spread_mult := 1.0   # بيقل لما تصوّب (زر الماوس اليمين)
+var infinite_reserve := false
+
+var _ammo: Dictionary = {}   # نوع السلاح -&gt; [في المخزن، الاحتياطي]
+
+
+func _ready() -&gt; void:
+	if actor == null:
+		actor = get_parent() as Actor
+	if weapon_id == &quot;&quot;:
+		equip(&quot;pistol&quot;)
+
+
+func _process(delta: float) -&gt; void:
+	cooldown = maxf(cooldown - delta, 0.0)
+	bloom = maxf(bloom - delta * 3.0, 0.0)
+	if reload_left &gt; 0.0:
+		reload_left -= delta
+		if reload_left &lt;= 0.0:
+			_finish_reload()
+
+
+func stats() -&gt; Dictionary:
+	return WeaponDB.stats(weapon_id)
+
+
+func display_name() -&gt; String:
+	return WeaponDB.display_name(weapon_id)
+
+
+## نبدّل السلاح، وبنحفظ ذخيرة السلاح القديم قبل ما نسيبها.
+func equip(id: String) -&gt; void:
+	if not WeaponDB.DATA.has(id):
+		return
+	if weapon_id != &quot;&quot;:
+		_ammo[weapon_id] = [mag, reserve]
+	weapon_id = id
+	var st := stats()
+	if _ammo.has(id):
+		var a: Array = _ammo[id]
+		mag = int(a[0])
+		reserve = int(a[1])
+	else:
+		mag = int(st.mag)
+		reserve = int(st.reserve)
+	reload_left = 0.0
+	cooldown = 0.25
+	bloom = 0.0
+	if actor != null and actor.model != null:
+		actor.model.hold_weapon(id)
+	ammo_changed.emit(mag, reserve)
+	weapon_changed.emit(id)
+
+
+## نضيف ذخيرة لسلاح معيّن (لما تاخد باكب من الأرض).
+func add_ammo(id: String, amount: int) -&gt; void:
+	if not WeaponDB.DATA.has(id):
+		return
+	var st := WeaponDB.stats(id)
+	if id == weapon_id:
+		reserve = mini(reserve + amount, int(st.reserve))
+	else:
+		var cur: Array = _ammo.get(id, [int(st.mag), 0])
+		cur[1] = mini(int(cur[1]) + amount, int(st.reserve))
+		_ammo[id] = cur
+	ammo_changed.emit(mag, reserve)
+
+
+func refill() -&gt; void:
+	var st := stats()
+	mag = int(st.mag)
+	reserve = int(st.reserve)
+	reload_left = 0.0
+	_ammo.clear()
+	ammo_changed.emit(mag, reserve)
+
+
+## بنحاول نضرب. بيرجع true لو الطلقة طلعت فعلاً.
+func try_fire() -&gt; bool:
+	if actor == null or not actor.alive:
+		return false
+	if reload_left &gt; 0.0 or cooldown &gt; 0.0:
+		return false
+	if mag &lt;= 0:
+		start_reload()
+		return false
+
+	var st := stats()
+	mag -= 1
+	cooldown = 1.0 / maxf(float(st.rate), 0.1)
+	var origin := actor.shot_origin()
+	var base_dir := actor.shot_direction(origin)
+
+	if bool(st.get(&quot;projectile&quot;, false)):
+		_launch_rocket(origin, base_dir, st)
+	else:
+		var pellets := int(st.get(&quot;pellets&quot;, 1))
+		var spread := deg_to_rad(float(st.spread) + bloom) * aim_spread_mult
+		for i in pellets:
+			_hitscan(origin, _spread_dir(base_dir, spread), float(st.damage), float(st.range), st)
+
+	bloom = minf(bloom + float(st.get(&quot;bloom_add&quot;, 0.3)), float(st.get(&quot;bloom_max&quot;, 3.0)))
+	Fx.muzzle_flash(origin, st.color)
+	Sfx.play(String(st.sound), -3.0, randf_range(0.95, 1.06))
+	fired.emit(weapon_id, float(st.recoil))
+	ammo_changed.emit(mag, reserve)
+	return true
+
+
+func start_reload() -&gt; void:
+	if reload_left &gt; 0.0 or actor == null or not actor.alive:
+		return
+	var st := stats()
+	if mag &gt;= int(st.mag):
+		return
+	if reserve &lt;= 0 and not infinite_reserve:
+		return
+	reload_left = float(st.reload)
+	Sfx.play(&quot;reload&quot;, -8.0)
+	reload_started.emit(reload_left)
+
+
+func _finish_reload() -&gt; void:
+	var st := stats()
+	var need: int = int(st.mag) - mag
+	if infinite_reserve:
+		mag += need
+	else:
+		var take: int = mini(need, reserve)
+		mag += take
+		reserve -= take
+	reload_left = 0.0
+	ammo_changed.emit(mag, reserve)
+	reload_finished.emit()
+
+
+# ---------------------------------------------------------------- الطلق
+
+## شعاع فوري (hitscan) من الفوهة.
+func _hitscan(origin: Vector3, dir: Vector3, damage: float, max_range: float, st: Dictionary) -&gt; void:
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return
+	var to := origin + dir * max_range
+	var q := PhysicsRayQueryParameters3D.create(origin, to, HIT_MASK)
+	if actor != null:
+		q.exclude = [actor.get_rid()]
+	var hit := space.intersect_ray(q)
+	var end := to
+	if hit.is_empty():
+		Fx.tracer(origin, end, st.color)
+		return
+
+	end = hit.position
+	var col = hit.collider
+	if col is Actor:
+		var target := col as Actor
+		var headshot: bool = hit.position.y &gt; target.global_position.y + 1.42
+		var mult: float = float(st.get(&quot;head_mult&quot;, 1.0)) if headshot else 1.0
+		target.take_damage(damage * mult, actor, hit.position, headshot)
+		Fx.impact(hit.position, hit.normal, Color(1.0, 0.45, 0.35))
+		hit_confirmed.emit(headshot)
+	else:
+		Fx.impact(hit.position, hit.normal, Color(0.85, 0.90, 1.0))
+	Fx.tracer(origin, end, st.color)
+
+
+func _launch_rocket(origin: Vector3, dir: Vector3, st: Dictionary) -&gt; void:
+	var root := get_tree().current_scene
+	if root == null:
+		return
+	var r := Rocket.new()
+	root.add_child(r)
+	r.global_position = origin
+	r.setup(actor, dir, st)
+
+
+## توزيع الطلق في دايرة حوالين اتجاه التصويب.
+func _spread_dir(dir: Vector3, spread_rad: float) -&gt; Vector3:
+	if spread_rad &lt;= 0.0005:
+		return dir
+	var up := Vector3.UP
+	if absf(dir.dot(Vector3.UP)) &gt; 0.99:
+		up = Vector3.RIGHT
+	var right := dir.cross(up).normalized()
+	var real_up := right.cross(dir).normalized()
+	var a := randf() * TAU
+	var r := sqrt(randf()) * tan(spread_rad)
+	return (dir + right * cos(a) * r + real_up * sin(a) * r).normalized()
+</code></pre></section><section id="scripts/weapon.gd.uid"><h2>scripts/weapon.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="44">نسخ الكود</button></h2><pre><code id="c44">uid://dwo3al5jk5re1
+</code></pre></section><section id="scripts/weapon_db.gd"><h2>scripts/weapon_db.gd <span class="ln">111 سطر</span><button class="copy" data-i="45">نسخ الكود</button></h2><pre><code id="c45">class_name WeaponDB
+## WeaponDB — جدول الأسلحة
+##
+## كل أرقام السلاح في مكان واحد: الضرر، سرعة الطلق، التششيت (spread)، الذخيرة، إلخ.
+## عايز تعدّل توازن اللعبة؟ غيّر الأرقام هنا وبس.
+
+const ORDER := [&quot;pistol&quot;, &quot;smg&quot;, &quot;shotgun&quot;, &quot;rocket&quot;]
+
+static var DATA: Dictionary = {
+	&quot;pistol&quot;: {
+		&quot;name&quot;: &quot;مسدس&quot;,
+		&quot;damage&quot;: 26.0,
+		&quot;head_mult&quot;: 2.2,
+		&quot;rate&quot;: 4.5,            # طلقات في الثانية
+		&quot;auto&quot;: false,
+		&quot;pellets&quot;: 1,
+		&quot;spread&quot;: 0.8,          # بالدرجات
+		&quot;range&quot;: 110.0,
+		&quot;mag&quot;: 12,
+		&quot;reserve&quot;: 96,
+		&quot;reload&quot;: 1.2,
+		&quot;recoil&quot;: 1.4,          # قوة النطر (بترفع الكاميرا)
+		&quot;bloom_add&quot;: 0.40,      # التششيت بيزيد مع كل طلقة
+		&quot;bloom_max&quot;: 2.2,
+		&quot;color&quot;: Color(0.60, 0.95, 1.00),
+		&quot;sound&quot;: &quot;pistol&quot;,
+		&quot;pickup_ammo&quot;: 24,
+		&quot;gun&quot;: Vector3(0.09, 0.15, 0.40),
+		&quot;gun_color&quot;: Color(0.30, 0.34, 0.40),
+	},
+	&quot;smg&quot;: {
+		&quot;name&quot;: &quot;رشاش&quot;,
+		&quot;damage&quot;: 13.0,
+		&quot;head_mult&quot;: 1.9,
+		&quot;rate&quot;: 11.0,
+		&quot;auto&quot;: true,
+		&quot;pellets&quot;: 1,
+		&quot;spread&quot;: 2.1,
+		&quot;range&quot;: 80.0,
+		&quot;mag&quot;: 30,
+		&quot;reserve&quot;: 150,
+		&quot;reload&quot;: 1.7,
+		&quot;recoil&quot;: 0.7,
+		&quot;bloom_add&quot;: 0.22,
+		&quot;bloom_max&quot;: 3.0,
+		&quot;color&quot;: Color(0.55, 1.00, 0.70),
+		&quot;sound&quot;: &quot;smg&quot;,
+		&quot;pickup_ammo&quot;: 60,
+		&quot;gun&quot;: Vector3(0.10, 0.16, 0.52),
+		&quot;gun_color&quot;: Color(0.24, 0.28, 0.34),
+	},
+	&quot;shotgun&quot;: {
+		&quot;name&quot;: &quot;شوزن&quot;,
+		&quot;damage&quot;: 12.0,         # لكل خرطوشة (8 خراطيش = 96 قريب)
+		&quot;head_mult&quot;: 1.6,
+		&quot;rate&quot;: 1.15,
+		&quot;auto&quot;: false,
+		&quot;pellets&quot;: 8,
+		&quot;spread&quot;: 5.5,
+		&quot;range&quot;: 40.0,
+		&quot;mag&quot;: 6,
+		&quot;reserve&quot;: 36,
+		&quot;reload&quot;: 2.1,
+		&quot;recoil&quot;: 3.2,
+		&quot;bloom_add&quot;: 1.6,
+		&quot;bloom_max&quot;: 5.0,
+		&quot;color&quot;: Color(1.00, 0.80, 0.35),
+		&quot;sound&quot;: &quot;shotgun&quot;,
+		&quot;pickup_ammo&quot;: 12,
+		&quot;gun&quot;: Vector3(0.12, 0.17, 0.62),
+		&quot;gun_color&quot;: Color(0.36, 0.28, 0.20),
+	},
+	&quot;rocket&quot;: {
+		&quot;name&quot;: &quot;صاروخ&quot;,
+		&quot;damage&quot;: 100.0,        # إصابة مباشرة = قتل
+		&quot;head_mult&quot;: 1.0,
+		&quot;rate&quot;: 0.85,
+		&quot;auto&quot;: false,
+		&quot;pellets&quot;: 1,
+		&quot;spread&quot;: 0.3,
+		&quot;range&quot;: 200.0,
+		&quot;mag&quot;: 2,
+		&quot;reserve&quot;: 8,
+		&quot;reload&quot;: 2.6,
+		&quot;recoil&quot;: 4.0,
+		&quot;bloom_add&quot;: 1.0,
+		&quot;bloom_max&quot;: 3.0,
+		&quot;color&quot;: Color(1.00, 0.45, 0.30),
+		&quot;sound&quot;: &quot;rocket&quot;,
+		&quot;pickup_ammo&quot;: 3,
+		&quot;gun&quot;: Vector3(0.16, 0.20, 0.70),
+		&quot;gun_color&quot;: Color(0.42, 0.30, 0.24),
+		&quot;projectile&quot;: true,     # بيطلق صاروخ حقيقي مش شعاع
+		&quot;projectile_speed&quot;: 34.0,
+		&quot;splash_radius&quot;: 5.5,
+		&quot;splash_damage&quot;: 62.0,
+	},
+}
+
+
+static func stats(id: String) -&gt; Dictionary:
+	return DATA.get(id, DATA[&quot;pistol&quot;])
+
+
+static func display_name(id: String) -&gt; String:
+	return String(stats(id).get(&quot;name&quot;, id))
+
+
+static func is_auto(id: String) -&gt; bool:
+	return bool(stats(id).get(&quot;auto&quot;, false))
+</code></pre></section><section id="scripts/weapon_db.gd.uid"><h2>scripts/weapon_db.gd.uid <span class="ln">2 سطر</span><button class="copy" data-i="46">نسخ الكود</button></h2><pre><code id="c46">uid://frdbs1vrppoq
+</code></pre></section><section id="fonts/NotoKufiArabic-Bold.ttf"><h2>fonts/NotoKufiArabic-Bold.ttf</h2><p class="meta">ملف مرفق (خط عربي، ترخيص OFL) — مش كود.</p></section><section id="fonts/NotoSansArabic-Bold.ttf"><h2>fonts/NotoSansArabic-Bold.ttf</h2><p class="meta">ملف مرفق (خط عربي، ترخيص OFL) — مش كود.</p></section><section id="fonts/NotoSansArabic-Regular.ttf"><h2>fonts/NotoSansArabic-Regular.ttf</h2><p class="meta">ملف مرفق (خط عربي، ترخيص OFL) — مش كود.</p></section></main></div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var t=document.getElementById('c'+b.dataset.i).innerText;
+ navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent=o},1200)});
+})});
+</script>
+</html>
