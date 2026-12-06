@@ -38,6 +38,12 @@
   .dept .row{display:flex;justify-content:space-between;font-size:11px;color:#8b8ca8}
   .dept .doc{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#4b4c66;border-top:1px solid #f1f1f9;padding-top:10px}
   .dept .doc .dot{width:22px;height:22px;border-radius:50%;background:#dfe2fb}
+  @media (max-width:420px){
+    .top{flex-wrap:wrap;row-gap:10px}
+    .crumb{order:1}
+    .avatar{order:2;margin-left:auto}
+    .search{order:3;flex:1 1 100%;width:100%;min-width:0;margin-left:0}
+  }
 </style>
 </head>
 <body>
