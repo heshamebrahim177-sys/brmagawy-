@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كارت الأرقام StatsCard — شغال لايف</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(99,102,241,.35), transparent 60%),
+      radial-gradient(700px 400px at 10% 110%, rgba(16,185,129,.22), transparent 60%),
+      #0a0f1c;
+    color:#e8eefc;
+    padding:22px 16px 40px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:20px;line-height:1.6;margin:0 0 6px;font-weight:700}
+  .lead{font-size:15px;line-height:1.8;color:#aab6d0;margin:0 0 22px}
+  .lead b{color:#e8eefc;font-weight:600}
+  .stage{
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:20px;
+    background:rgba(255,255,255,.03);
+    padding:34px 16px 26px;
+    text-align:center;
+  }
+  .stage-label{font-size:13px;color:#8b98b5;margin:0 0 20px}
+
+  /* ===== الكارت ===== */
+  .card{
+    width:min(300px,100%);
+    margin:0 auto;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;
+    padding:24px;
+    text-align:right;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 26px rgba(0,0,0,.38);
+    transition:transform .25s ease, box-shadow .25s ease;
+    will-change:transform;
+  }
+  .card.is-lifted,
+  .card:hover,
+  .card:focus-visible{
+    transform:translateY(-5px);
+    box-shadow:0 22px 42px rgba(0,0,0,.5);
+  }
+  .card:focus{outline:none}
+  .card-title{font-size:14px;color:rgba(255,255,255,.6);margin:0 0 6px}
+  .card-value{font-size:28px;font-weight:700;color:#fff;margin:0 0 6px;letter-spacing:.3px}
+  .card-change{
+    display:flex;align-items:center;gap:4px;
+    font-size:14px;color:#34d399;margin:0;
+  }
+  .card-change svg{width:16px;height:16px;flex:0 0 16px}
+
+  .hint{font-size:13.5px;color:#8b98b5;margin:22px 0 12px;line-height:1.7}
+  .lift-btn{
+    font:inherit;font-size:15px;font-weight:600;
+    color:#06121a;background:#34d399;border:0;border-radius:999px;
+    padding:11px 22px;cursor:pointer;
+    box-shadow:0 6px 18px rgba(52,211,153,.28);
+  }
+  .lift-btn:active{transform:scale(.97)}
+
+  /* ===== الكود ===== */
+  .code-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:34px 0 10px;
+  }
+  .code-head h2{font-size:15px;margin:0;font-weight:600;color:#dfe7f8}
+  .copy-btn{
+    font:inherit;font-size:13px;font-weight:600;
+    color:#0a0f1c;background:#e8eefc;border:0;border-radius:8px;
+    padding:8px 14px;cursor:pointer;white-space:nowrap;
+  }
+  .copy-btn:active{transform:scale(.97)}
+  pre{
+    direction:ltr;text-align:left;
+    margin:0;padding:16px;
+    background:#070b14;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    color:#c8d3ea;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.75;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    overflow-x:hidden;
+  }
+  pre .k{color:#c792ea}
+  pre .s{color:#a5e3a0}
+  pre .t{color:#7dd3fc}
+  pre .a{color:#f0b27a}
+  pre .c{color:#6b7a99}
+  .note{font-size:13px;color:#7f8ca8;margin:10px 2px 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>الكود ده بيعمل كارت أرقام صغير</h1>
+  <p class="lead">فيه <b>عنوان</b>، و<b>رقم كبير</b>، وتحته <b>نسبة زيادة خضرا بسهم لفوق</b>. ولما تحط الماوس عليه <b>بيطلع لفوق 5 بكسل</b>.</p>
+
+  <div class="stage">
+    <p class="stage-label">الكارت شغال دلوقتي — جرّبه</p>
+
+    <div class="card" id="card" tabindex="0">
+      <p class="card-title">إجمالي المبيعات</p>
+      <p class="card-value">24,590</p>
+      <p class="card-change">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        12.5%
+      </p>
+    </div>
+
+    <p class="hint">على الكمبيوتر: حط الماوس على الكارت.<br>على الموبايل: دوس الزرار وشوفه بيطلع لفوق.</p>
+    <button class="lift-btn" id="liftBtn" type="button">طلّع الكارت ⬆</button>
+  </div>
+
+  <div class="code-head">
+    <h2>الكود اللي بيعمل الكارت (زي ما كان في الفيديو)</h2>
+    <button class="copy-btn" id="copyBtn" type="button">نسخ الكود</button>
+  </div>
+<pre dir="ltr" id="code"><span class="k">import</span> { motion } <span class="k">from</span> <span class="s">'framer-motion'</span>;
+<span class="k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="k">from</span> <span class="s">'lucide-react'</span>;
+
+<span class="k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="k">return</span> (
+    <span class="t">&lt;motion.div</span> <span class="a">whileHover</span>={{ <span class="a">y</span>: -5 }} <span class="a">className</span>=<span class="s">"glass-card p-6 rounded-2xl"</span><span class="t">&gt;</span>
+      <span class="t">&lt;div</span> <span class="a">className</span>=<span class="s">"flex items-center justify-between"</span><span class="t">&gt;</span>
+        <span class="t">&lt;div&gt;</span>
+          <span class="t">&lt;p</span> <span class="a">className</span>=<span class="s">"text-sm text-white/60"</span><span class="t">&gt;</span>{title}<span class="t">&lt;/p&gt;</span>
+          <span class="t">&lt;h2</span> <span class="a">className</span>=<span class="s">"text-2xl font-bold text-white"</span><span class="t">&gt;</span>{value}<span class="t">&lt;/h2&gt;</span>
+          <span class="t">&lt;p</span> <span class="a">className</span>=<span class="s">"flex items-center gap-1 text-sm text-emerald-400"</span><span class="t">&gt;</span>
+            <span class="t">&lt;ArrowUpRight</span> <span class="a">size</span>={16} <span class="t">/&gt;</span> {change}%
+          <span class="t">&lt;/p&gt;</span>
+        <span class="t">&lt;/div&gt;</span></code></pre>
+  <p class="note">ده الكود الأصلي زي ما ظهر في الفيديو بالحرف. الكارت اللي فوق هو اللي الكود ده بيعمله.</p>
+</div>
+
+<script>
+  var card = document.getElementById('card');
+  var btn = document.getElementById('liftBtn');
+  var timer = null;
+  btn.addEventListener('click', function () {
+    card.classList.remove('is-lifted');
+    // restart the animation even on rapid taps
+    void card.offsetWidth;
+    card.classList.add('is-lifted');
+    clearTimeout(timer);
+    timer = setTimeout(function () { card.classList.remove('is-lifted'); }, 1100);
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function () {
+    var text = document.getElementById('code').innerText;
+    function done() {
+      copyBtn.textContent = 'اتنسخ ✓';
+      setTimeout(function () { copyBtn.textContent = 'نسخ الكود'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = 'انسخ باليد'; }
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
