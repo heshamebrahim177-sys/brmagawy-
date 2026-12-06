@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard V35 &middot; Clivo</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:#f4f5fb;color:#1b1c33;min-height:100vh}
+  .app{display:flex;min-height:100vh}
+  .rail{width:64px;background:#141433;display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 0;flex:none}
+  .rail .logo{width:32px;height:32px;border-radius:9px;background:#5b5bf5;display:grid;place-items:center;color:#fff;font-weight:700}
+  .rail i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#7b7ca8;font-style:normal;font-size:15px}
+  .rail i.active{background:#5b5bf5;color:#fff}
+  .rail .spacer{flex:1}
+  .main{flex:1;padding:20px 26px 40px;min-width:0}
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .brand{font-weight:700;color:#141433}
+  .crumb{font-size:12px;color:#8b8ca8}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6e7f2;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#9a9bb4;min-width:260px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8e8ef7,#5b5bf5);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,3vw,30px);color:#141433;margin-bottom:4px}
+  h1 em{font-style:italic;color:#5b5bf5}
+  .lead{font-size:12px;color:#8b8ca8;margin-bottom:20px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+  .kpi{background:#fff;border:1px solid #ececf6;border-radius:14px;padding:14px 16px}
+  .kpi .k{font-size:11px;color:#8b8ca8;display:flex;align-items:center;gap:6px}
+  .kpi .v{font-size:24px;font-weight:700;color:#141433;margin:6px 0 2px}
+  .kpi .d{font-size:11px;color:#16a34a}
+  .depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .dept{background:#fff;border:1px solid #ececf6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .dept .head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#141433}
+  .dept .icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:#eef0ff;color:#5b5bf5}
+  .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#141433;
+    background:conic-gradient(#5b5bf5 calc(var(--p) * 1%),#eceefb 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+  .ring span{position:relative;z-index:1}
+  .dept .row{display:flex;justify-content:space-between;font-size:11px;color:#8b8ca8}
+  .dept .doc{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#4b4c66;border-top:1px solid #f1f1f9;padding-top:10px}
+  .dept .doc .dot{width:22px;height:22px;border-radius:50%;background:#dfe2fb}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="logo">C</div>
+    <i class="active">▦</i><i>☰</i><i>◈</i><i>◐</i><i>◎</i><i>✚</i>
+    <div class="spacer"></div>
+    <i>?</i><i>⚙</i>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <span class="brand">Clivo</span>
+      <span class="crumb">/ Reports</span>
+      <div class="search">⌕ &nbsp;Search patients, doctors, actions...</div>
+      <div class="avatar">AR</div>
+    </div>
+    <h1>Departments at a <em>glance</em></h1>
+    <p class="lead">A command center for clinical operations</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="depts" id="depts"></div>
+  </main>
+</div>
+<script>
+const kpis = [
+  { k: 'Departments', v: '6', d: '3 running above 80% occupancy' },
+  { k: 'Beds occupied', v: '149', d: 'of 182 beds total' },
+  { k: 'Staff on duty', v: '135', d: '4% from the last shift' },
+  { k: 'Average wait', v: '20m', d: '6% better than last week' }
+];
+const depts = [
+  { n: 'Cardiology', p: 85, beds: '34 / 40', staff: 26, wait: '18m', doc: 'Dr. Leslie Alexander', icon: '♥' },
+  { n: 'Neurology', p: 68, beds: '18 / 26', staff: 22, wait: '24m', doc: 'Dr. Cameron Williamson', icon: '✦' },
+  { n: 'Pediatrics', p: 66, beds: '20 / 30', staff: 19, wait: '12m', doc: 'Dr. Savannah Nguyen', icon: '☺' },
+  { n: 'Orthopedics', p: 83, beds: '28 / 34', staff: 20, wait: '21m', doc: 'Dr. Marvin McKinney', icon: '⚒' },
+  { n: 'Emergency', p: 61, beds: '15 / 25', staff: 24, wait: '33m', doc: 'Dr. Eleanor Pena', icon: '✚' },
+  { n: 'Oncology', p: 71, beds: '19 / 27', staff: 18, wait: '22m', doc: 'Dr. Jacob Jones', icon: '◉' }
+];
+document.getElementById('kpis').innerHTML = kpis.map(k =>
+  `<div class="kpi"><div class="k">${k.k}</div><div class="v">${k.v}</div><div class="d">${k.d}</div></div>`
+).join('');
+document.getElementById('depts').innerHTML = depts.map(d =>
+  `<div class="dept">
+     <div class="head"><span class="icon">${d.icon}</span>${d.n}</div>
+     <div style="display:flex;align-items:center;gap:14px">
+       <div class="ring" style="--p:${d.p}"><span>${d.p}%</span></div>
+       <div style="display:grid;gap:4px;flex:1">
+         <div class="row"><span>Beds</span><b>${d.beds}</b></div>
+         <div class="row"><span>On duty</span><b>${d.staff}</b></div>
+         <div class="row"><span>Avg wait</span><b>${d.wait}</b></div>
+       </div>
+     </div>
+     <div class="doc"><span class="dot"></span>${d.doc}</div>
+   </div>`
+).join('');
+</script>
+</body>
+</html>
