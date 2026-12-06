@@ -41,10 +41,10 @@ h2{font-size:clamp(19px,5.4vw,24px);line-height:1.4;margin:2px 0 10px;word-break
   border-radius:8px;padding:5px 12px;cursor:pointer}
 .copy:active{transform:translateY(1px)}
 .copy.done{background:#0d7a63;color:#eafff9}
-pre{margin:0;padding:12px 12px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;
+pre{margin:0;padding:12px 12px 14px;overflow-x:hidden;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;
   color:#d7dce6;tab-size:2}
-pre code{white-space:pre}
+pre code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 pre:focus{outline:1px solid #2d3542;outline-offset:-2px}
 .tok-c{color:#6b7484;font-style:italic}
 .tok-s{color:#9ad6a3}
@@ -84,7 +84,7 @@ footer{margin-top:26px;color:#6b7078;font-size:14px;text-align:center}
   <div class="label">مشروع 1</div>
   <h2>Interactive Solar System</h2>
   
-  <img class="shot" src="img/p01.jpg" alt="لقطة Interactive Solar System زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p01.jpg" alt="لقطة Interactive Solar System زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">script.js</span>
@@ -109,7 +109,7 @@ footer{margin-top:26px;color:#6b7078;font-size:14px;text-align:center}
   <div class="label">مشروع 2</div>
   <h2>INTERACTIVE LOGIN PAGE</h2>
   
-  <img class="shot" src="img/p02.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p02.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">css</span>
@@ -139,7 +139,7 @@ body{
   <div class="label">مشروع 3</div>
   <h2>INTERACTIVE LOGIN PAGE</h2>
   <p class="note">نفس كود مشروع 2 بالحرف.</p>
-  <img class="shot" src="img/p03.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p03.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">css</span>
@@ -169,7 +169,7 @@ body{
   <div class="label">مشروع 4</div>
   <h2>Dashboard V35</h2>
   
-  <img class="shot" src="img/p04.jpg" alt="لقطة Dashboard V35 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p04.jpg" alt="لقطة Dashboard V35 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -196,7 +196,7 @@ body{
   <div class="label">مشروع 5</div>
   <h2>Glassy Dashboard V30</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p05.jpg" alt="لقطة Glassy Dashboard V30 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p05.jpg" alt="لقطة Glassy Dashboard V30 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -223,7 +223,7 @@ body{
   <div class="label">مشروع 6</div>
   <h2>Glassy Dashboard V42</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p06.jpg" alt="لقطة Glassy Dashboard V42 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p06.jpg" alt="لقطة Glassy Dashboard V42 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -250,7 +250,7 @@ body{
   <div class="label">مشروع 7</div>
   <h2>Creature</h2>
   <p class="note">الفيديو مش مكتوب عليه اسم، والاسم هنا من الكود نفسه.</p>
-  <img class="shot" src="img/p07.jpg" alt="لقطة Creature زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p07.jpg" alt="لقطة Creature زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">style.css</span>
@@ -286,7 +286,7 @@ body{
   <div class="label">مشروع 8</div>
   <h2>Admin Dashboard V15</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p08.jpg" alt="لقطة Admin Dashboard V15 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p08.jpg" alt="لقطة Admin Dashboard V15 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -313,7 +313,7 @@ body{
   <div class="label">مشروع 9</div>
   <h2>Glassy Dashboard V2</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p09.jpg" alt="لقطة Glassy Dashboard V2 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p09.jpg" alt="لقطة Glassy Dashboard V2 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -340,7 +340,7 @@ body{
   <div class="label">مشروع 10</div>
   <h2>Glassy Dashboard V31</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p10.jpg" alt="لقطة Glassy Dashboard V31 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p10.jpg" alt="لقطة Glassy Dashboard V31 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -367,7 +367,7 @@ body{
   <div class="label">مشروع 11</div>
   <h2>Admin Dashboard V20</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p11.jpg" alt="لقطة Admin Dashboard V20 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p11.jpg" alt="لقطة Admin Dashboard V20 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -394,7 +394,7 @@ body{
   <div class="label">مشروع 12</div>
   <h2>Glassy Navbar V10</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p12.jpg" alt="لقطة Glassy Navbar V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p12.jpg" alt="لقطة Glassy Navbar V10 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -421,7 +421,7 @@ body{
   <div class="label">مشروع 13</div>
   <h2>Dashboard V18</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p13.jpg" alt="لقطة Dashboard V18 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p13.jpg" alt="لقطة Dashboard V18 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -448,7 +448,7 @@ body{
   <div class="label">مشروع 14</div>
   <h2>Naviagtion Tabs V10</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p14.jpg" alt="لقطة Naviagtion Tabs V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p14.jpg" alt="لقطة Naviagtion Tabs V10 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -475,7 +475,7 @@ body{
   <div class="label">مشروع 15</div>
   <h2>CRM dashboard V10</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p15.jpg" alt="لقطة CRM dashboard V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p15.jpg" alt="لقطة CRM dashboard V10 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -502,7 +502,7 @@ body{
   <div class="label">مشروع 16</div>
   <h2>Glassy Login Form v3</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p16.jpg" alt="لقطة Glassy Login Form v3 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p16.jpg" alt="لقطة Glassy Login Form v3 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -529,7 +529,7 @@ body{
   <div class="label">مشروع 17</div>
   <h2>Dashboard V32</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p17.jpg" alt="لقطة Dashboard V32 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p17.jpg" alt="لقطة Dashboard V32 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -556,7 +556,7 @@ body{
   <div class="label">مشروع 18</div>
   <h2>Otp Animation V15</h2>
   
-  <img class="shot" src="img/p18.jpg" alt="لقطة Otp Animation V15 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p18.jpg" alt="لقطة Otp Animation V15 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -579,7 +579,7 @@ body{
   <div class="label">مشروع 19</div>
   <h2>Glassy Sidebar V10</h2>
   <p class="note">نفس كود مشروع 18 بالحرف.</p>
-  <img class="shot" src="img/p19.jpg" alt="لقطة Glassy Sidebar V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p19.jpg" alt="لقطة Glassy Sidebar V10 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -602,7 +602,7 @@ body{
   <div class="label">مشروع 20</div>
   <h2>Glassy OTP V15</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p20.jpg" alt="لقطة Glassy OTP V15 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p20.jpg" alt="لقطة Glassy OTP V15 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -629,7 +629,7 @@ body{
   <div class="label">مشروع 21</div>
   <h2>Impossible Login Button</h2>
   <p class="note">مكتوب في الفيديو: PROJECT 07 · HTML · CSS · JS</p>
-  <img class="shot" src="img/p21.jpg" alt="لقطة Impossible Login Button زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p21.jpg" alt="لقطة Impossible Login Button زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">index.html</span>
@@ -652,7 +652,7 @@ body{
   <div class="label">مشروع 22</div>
   <h2>Python Turtle Heart</h2>
   <p class="note">الفيديو مش مكتوب عليه اسم، والاسم هنا من الكود نفسه.</p>
-  <img class="shot" src="img/p22.jpg" alt="لقطة Python Turtle Heart زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p22.jpg" alt="لقطة Python Turtle Heart زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">script.py</span>
@@ -701,7 +701,7 @@ turtle.<span class="tok-f">done</span>()
   <div class="label">مشروع 23</div>
   <h2>Lamp login V5</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p23.jpg" alt="لقطة Lamp login V5 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p23.jpg" alt="لقطة Lamp login V5 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -728,7 +728,7 @@ turtle.<span class="tok-f">done</span>()
   <div class="label">مشروع 24</div>
   <h2>INTERACTIVE LOGIN PAGE</h2>
   <p class="note">نفس كود مشروع 2 بالحرف.</p>
-  <img class="shot" src="img/p24.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p24.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">css</span>
@@ -758,7 +758,7 @@ body{
   <div class="label">مشروع 25</div>
   <h2>Dashboard V22</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p25.jpg" alt="لقطة Dashboard V22 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p25.jpg" alt="لقطة Dashboard V22 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -785,7 +785,7 @@ body{
   <div class="label">مشروع 26</div>
   <h2>Loading Animation</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p26.jpg" alt="لقطة Loading Animation زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p26.jpg" alt="لقطة Loading Animation زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -812,7 +812,7 @@ body{
   <div class="label">مشروع 27</div>
   <h2>JavaScript Animation</h2>
   
-  <img class="shot" src="img/p27.jpg" alt="لقطة JavaScript Animation زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p27.jpg" alt="لقطة JavaScript Animation زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">js</span>
@@ -839,7 +839,7 @@ body{
   <div class="label">مشروع 28</div>
   <h2>Admin Dashboard V2</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p28.jpg" alt="لقطة Admin Dashboard V2 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p28.jpg" alt="لقطة Admin Dashboard V2 زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
@@ -866,7 +866,7 @@ body{
   <div class="label">مشروع 29</div>
   <h2>Curved Sidebar</h2>
   <p class="note">نفس كود مشروع 18 بالحرف.</p>
-  <img class="shot" src="img/p29.jpg" alt="لقطة Curved Sidebar زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p29.jpg" alt="لقطة Curved Sidebar زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">Dashboard.jsx</span>
@@ -889,7 +889,7 @@ body{
   <div class="label">مشروع 30</div>
   <h2>Finance Dashboard</h2>
   <p class="note">نفس كود مشروع 4 بالحرف.</p>
-  <img class="shot" src="img/p30.jpg" alt="لقطة Finance Dashboard زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <img class="shot" src="img/p30.jpg" alt="لقطة Finance Dashboard زي ما ظهرت في الفيديو" loading="eager" decoding="async" width="720" height="1332">
   <div class="code">
     <div class="code-head">
       <span class="chip" dir="ltr">jsx</span>
