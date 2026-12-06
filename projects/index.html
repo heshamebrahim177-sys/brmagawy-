@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كل مشروع باسمه وصورته وكوده</title>
+<meta name="description" content="30 مشروع فرونت إند من فيديو واحد: كل مشروع باسمه ولقطته وكوده كامل في قسم لوحده.">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%235eead4' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7f6f2;color:#15171c;
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+  line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 60px}
+header h1{font-size:clamp(24px,7vw,34px);line-height:1.35;margin:6px 0 10px;letter-spacing:-.2px}
+.fact{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:#e7f5f1;
+  color:#0d7a63;font-size:13px;font-weight:600}
+.intro{margin:0 0 18px;color:#4a4f58;font-size:15px}
+details.index{border:1px solid #e3e1d9;border-radius:14px;background:#fff;padding:0 14px;margin:0 0 26px}
+details.index summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:15px;list-style:none}
+details.index summary::-webkit-details-marker{display:none}
+details.index summary:after{content:"▾";float:left;color:#8b8f98}
+details.index[open] summary:after{content:"▴"}
+details.index nav{display:grid;gap:2px;padding:0 0 12px}
+details.index a{color:#2b2f36;text-decoration:none;font-size:14px;padding:6px 0;border-top:1px solid #f0efe9;
+  display:flex;gap:8px;align-items:baseline}
+details.index a b{color:#0d7a63;font-variant-numeric:tabular-nums;font-size:12px;min-width:20px}
+.proj{background:#fff;border:1px solid #e7e5dd;border-radius:18px;padding:16px 14px 18px;margin:0 0 20px;
+  scroll-margin-top:12px;box-shadow:0 1px 2px rgba(20,22,28,.04)}
+.label{font-size:12px;color:#8b8f98;font-weight:600;letter-spacing:.2px}
+h2{font-size:clamp(19px,5.4vw,24px);line-height:1.4;margin:2px 0 10px;word-break:break-word}
+.note{margin:0 0 10px;font-size:13.5px;color:#6b7078}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #e7e5dd;background:#0f1115}
+.code{margin-top:12px;border-radius:12px;overflow:hidden;background:#12151b;border:1px solid #232833}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;
+  background:#171b23;border-bottom:1px solid #232833}
+.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#8b93a3}
+.copy{font:inherit;font-size:12.5px;font-weight:600;color:#c9d1de;background:#232833;border:0;
+  border-radius:8px;padding:5px 12px;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+.copy.done{background:#0d7a63;color:#eafff9}
+pre{margin:0;padding:12px 12px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;
+  color:#d7dce6;tab-size:2}
+pre code{white-space:pre}
+pre:focus{outline:1px solid #2d3542;outline-offset:-2px}
+.tok-c{color:#6b7484;font-style:italic}
+.tok-s{color:#9ad6a3}
+.tok-n{color:#e6b880}
+.tok-k{color:#c39bf5}
+.tok-f{color:#7cc7f0}
+.tok-t{color:#f0a3b8}
+.tok-a{color:#e8cf8a}
+.tok-p{color:#9dc4f5}
+.cut{margin:10px 0 0;font-size:13px;color:#a2603a;background:#fdf3ec;border:1px solid #f5e0d1;
+  border-radius:10px;padding:8px 10px}
+footer{margin-top:26px;color:#6b7078;font-size:14px;text-align:center}
+@media(min-width:760px){.wrap{padding:36px 24px 80px}.proj{padding:22px 20px 24px}}
+@media(prefers-color-scheme:dark){
+  body{background:#0e1014;color:#e7eaf0}
+  .intro,footer{color:#a6adba}
+  .fact{background:#12302a;color:#6ee7c8}
+  details.index,.proj{background:#151821;border-color:#252a35;box-shadow:none}
+  details.index a{color:#dfe4ec;border-top-color:#232833}
+  details.index a b{color:#6ee7c8}
+  .label,.note{color:#9aa2b1}
+  .shot{border-color:#252a35}
+  .cut{background:#2a1f16;border-color:#3d2c1e;color:#e3b391}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="fact">30 مشروع</div>
+  <h1>كل مشروع باسمه وصورته وكوده</h1>
+  <p class="intro">30 لقطة من الفيديو، كل واحدة في قسم لوحدها: الاسم زي ما هو مكتوب في الفيديو، اللقطة بعد ما شيلت منها شريط الحالة وأزرار الفيديو، والكود منقول حرف بحرف من الإطار. فيه أكواد بتتكرر لأن الفيديو بيعيد نفس الكود. لو السطر طويل اسحبه يمين وشمال، وفوق كل كود زرار نسخ.</p>
+</header>
+<details class="index"><summary>روح لمشروع</summary><nav><a href="#p1"><b>1</b> Interactive Solar System</a><a href="#p2"><b>2</b> INTERACTIVE LOGIN PAGE</a><a href="#p3"><b>3</b> INTERACTIVE LOGIN PAGE</a><a href="#p4"><b>4</b> Dashboard V35</a><a href="#p5"><b>5</b> Glassy Dashboard V30</a><a href="#p6"><b>6</b> Glassy Dashboard V42</a><a href="#p7"><b>7</b> Creature</a><a href="#p8"><b>8</b> Admin Dashboard V15</a><a href="#p9"><b>9</b> Glassy Dashboard V2</a><a href="#p10"><b>10</b> Glassy Dashboard V31</a><a href="#p11"><b>11</b> Admin Dashboard V20</a><a href="#p12"><b>12</b> Glassy Navbar V10</a><a href="#p13"><b>13</b> Dashboard V18</a><a href="#p14"><b>14</b> Naviagtion Tabs V10</a><a href="#p15"><b>15</b> CRM dashboard V10</a><a href="#p16"><b>16</b> Glassy Login Form v3</a><a href="#p17"><b>17</b> Dashboard V32</a><a href="#p18"><b>18</b> Otp Animation V15</a><a href="#p19"><b>19</b> Glassy Sidebar V10</a><a href="#p20"><b>20</b> Glassy OTP V15</a><a href="#p21"><b>21</b> Impossible Login Button</a><a href="#p22"><b>22</b> Python Turtle Heart</a><a href="#p23"><b>23</b> Lamp login V5</a><a href="#p24"><b>24</b> INTERACTIVE LOGIN PAGE</a><a href="#p25"><b>25</b> Dashboard V22</a><a href="#p26"><b>26</b> Loading Animation</a><a href="#p27"><b>27</b> JavaScript Animation</a><a href="#p28"><b>28</b> Admin Dashboard V2</a><a href="#p29"><b>29</b> Curved Sidebar</a><a href="#p30"><b>30</b> Finance Dashboard</a></nav></details>
+<main>
+<section class="proj" id="p1">
+  <div class="label">مشروع 1</div>
+  <h2>Interactive Solar System</h2>
+  
+  <img class="shot" src="img/p01.jpg" alt="لقطة Interactive Solar System زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">script.js</span>
+      <button class="copy" type="button" data-i="1">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-c">// 3D world point to 2D screen point</span>
+<span class="tok-k">function</span> <span class="tok-f">project</span>(p) {
+  <span class="tok-k">const</span> r = <span class="tok-f">rotate</span>(p.x - target.x,
+    p.y - target.y, p.z - target.z);
+
+  <span class="tok-k">const</span> depth = r.z + cam.dist;
+  <span class="tok-k">if</span> (depth &lt; <span class="tok-n">5</span>) <span class="tok-k">return</span> <span class="tok-k">null</span>;
+
+  <span class="tok-k">const</span> s = FOV / depth;
+  <span class="tok-k">return</span> { x: W / <span class="tok-n">2</span> + r.x* s,
+           y: H / <span class="tok-n">2</span> - r.y * s, s, depth };
+}</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p2">
+  <div class="label">مشروع 2</div>
+  <h2>INTERACTIVE LOGIN PAGE</h2>
+  
+  <img class="shot" src="img/p02.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">css</span>
+      <button class="copy" type="button" data-i="2">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">@import</span> url(<span class="tok-s">'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap'</span>);
+
+*{
+    <span class="tok-p">margin</span>: <span class="tok-n">0</span>;
+    <span class="tok-p">padding</span>: <span class="tok-n">0</span>;
+    <span class="tok-p">box-sizing</span>: border-box;
+    <span class="tok-p">font-family</span>: <span class="tok-s">'Montserrat'</span>, sans-serif;
+}
+
+body{
+    <span class="tok-p">background-color</span>: <span class="tok-n">#c9d6ff</span>;
+    <span class="tok-p">background</span>: linear-gradient(to right, <span class="tok-n">#e2e2e2</span>, <span class="tok-n">#c9d6ff</span>);
+    <span class="tok-p">display</span>: flex;
+    <span class="tok-p">align-items</span>: center;
+    <span class="tok-p">justify-content</span>: center;
+    <span class="tok-p">flex-direction</span>: column;
+    <span class="tok-p">height</span>: <span class="tok-n">100vh</span>;</code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند آخر سطر، والقوس اللي بيقفل body مش موجود في الإطار.</p>
+</section>
+<section class="proj" id="p3">
+  <div class="label">مشروع 3</div>
+  <h2>INTERACTIVE LOGIN PAGE</h2>
+  <p class="note">نفس كود مشروع 2 بالحرف.</p>
+  <img class="shot" src="img/p03.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">css</span>
+      <button class="copy" type="button" data-i="3">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">@import</span> url(<span class="tok-s">'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap'</span>);
+
+*{
+    <span class="tok-p">margin</span>: <span class="tok-n">0</span>;
+    <span class="tok-p">padding</span>: <span class="tok-n">0</span>;
+    <span class="tok-p">box-sizing</span>: border-box;
+    <span class="tok-p">font-family</span>: <span class="tok-s">'Montserrat'</span>, sans-serif;
+}
+
+body{
+    <span class="tok-p">background-color</span>: <span class="tok-n">#c9d6ff</span>;
+    <span class="tok-p">background</span>: linear-gradient(to right, <span class="tok-n">#e2e2e2</span>, <span class="tok-n">#c9d6ff</span>);
+    <span class="tok-p">display</span>: flex;
+    <span class="tok-p">align-items</span>: center;
+    <span class="tok-p">justify-content</span>: center;
+    <span class="tok-p">flex-direction</span>: column;
+    <span class="tok-p">height</span>: <span class="tok-n">100vh</span>;</code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند آخر سطر، والقوس اللي بيقفل body مش موجود في الإطار.</p>
+</section>
+<section class="proj" id="p4">
+  <div class="label">مشروع 4</div>
+  <h2>Dashboard V35</h2>
+  
+  <img class="shot" src="img/p04.jpg" alt="لقطة Dashboard V35 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="4">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p5">
+  <div class="label">مشروع 5</div>
+  <h2>Glassy Dashboard V30</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p05.jpg" alt="لقطة Glassy Dashboard V30 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="5">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p6">
+  <div class="label">مشروع 6</div>
+  <h2>Glassy Dashboard V42</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p06.jpg" alt="لقطة Glassy Dashboard V42 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="6">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p7">
+  <div class="label">مشروع 7</div>
+  <h2>Creature</h2>
+  <p class="note">الفيديو مش مكتوب عليه اسم، والاسم هنا من الكود نفسه.</p>
+  <img class="shot" src="img/p07.jpg" alt="لقطة Creature زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">style.css</span>
+      <button class="copy" type="button" data-i="7">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code>class Creature {
+  constructor(spine, legs, speed) {
+    this<span class="tok-t">.spine</span> = spine;
+    this<span class="tok-t">.legs</span> = [];
+    for (let i = <span class="tok-n">0</span>; i &lt; legs<span class="tok-t">.length</span>; i++) {
+      const hip = this<span class="tok-t">.spine</span>[legs[i]];
+      this<span class="tok-t">.legs.push</span>(new Leg(hip, i % <span class="tok-n">2</span>));
+    }
+    this<span class="tok-t">.speed</span> = speed;
+  }
+
+  update() {
+    this<span class="tok-t">.head.steerTo</span>(Input<span class="tok-t">.mouse</span>, this<span class="tok-t">.speed</span>);
+    this<span class="tok-t">.spine.forEach</span>((seg, i) =&gt; {
+      seg<span class="tok-t">.follow</span>();
+      seg<span class="tok-t">.color</span> = hsl(i * <span class="tok-n">7</span> + Time<span class="tok-t">.now</span> * <span class="tok-n">90</span>, <span class="tok-n">100</span>, <span class="tok-n">62</span>);
+    });
+    for (const leg of this<span class="tok-t">.legs</span>) {
+      if (leg<span class="tok-t">.foot.dist</span>(leg<span class="tok-t">.rest</span>) &gt; leg<span class="tok-t">.reach</span>) leg<span class="tok-t">.step</span>();
+      leg<span class="tok-t">.solveIK</span>();
+    }
+  }
+}</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p8">
+  <div class="label">مشروع 8</div>
+  <h2>Admin Dashboard V15</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p08.jpg" alt="لقطة Admin Dashboard V15 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="8">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p9">
+  <div class="label">مشروع 9</div>
+  <h2>Glassy Dashboard V2</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p09.jpg" alt="لقطة Glassy Dashboard V2 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="9">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p10">
+  <div class="label">مشروع 10</div>
+  <h2>Glassy Dashboard V31</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p10.jpg" alt="لقطة Glassy Dashboard V31 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="10">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p11">
+  <div class="label">مشروع 11</div>
+  <h2>Admin Dashboard V20</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p11.jpg" alt="لقطة Admin Dashboard V20 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="11">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p12">
+  <div class="label">مشروع 12</div>
+  <h2>Glassy Navbar V10</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p12.jpg" alt="لقطة Glassy Navbar V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="12">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p13">
+  <div class="label">مشروع 13</div>
+  <h2>Dashboard V18</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p13.jpg" alt="لقطة Dashboard V18 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="13">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p14">
+  <div class="label">مشروع 14</div>
+  <h2>Naviagtion Tabs V10</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p14.jpg" alt="لقطة Naviagtion Tabs V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="14">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p15">
+  <div class="label">مشروع 15</div>
+  <h2>CRM dashboard V10</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p15.jpg" alt="لقطة CRM dashboard V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="15">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p16">
+  <div class="label">مشروع 16</div>
+  <h2>Glassy Login Form v3</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p16.jpg" alt="لقطة Glassy Login Form v3 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="16">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p17">
+  <div class="label">مشروع 17</div>
+  <h2>Dashboard V32</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p17.jpg" alt="لقطة Dashboard V32 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="17">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p18">
+  <div class="label">مشروع 18</div>
+  <h2>Otp Animation V15</h2>
+  
+  <img class="shot" src="img/p18.jpg" alt="لقطة Otp Animation V15 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="18">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> React <span class="tok-k">from</span> <span class="tok-s">'react'</span>;
+<span class="tok-k">import</span> { FiUsers, FiFolder, FiTrendingUp, FiDollarSign } <span class="tok-k">from</span> <span class="tok-s">'react-icons/fi'</span>;
+<span class="tok-k">import</span> { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } <span class="tok-k">from</span> <span class="tok-s">'recharts'</span>;
+
+<span class="tok-k">const</span> stats = [
+  { title: <span class="tok-s">'Total Projects'</span>, value: <span class="tok-n">12</span>, icon: <span class="tok-t">&lt;FiFolder</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+20%'</span> },
+  { title: <span class="tok-s">'Active Tasks'</span>, value: <span class="tok-n">8</span>, icon: <span class="tok-t">&lt;FiTrendingUp</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+12%'</span> },
+  { title: <span class="tok-s">'Team Members'</span>, value: <span class="tok-n">5</span>, icon: <span class="tok-t">&lt;FiUsers</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+0%'</span> },
+  { title: <span class="tok-s">'Total Revenue'</span>, value: <span class="tok-s">'$2,480'</span>, icon: <span class="tok-t">&lt;FiDollarSign</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+18%'</span> },
+];</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p19">
+  <div class="label">مشروع 19</div>
+  <h2>Glassy Sidebar V10</h2>
+  <p class="note">نفس كود مشروع 18 بالحرف.</p>
+  <img class="shot" src="img/p19.jpg" alt="لقطة Glassy Sidebar V10 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="19">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> React <span class="tok-k">from</span> <span class="tok-s">'react'</span>;
+<span class="tok-k">import</span> { FiUsers, FiFolder, FiTrendingUp, FiDollarSign } <span class="tok-k">from</span> <span class="tok-s">'react-icons/fi'</span>;
+<span class="tok-k">import</span> { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } <span class="tok-k">from</span> <span class="tok-s">'recharts'</span>;
+
+<span class="tok-k">const</span> stats = [
+  { title: <span class="tok-s">'Total Projects'</span>, value: <span class="tok-n">12</span>, icon: <span class="tok-t">&lt;FiFolder</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+20%'</span> },
+  { title: <span class="tok-s">'Active Tasks'</span>, value: <span class="tok-n">8</span>, icon: <span class="tok-t">&lt;FiTrendingUp</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+12%'</span> },
+  { title: <span class="tok-s">'Team Members'</span>, value: <span class="tok-n">5</span>, icon: <span class="tok-t">&lt;FiUsers</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+0%'</span> },
+  { title: <span class="tok-s">'Total Revenue'</span>, value: <span class="tok-s">'$2,480'</span>, icon: <span class="tok-t">&lt;FiDollarSign</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+18%'</span> },
+];</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p20">
+  <div class="label">مشروع 20</div>
+  <h2>Glassy OTP V15</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p20.jpg" alt="لقطة Glassy OTP V15 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="20">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p21">
+  <div class="label">مشروع 21</div>
+  <h2>Impossible Login Button</h2>
+  <p class="note">مكتوب في الفيديو: PROJECT 07 · HTML · CSS · JS</p>
+  <img class="shot" src="img/p21.jpg" alt="لقطة Impossible Login Button زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">index.html</span>
+      <button class="copy" type="button" data-i="21">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-t">&lt;div</span> <span class="tok-a">class</span>=<span class="tok-s">&quot;dock&quot;</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;dock&quot;</span><span class="tok-t">&gt;</span>
+  <span class="tok-t">&lt;span</span> <span class="tok-a">class</span>=<span class="tok-s">&quot;socket&quot;</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;socket&quot;</span><span class="tok-t">&gt;&lt;/span&gt;</span>
+  <span class="tok-t">&lt;svg</span> <span class="tok-a">class</span>=<span class="tok-s">&quot;tether&quot;</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;tether&quot;</span><span class="tok-t">&gt;</span>
+    <span class="tok-t">&lt;line</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;line&quot;</span> <span class="tok-t">/&gt;</span>
+    <span class="tok-t">&lt;circle</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;anchor&quot;</span> <span class="tok-a">r</span>=<span class="tok-s">&quot;4&quot;</span> <span class="tok-t">/&gt;</span>
+  <span class="tok-t">&lt;/svg&gt;</span>
+  <span class="tok-t">&lt;button</span> <span class="tok-a">class</span>=<span class="tok-s">&quot;cta&quot;</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;cta&quot;</span> <span class="tok-a">type</span>=<span class="tok-s">&quot;submit&quot;</span><span class="tok-t">&gt;</span>
+    <span class="tok-t">&lt;span</span> <span class="tok-a">class</span>=<span class="tok-s">&quot;label&quot;</span> <span class="tok-a">id</span>=<span class="tok-s">&quot;ctaLabel&quot;</span><span class="tok-t">&gt;</span>Continue<span class="tok-t">&lt;/span&gt;</span>
+    <span class="tok-t">&lt;span</span> <span class="tok-a">class</span>=<span class="tok-s">&quot;spinner&quot;</span><span class="tok-t">&gt;&lt;/span&gt;</span>
+  <span class="tok-t">&lt;/button&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 10، والـ div اللي اسمه dock مش مقفول في الإطار.</p>
+</section>
+<section class="proj" id="p22">
+  <div class="label">مشروع 22</div>
+  <h2>Python Turtle Heart</h2>
+  <p class="note">الفيديو مش مكتوب عليه اسم، والاسم هنا من الكود نفسه.</p>
+  <img class="shot" src="img/p22.jpg" alt="لقطة Python Turtle Heart زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">script.py</span>
+      <button class="copy" type="button" data-i="22">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> turtle
+<span class="tok-k">import</span> math
+
+screen = turtle.<span class="tok-f">Screen</span>()
+screen.<span class="tok-f">bgcolor</span>(<span class="tok-s">&quot;black&quot;</span>)
+
+pen = turtle.<span class="tok-f">Turtle</span>()
+pen.<span class="tok-f">hideturtle</span>()
+pen.<span class="tok-f">penup</span>()
+pen.<span class="tok-f">color</span>(<span class="tok-s">&quot;#ff3c1c&quot;</span>)
+
+<span class="tok-k">for</span> scale <span class="tok-k">in</span> <span class="tok-f">range</span>(<span class="tok-n">11</span>, <span class="tok-n">17</span>):
+    <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-f">range</span>(<span class="tok-n">120</span>):
+        t = i * math.tau / <span class="tok-n">120</span>
+        x = <span class="tok-n">16</span> * math.<span class="tok-f">sin</span>(t) ** <span class="tok-n">3</span>
+        y = (<span class="tok-n">13</span> * math.<span class="tok-f">cos</span>(t) - <span class="tok-n">5</span> * math.<span class="tok-f">cos</span>(<span class="tok-n">2</span> * t)
+            - <span class="tok-n">2</span> * math.<span class="tok-f">cos</span>(<span class="tok-n">3</span> * t) - math.<span class="tok-f">cos</span>(<span class="tok-n">4</span> * t))
+
+        pen.<span class="tok-f">goto</span>(x * scale, y * scale)
+        pen.<span class="tok-f">write</span>(<span class="tok-s">&quot;I love you&quot;</span>, align=<span class="tok-s">&quot;center&quot;</span>, font=(<span class="tok-s">&quot;Arial&quot;</span>, <span class="tok-n">8</span>, <span class="tok-s">&quot;bold&quot;</span>))
+
+turtle.<span class="tok-f">done</span>()
+
+<span class="tok-k">def</span> <span class="tok-f">draw_tree</span>(branch)
+    <span class="tok-k">if</span> branch &lt; <span class="tok-n">5</span>
+        <span class="tok-k">return</span>
+
+    tree.<span class="tok-f">forward</span>(branch)
+    tree.<span class="tok-f">right</span>(<span class="tok-n">25</span>)
+    <span class="tok-f">draw_tree</span>(branch * <span class="tok-n">0.75</span>)
+    tree.<span class="tok-f">left</span>(<span class="tok-n">50</span>)
+    <span class="tok-f">draw_tree</span>(branch * <span class="tok-n">0.75</span>)
+    tree.<span class="tok-f">right</span>(<span class="tok-n">25</span>)
+    tree.<span class="tok-f">backward</span>(branch)
+
+<span class="tok-f">draw_tree</span>(<span class="tok-n">100</span>)</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p23">
+  <div class="label">مشروع 23</div>
+  <h2>Lamp login V5</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p23.jpg" alt="لقطة Lamp login V5 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="23">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p24">
+  <div class="label">مشروع 24</div>
+  <h2>INTERACTIVE LOGIN PAGE</h2>
+  <p class="note">نفس كود مشروع 2 بالحرف.</p>
+  <img class="shot" src="img/p24.jpg" alt="لقطة INTERACTIVE LOGIN PAGE زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">css</span>
+      <button class="copy" type="button" data-i="24">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">@import</span> url(<span class="tok-s">'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap'</span>);
+
+*{
+    <span class="tok-p">margin</span>: <span class="tok-n">0</span>;
+    <span class="tok-p">padding</span>: <span class="tok-n">0</span>;
+    <span class="tok-p">box-sizing</span>: border-box;
+    <span class="tok-p">font-family</span>: <span class="tok-s">'Montserrat'</span>, sans-serif;
+}
+
+body{
+    <span class="tok-p">background-color</span>: <span class="tok-n">#c9d6ff</span>;
+    <span class="tok-p">background</span>: linear-gradient(to right, <span class="tok-n">#e2e2e2</span>, <span class="tok-n">#c9d6ff</span>);
+    <span class="tok-p">display</span>: flex;
+    <span class="tok-p">align-items</span>: center;
+    <span class="tok-p">justify-content</span>: center;
+    <span class="tok-p">flex-direction</span>: column;
+    <span class="tok-p">height</span>: <span class="tok-n">100vh</span>;</code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند آخر سطر، والقوس اللي بيقفل body مش موجود في الإطار.</p>
+</section>
+<section class="proj" id="p25">
+  <div class="label">مشروع 25</div>
+  <h2>Dashboard V22</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p25.jpg" alt="لقطة Dashboard V22 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="25">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p26">
+  <div class="label">مشروع 26</div>
+  <h2>Loading Animation</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p26.jpg" alt="لقطة Loading Animation زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="26">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p27">
+  <div class="label">مشروع 27</div>
+  <h2>JavaScript Animation</h2>
+  
+  <img class="shot" src="img/p27.jpg" alt="لقطة JavaScript Animation زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">js</span>
+      <button class="copy" type="button" data-i="27">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">if</span> (turningOn) {
+  <span class="tok-k">const</span> hum = audioCtx.<span class="tok-f">createOscillator</span>();
+  <span class="tok-k">const</span> humGain = audioCtx.<span class="tok-f">createGain</span>();
+  hum.type = <span class="tok-s">&quot;sine&quot;</span>;
+  hum.frequency.<span class="tok-f">setValueAtTime</span>(<span class="tok-n">120</span>, now + <span class="tok-n">0.05</span>);
+  humGain.gain.<span class="tok-f">setValueAtTime</span>(<span class="tok-n">0.001</span>, now);
+  humGain.gain.<span class="tok-f">linearRampToValueAtTime</span>(<span class="tok-n">0.06</span>, now + <span class="tok-n">0.08</span>);
+  humGain.gain.<span class="tok-f">exponentialRampToValueAtTime</span>(<span class="tok-n">0.001</span>, now + <span class="tok-n">0.35</span>);
+
+  hum.<span class="tok-f">connect</span>(humGain);
+  humGain.<span class="tok-f">connect</span>(audioCtx.destination);
+  hum.<span class="tok-f">start</span>(now + <span class="tok-n">0.05</span>);
+  hum.<span class="tok-f">stop</span>(now + <span class="tok-n">0.38</span>);
+}</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p28">
+  <div class="label">مشروع 28</div>
+  <h2>Admin Dashboard V2</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p28.jpg" alt="لقطة Admin Dashboard V2 زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="28">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+<section class="proj" id="p29">
+  <div class="label">مشروع 29</div>
+  <h2>Curved Sidebar</h2>
+  <p class="note">نفس كود مشروع 18 بالحرف.</p>
+  <img class="shot" src="img/p29.jpg" alt="لقطة Curved Sidebar زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">Dashboard.jsx</span>
+      <button class="copy" type="button" data-i="29">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> React <span class="tok-k">from</span> <span class="tok-s">'react'</span>;
+<span class="tok-k">import</span> { FiUsers, FiFolder, FiTrendingUp, FiDollarSign } <span class="tok-k">from</span> <span class="tok-s">'react-icons/fi'</span>;
+<span class="tok-k">import</span> { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } <span class="tok-k">from</span> <span class="tok-s">'recharts'</span>;
+
+<span class="tok-k">const</span> stats = [
+  { title: <span class="tok-s">'Total Projects'</span>, value: <span class="tok-n">12</span>, icon: <span class="tok-t">&lt;FiFolder</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+20%'</span> },
+  { title: <span class="tok-s">'Active Tasks'</span>, value: <span class="tok-n">8</span>, icon: <span class="tok-t">&lt;FiTrendingUp</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+12%'</span> },
+  { title: <span class="tok-s">'Team Members'</span>, value: <span class="tok-n">5</span>, icon: <span class="tok-t">&lt;FiUsers</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+0%'</span> },
+  { title: <span class="tok-s">'Total Revenue'</span>, value: <span class="tok-s">'$2,480'</span>, icon: <span class="tok-t">&lt;FiDollarSign</span> <span class="tok-t">/&gt;</span>, change: <span class="tok-s">'+18%'</span> },
+];</code></pre>
+  </div>
+  
+</section>
+<section class="proj" id="p30">
+  <div class="label">مشروع 30</div>
+  <h2>Finance Dashboard</h2>
+  <p class="note">نفس كود مشروع 4 بالحرف.</p>
+  <img class="shot" src="img/p30.jpg" alt="لقطة Finance Dashboard زي ما ظهرت في الفيديو" loading="lazy" decoding="async" width="720" height="1332">
+  <div class="code">
+    <div class="code-head">
+      <span class="chip" dir="ltr">jsx</span>
+      <button class="copy" type="button" data-i="30">نسخ</button>
+    </div>
+    <pre dir="ltr" tabindex="0"><code><span class="tok-k">import</span> { motion } <span class="tok-k">from</span> <span class="tok-s">'framer-motion'</span>;
+<span class="tok-k">import</span> { ShoppingBag, Users, DollarSign, ArrowUpRight } <span class="tok-k">from</span> <span class="tok-s">'lucide-react'</span>;
+
+<span class="tok-k">const</span> StatsCard = ({ title, value, change, icon: Icon, gradient }) =&gt; {
+  <span class="tok-k">return</span> (
+    <span class="tok-t">&lt;motion.div</span> <span class="tok-a">whileHover</span>={{ <span class="tok-a">y</span>: -5 }} <span class="tok-a">className</span>=<span class="tok-s">&quot;glass-card p-6 rounded-2xl&quot;</span><span class="tok-t">&gt;</span>
+      <span class="tok-t">&lt;div</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center justify-between&quot;</span><span class="tok-t">&gt;</span>
+        <span class="tok-t">&lt;div&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-sm text-white/60&quot;</span><span class="tok-t">&gt;</span>{title}<span class="tok-t">&lt;/p&gt;</span>
+          <span class="tok-t">&lt;h2</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;text-2xl font-bold text-white&quot;</span><span class="tok-t">&gt;</span>{value}<span class="tok-t">&lt;/h2&gt;</span>
+          <span class="tok-t">&lt;p</span> <span class="tok-a">className</span>=<span class="tok-s">&quot;flex items-center gap-1 text-sm text-emerald-400&quot;</span><span class="tok-t">&gt;</span>
+            <span class="tok-t">&lt;ArrowUpRight</span> <span class="tok-a">size</span>={16} <span class="tok-t">/&gt;</span> {change}%
+          <span class="tok-t">&lt;/p&gt;</span>
+        <span class="tok-t">&lt;/div&gt;</span></code></pre>
+  </div>
+  <p class="cut">الكود مقطوع عند السطر 14، والدالة مش مكتملة في الإطار.</p>
+</section>
+</main>
+<footer>الكود متطابق مع اللقطات، وأي حتة مقطوعة في الفيديو سيبتها مقطوعة ومكتوب تحتها.</footer>
+</div>
+<script>
+var CODES = {"1":"// 3D world point to 2D screen point\nfunction project(p) {\n  const r = rotate(p.x - target.x,\n    p.y - target.y, p.z - target.z);\n\n  const depth = r.z + cam.dist;\n  if (depth < 5) return null;\n\n  const s = FOV / depth;\n  return { x: W / 2 + r.x* s,\n           y: H / 2 - r.y * s, s, depth };\n}","2":"@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');\n\n*{\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n    font-family: 'Montserrat', sans-serif;\n}\n\nbody{\n    background-color: #c9d6ff;\n    background: linear-gradient(to right, #e2e2e2, #c9d6ff);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-direction: column;\n    height: 100vh;","3":"@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');\n\n*{\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n    font-family: 'Montserrat', sans-serif;\n}\n\nbody{\n    background-color: #c9d6ff;\n    background: linear-gradient(to right, #e2e2e2, #c9d6ff);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-direction: column;\n    height: 100vh;","4":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","5":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","6":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","7":"class Creature {\n  constructor(spine, legs, speed) {\n    this.spine = spine;\n    this.legs = [];\n    for (let i = 0; i < legs.length; i++) {\n      const hip = this.spine[legs[i]];\n      this.legs.push(new Leg(hip, i % 2));\n    }\n    this.speed = speed;\n  }\n\n  update() {\n    this.head.steerTo(Input.mouse, this.speed);\n    this.spine.forEach((seg, i) => {\n      seg.follow();\n      seg.color = hsl(i * 7 + Time.now * 90, 100, 62);\n    });\n    for (const leg of this.legs) {\n      if (leg.foot.dist(leg.rest) > leg.reach) leg.step();\n      leg.solveIK();\n    }\n  }\n}","8":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","9":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","10":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","11":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","12":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","13":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","14":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","15":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","16":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","17":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","18":"import React from 'react';\nimport { FiUsers, FiFolder, FiTrendingUp, FiDollarSign } from 'react-icons/fi';\nimport { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';\n\nconst stats = [\n  { title: 'Total Projects', value: 12, icon: <FiFolder />, change: '+20%' },\n  { title: 'Active Tasks', value: 8, icon: <FiTrendingUp />, change: '+12%' },\n  { title: 'Team Members', value: 5, icon: <FiUsers />, change: '+0%' },\n  { title: 'Total Revenue', value: '$2,480', icon: <FiDollarSign />, change: '+18%' },\n];","19":"import React from 'react';\nimport { FiUsers, FiFolder, FiTrendingUp, FiDollarSign } from 'react-icons/fi';\nimport { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';\n\nconst stats = [\n  { title: 'Total Projects', value: 12, icon: <FiFolder />, change: '+20%' },\n  { title: 'Active Tasks', value: 8, icon: <FiTrendingUp />, change: '+12%' },\n  { title: 'Team Members', value: 5, icon: <FiUsers />, change: '+0%' },\n  { title: 'Total Revenue', value: '$2,480', icon: <FiDollarSign />, change: '+18%' },\n];","20":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","21":"<div class=\"dock\" id=\"dock\">\n  <span class=\"socket\" id=\"socket\"></span>\n  <svg class=\"tether\" id=\"tether\">\n    <line id=\"line\" />\n    <circle id=\"anchor\" r=\"4\" />\n  </svg>\n  <button class=\"cta\" id=\"cta\" type=\"submit\">\n    <span class=\"label\" id=\"ctaLabel\">Continue</span>\n    <span class=\"spinner\"></span>\n  </button>","22":"import turtle\nimport math\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"black\")\n\npen = turtle.Turtle()\npen.hideturtle()\npen.penup()\npen.color(\"#ff3c1c\")\n\nfor scale in range(11, 17):\n    for i in range(120):\n        t = i * math.tau / 120\n        x = 16 * math.sin(t) ** 3\n        y = (13 * math.cos(t) - 5 * math.cos(2 * t)\n            - 2 * math.cos(3 * t) - math.cos(4 * t))\n\n        pen.goto(x * scale, y * scale)\n        pen.write(\"I love you\", align=\"center\", font=(\"Arial\", 8, \"bold\"))\n\nturtle.done()\n\ndef draw_tree(branch)\n    if branch < 5\n        return\n\n    tree.forward(branch)\n    tree.right(25)\n    draw_tree(branch * 0.75)\n    tree.left(50)\n    draw_tree(branch * 0.75)\n    tree.right(25)\n    tree.backward(branch)\n\ndraw_tree(100)","23":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","24":"@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');\n\n*{\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n    font-family: 'Montserrat', sans-serif;\n}\n\nbody{\n    background-color: #c9d6ff;\n    background: linear-gradient(to right, #e2e2e2, #c9d6ff);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-direction: column;\n    height: 100vh;","25":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","26":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","27":"if (turningOn) {\n  const hum = audioCtx.createOscillator();\n  const humGain = audioCtx.createGain();\n  hum.type = \"sine\";\n  hum.frequency.setValueAtTime(120, now + 0.05);\n  humGain.gain.setValueAtTime(0.001, now);\n  humGain.gain.linearRampToValueAtTime(0.06, now + 0.08);\n  humGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);\n\n  hum.connect(humGain);\n  humGain.connect(audioCtx.destination);\n  hum.start(now + 0.05);\n  hum.stop(now + 0.38);\n}","28":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>","29":"import React from 'react';\nimport { FiUsers, FiFolder, FiTrendingUp, FiDollarSign } from 'react-icons/fi';\nimport { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';\n\nconst stats = [\n  { title: 'Total Projects', value: 12, icon: <FiFolder />, change: '+20%' },\n  { title: 'Active Tasks', value: 8, icon: <FiTrendingUp />, change: '+12%' },\n  { title: 'Team Members', value: 5, icon: <FiUsers />, change: '+0%' },\n  { title: 'Total Revenue', value: '$2,480', icon: <FiDollarSign />, change: '+18%' },\n];","30":"import { motion } from 'framer-motion';\nimport { ShoppingBag, Users, DollarSign, ArrowUpRight } from 'lucide-react';\n\nconst StatsCard = ({ title, value, change, icon: Icon, gradient }) => {\n  return (\n    <motion.div whileHover={{ y: -5 }} className=\"glass-card p-6 rounded-2xl\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <p className=\"text-sm text-white/60\">{title}</p>\n          <h2 className=\"text-2xl font-bold text-white\">{value}</h2>\n          <p className=\"flex items-center gap-1 text-sm text-emerald-400\">\n            <ArrowUpRight size={16} /> {change}%\n          </p>\n        </div>"};
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = CODES[btn.getAttribute('data-i')] || '';
+    var done = function () {
+      btn.textContent = 'تم النسخ';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = 'نسخ'; btn.classList.remove('done'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else { fallback(text, done); }
+  });
+});
+function fallback(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
