@@ -1,4 +1,4 @@
-import { draw, encodeApng } from './render.js?v=20261207e';
+import { draw, encodeApng } from './render.js?v=20261207f';
 
 const PRESETS = [
     { name: 'غروب الصحراء', colors: ['#FF5E62', '#FF9966', '#FFD166'], pattern: 'gradient' },
@@ -63,6 +63,7 @@ const ANIM_FRAMES = 6;
 const ANIM_FRAME_MS = 320;
 const PREVIEW_LOOP_MS = 7000;
 const MAX_PIX = 1080 * 2340;
+const MAX_SCREEN_W = 1440;
 
 const state = {
     preset: 0,
@@ -122,6 +123,11 @@ function resolveSize(entry) {
         w = Math.round(w * k);
         h = Math.round(h * k);
     }
+    if (w > MAX_SCREEN_W) {
+        const k = MAX_SCREEN_W / w;
+        w = MAX_SCREEN_W;
+        h = Math.round(h * k);
+    }
     w -= w % 2;
     h -= h % 2;
     return { id: 'screen', label: entry.label, w: Math.max(2, w), h: Math.max(2, h) };
@@ -133,8 +139,7 @@ function stillTarget() {
 
 function animTarget() {
     const base = stillTarget();
-    let w = Number(state.animWidth) || 720;
-    if (state.sizeId === 'screen' && w > 720) w = 720;
+    const w = Number(state.animWidth) || 720;
     const h = Math.round((w * base.h) / base.w);
     return { w, h: h - (h % 2) };
 }
@@ -197,12 +202,6 @@ function refreshPlanned() {
     const size = plannedSize();
     $('plannedSize').textContent = `هيتعمل: ${size.w} في ${size.h} بكسل`;
     $('animField').hidden = state.motion !== 'anim';
-    const capped = state.sizeId === 'screen';
-    [...$('animSizes').children].forEach((button) => {
-        const off = capped && button.dataset.value === '1080';
-        button.disabled = off;
-        button.title = off ? 'مقاس الشاشة بيتعمل بعرض 720 عشان الملف ميكبرش' : '';
-    });
 }
 
 /* ---------- controls ---------- */
