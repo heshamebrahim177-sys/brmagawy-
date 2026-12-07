@@ -354,7 +354,15 @@ function showResult(result) {
     });
 
     $('animWarn').hidden = !result.animated;
-    $('resultMeta').textContent = `المقاس ${result.w} في ${result.h} بكسل، ${result.animated ? 'متحركة' : 'ثابتة'}.`;
+    const asked = stillTarget();
+    let meta = `المقاس ${result.w} في ${result.h} بكسل، ${result.animated ? 'متحركة' : 'ثابتة'}.`;
+    if (result.animated && (result.w !== asked.w || result.h !== asked.h)) {
+        meta += ` ده مقاس الملف اللي اتعمل فعلًا، أصغر من ${asked.w} في ${asked.h} اللي طلبته.`;
+    }
+    if (!result.animated) {
+        meta += ' الاتنين PNG و JPEG بنفس المقاس الكامل، والفرق في الصيغة والحجم بس.';
+    }
+    $('resultMeta').textContent = meta;
     $('saved').textContent = '';
 
     // scroll only once the image is actually painted, not when the src is set
