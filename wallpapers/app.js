@@ -1,4 +1,4 @@
-import { draw, encodeApng } from './render.js?v=20261207d';
+import { draw, encodeApng } from './render.js?v=20261207e';
 
 const PRESETS = [
     { name: 'غروب الصحراء', colors: ['#FF5E62', '#FF9966', '#FFD166'], pattern: 'gradient' },
@@ -111,24 +111,20 @@ function dataUrlToBlob(url) {
 
 function resolveSize(entry) {
     if (entry.id !== 'screen') return entry;
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const sw = (window.screen && window.screen.width) || 1080;
-    const sh = (window.screen && window.screen.height) || 1920;
-    let w = Math.round(sw * dpr);
-    let h = Math.round(sh * dpr);
-    const long = Math.max(w, h);
-    if (long < 1920) {
-        const k = 1920 / long;
-        w = Math.round(w * k);
-        h = Math.round(h * k);
-    }
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 3));
+    const screenW = Math.max((window.screen && window.screen.width) || 0, window.innerWidth || 0);
+    const screenH = Math.max((window.screen && window.screen.height) || 0, window.innerHeight || 0);
+    let w = Math.round(screenW * dpr);
+    let h = Math.round(screenH * dpr);
     const px = w * h;
     if (px > MAX_PIX) {
         const k = Math.sqrt(MAX_PIX / px);
         w = Math.round(w * k);
         h = Math.round(h * k);
     }
-    return { id: 'screen', label: entry.label, w, h };
+    w -= w % 2;
+    h -= h % 2;
+    return { id: 'screen', label: entry.label, w: Math.max(2, w), h: Math.max(2, h) };
 }
 
 function stillTarget() {
@@ -137,9 +133,10 @@ function stillTarget() {
 
 function animTarget() {
     const base = stillTarget();
-    const w = Number(state.animWidth) || 720;
+    let w = Number(state.animWidth) || 720;
+    if (state.sizeId === 'screen' && w > 720) w = 720;
     const h = Math.round((w * base.h) / base.w);
-    return { w, h };
+    return { w, h: h - (h % 2) };
 }
 
 function plannedSize() {
@@ -200,6 +197,12 @@ function refreshPlanned() {
     const size = plannedSize();
     $('plannedSize').textContent = `هيتعمل: ${size.w} في ${size.h} بكسل`;
     $('animField').hidden = state.motion !== 'anim';
+    const capped = state.sizeId === 'screen';
+    [...$('animSizes').children].forEach((button) => {
+        const off = capped && button.dataset.value === '1080';
+        button.disabled = off;
+        button.title = off ? 'مقاس الشاشة بيتعمل بعرض 720 عشان الملف ميكبرش' : '';
+    });
 }
 
 /* ---------- controls ---------- */
@@ -327,6 +330,17 @@ function saveFile(file) {
     }
 }
 
+function clearResult() {
+    $('resultSection').hidden = true;
+    $('saved').textContent = '';
+}
+
+function lockDownloads(flag) {
+    [...$('downloads').querySelectorAll('button')].forEach((button) => {
+        button.disabled = flag;
+    });
+}
+
 function revealResult() {
     const box = $('downloads');
     const target = box && box.children.length ? box : $('resultSection');
@@ -355,11 +369,7 @@ function showResult(result) {
     });
 
     $('animWarn').hidden = !result.animated;
-    const asked = stillTarget();
     let meta = `المقاس ${result.w} في ${result.h} بكسل، ${result.animated ? 'متحركة' : 'ثابتة'}.`;
-    if (result.animated && (result.w !== asked.w || result.h !== asked.h)) {
-        meta += ` ده مقاس الملف اللي اتعمل فعلًا، أصغر من ${asked.w} في ${asked.h} اللي طلبته.`;
-    }
     if (!result.animated) {
         meta += ' الاتنين PNG و JPEG بنفس المقاس الكامل، والفرق في الصيغة والحجم بس.';
     }
@@ -394,6 +404,7 @@ async function generate() {
     const genButton = $('gen');
     const idleLabel = genButton.textContent;
     genButton.disabled = true;
+    lockDownloads(true);
     setBusy('بجهز الخلفية...', 0.06);
     try {
         if (state.motion !== 'anim') {
@@ -410,7 +421,8 @@ async function generate() {
             await nextFrame();
             const jpeg = await toBlob(cv, 'image/jpeg', 0.92);
             const base = `brmagawy-${current.pattern}-${target.w}x${target.h}`;
-            setBusy('', 1);
+            setBusy('خلصت', 1);
+            await new Promise((resolve) => setTimeout(resolve, 420));
             showResult({
                 w: target.w,
                 h: target.h,
@@ -439,7 +451,8 @@ async function generate() {
         await nextFrame();
         const dataUrl = encodeApng(frames, target.w, target.h, ANIM_FRAME_MS);
         const blob = dataUrlToBlob(dataUrl);
-        setBusy('', 1);
+        setBusy('خلصت', 1);
+        await new Promise((resolve) => setTimeout(resolve, 420));
         showResult({
             w: target.w,
             h: target.h,
@@ -460,6 +473,7 @@ async function generate() {
         busy = false;
         genButton.disabled = false;
         genButton.textContent = idleLabel;
+        lockDownloads(false);
         setBusy('', 0);
     }
 }
@@ -490,13 +504,16 @@ buildChips('patterns', PATTERN_OPTIONS, () => state.pattern, (value) => {
 buildChips('motion', MOTION_OPTIONS, () => state.motion, (value) => {
     state.motion = value;
     $('gen').textContent = value === 'anim' ? 'اعمل الخلفية المتحركة' : 'اعمل الخلفية';
+    clearResult();
     restartPreview();
 });
 buildChips('animSizes', ANIM_WIDTHS, () => String(state.animWidth), (value) => {
     state.animWidth = Number(value);
+    clearResult();
 });
 buildChips('sizes', SIZES.map((s) => ({ value: s.id, label: s.label })), () => state.sizeId, (value) => {
     state.sizeId = value;
+    clearResult();
     restartPreview();
 });
 buildChips('textPos', TEXT_POSITIONS, () => state.textPos, (value) => {
