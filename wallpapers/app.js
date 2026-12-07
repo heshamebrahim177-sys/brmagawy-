@@ -1,4 +1,4 @@
-import { draw, encodeApng } from './render.js';
+import { draw, encodeApng } from './render.js?v=20261207b';
 
 const PRESETS = [
     { name: 'غروب الصحراء', colors: ['#FF5E62', '#FF9966', '#FFD166'], pattern: 'gradient' },
