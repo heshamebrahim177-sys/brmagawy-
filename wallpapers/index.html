@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استوديو خلفيات برمجاوي</title>
+<meta name="description" content="استوديو خلفيات برمجاوي: اختار ستايل وألوان، اكتب سطر، ونزّل خلفية ثابتة PNG أو JPEG أو متحركة APNG بأي مقاس.">
+<meta name="theme-color" content="#f6f3f1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="head">
+  <p class="kicker">برمجاوي</p>
+  <h1>استوديو خلفيات برمجاوي</h1>
+  <p class="intro">اختار ستايل وألوان، اكتب سطر لو تحب، وشوف الخلفية على طول. نزّل PNG أو JPEG للثابتة، و APNG للمتحركة، بأي مقاس لموبايلك أو للكمبيوتر.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2 class="group-label">المعاينة</h2>
+    <div class="stage"><canvas id="preview"></canvas></div>
+    <div class="actions">
+      <button id="gen" class="btn primary" type="button">اعمل الخلفية المتحركة</button>
+      <button id="shuffle" class="btn" type="button">شكل جديد</button>
+    </div>
+    <div id="busy" class="busy" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="busyText">بجهز الخلفية...</span>
+      <span class="bar" aria-hidden="true"><i id="barFill"></i></span>
+    </div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2 class="group-label">الستايلات</h2>
+    <div id="presets" class="presets"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="group-label">الألوان والشكل</h2>
+    <div id="colors" class="colors"></div>
+    <div class="field">
+      <span class="field-label">الشكل</span>
+      <div id="patterns" class="chips"></div>
+    </div>
+    <div class="field">
+      <span class="field-label">الحركة</span>
+      <div id="motion" class="chips"></div>
+    </div>
+    <div class="field">
+      <span class="field-label">المقاس</span>
+      <div id="sizes" class="chips"></div>
+    </div>
+    <label class="field text-field">
+      <span class="field-label">سطر على الخلفية (اختياري)</span>
+      <input id="text" type="text" maxlength="40" placeholder="مثال: برمجاوي">
+    </label>
+  </section>
+
+  <section id="resultSection" class="card" hidden>
+    <h2 class="group-label">الخلفية جاهزة</h2>
+    <div class="result"><img id="resultImg" alt="الخلفية اللي اتعملت"></div>
+    <div id="downloads" class="downloads"></div>
+    <p id="resultMeta" class="meta"></p>
+    <p id="saved" class="saved" aria-live="polite"></p>
+    <p class="meta" id="animNote" hidden>الملف المتحرك APNG بيشتغل في المتصفح وفي جاليري أندرويد؛ آيفون بيحفظه كصورة ثابتة.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>كل حاجة بتتعمل على جهازك، ومفيش صور بتترفع ولا بتتبعت لأي حد.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
