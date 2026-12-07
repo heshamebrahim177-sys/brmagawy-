@@ -47,23 +47,41 @@
       <span class="field-label">الحركة</span>
       <div id="motion" class="chips"></div>
     </div>
+    <div class="field" id="animField" hidden>
+      <span class="field-label">مقاس المتحركة</span>
+      <div id="animSizes" class="chips"></div>
+      <p class="hint">720 أنسب للنزول، و 1080 أوضح وأثقل. الفريمات ستة في الحالتين.</p>
+    </div>
     <div class="field">
       <span class="field-label">المقاس</span>
       <div id="sizes" class="chips"></div>
+      <p class="planned" id="plannedSize"></p>
     </div>
     <label class="field text-field">
       <span class="field-label">سطر على الخلفية (اختياري)</span>
       <input id="text" type="text" maxlength="40" placeholder="مثال: برمجاوي">
     </label>
+    <div class="field">
+      <span class="field-label">حجم السطر <output id="textSizeOut">96</output> بكسل</span>
+      <input id="textSize" type="range" min="40" max="200" step="4" value="96">
+    </div>
+    <div class="field">
+      <span class="field-label">مكان السطر</span>
+      <div id="textPos" class="chips"></div>
+    </div>
+    <div class="field">
+      <span class="field-label">ظل تحت السطر</span>
+      <div id="textShadow" class="chips"></div>
+    </div>
   </section>
 
   <section id="resultSection" class="card" hidden>
     <h2 class="group-label">الخلفية جاهزة</h2>
     <div class="result"><img id="resultImg" alt="الخلفية اللي اتعملت"></div>
     <div id="downloads" class="downloads"></div>
+    <p id="animWarn" class="warn" hidden>على آيفون: الصورة بتتحفظ كأول فريم بس، والحركة مش بترجع مع الصورة.</p>
     <p id="resultMeta" class="meta"></p>
     <p id="saved" class="saved" aria-live="polite"></p>
-    <p class="meta" id="animNote" hidden>الملف المتحرك APNG بيشتغل في المتصفح وفي جاليري أندرويد؛ آيفون بيحفظه كصورة ثابتة.</p>
   </section>
 </main>
 

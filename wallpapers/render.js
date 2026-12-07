@@ -467,7 +467,8 @@ function drawText(ctx, W, H, look) {
   const bright = luminance(look.colors[0]) + luminance(look.colors[1]) > 1.1;
   const ink = bright ? "#191617" : "#ffffff";
   const font = "800 %dpx system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif";
-  let size = W * 0.105;
+  const base = typeof look.textSize === "number" && look.textSize > 0 ? look.textSize : 113;
+  let size = W * (base / 1080);
   const maxWidth = W * 0.8;
   ctx.save();
   ctx.textAlign = "center";
@@ -480,9 +481,15 @@ function drawText(ctx, W, H, look) {
   }
   const lineH = size * 1.35;
   const totalH = lineH * lines.length;
-  const startY = H * 0.5 - totalH / 2 + lineH / 2;
-  ctx.shadowColor = bright ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.35)";
-  ctx.shadowBlur = size * 0.25;
+  const pos = look.textPos || "middle";
+  let centerY = H * 0.5;
+  if (pos === "top") centerY = H * 0.16 + totalH / 2;
+  if (pos === "bottom") centerY = H * 0.86 - totalH / 2;
+  const startY = centerY - totalH / 2 + lineH / 2;
+  if (look.textShadow !== false) {
+    ctx.shadowColor = bright ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.45)";
+    ctx.shadowBlur = size * 0.25;
+  }
   ctx.fillStyle = ink;
   lines.forEach((line, i) => {
     ctx.font = font.replace("%d", String(Math.round(size)));

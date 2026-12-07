@@ -11,6 +11,10 @@
 
 * { box-sizing: border-box; }
 
+[hidden] {
+    display: none !important;
+}
+
 html, body {
     margin: 0;
     background: var(--page);
@@ -335,4 +339,40 @@ main { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 420px) {
     .stage { padding: 12px; }
     .downloads .btn, .actions .btn { flex: 1 1 100%; }
+}
+
+.hint {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 22px;
+    color: var(--ink-2);
+}
+
+.planned {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+}
+
+.warn {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    background: #fdf3e7;
+    border: 1px solid #f0dcc4;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #7a4a12;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--teal);
+    min-height: 32px;
+}
+
+output {
+    font-weight: 700;
+    color: var(--teal);
 }

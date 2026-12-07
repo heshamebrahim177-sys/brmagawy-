@@ -43,10 +43,26 @@ const MOTION_OPTIONS = [
     { value: 'still', label: 'ثابتة' },
 ];
 
+const ANIM_WIDTHS = [
+    { value: '720', label: '720' },
+    { value: '1080', label: '1080' },
+];
+
+const TEXT_POSITIONS = [
+    { value: 'top', label: 'فوق' },
+    { value: 'middle', label: 'وسط' },
+    { value: 'bottom', label: 'تحت' },
+];
+
+const SHADOW_OPTIONS = [
+    { value: 'on', label: 'بظل' },
+    { value: 'off', label: 'من غير ظل' },
+];
+
 const ANIM_FRAMES = 6;
 const ANIM_FRAME_MS = 320;
-const ANIM_MAX_PIX = 1080 * 1920;
 const PREVIEW_LOOP_MS = 7000;
+const MAX_PIX = 1080 * 2340;
 
 const state = {
     preset: 0,
@@ -54,8 +70,12 @@ const state = {
     pattern: PRESETS[0].pattern,
     seed: 20261204,
     text: '',
+    textSize: 96,
+    textPos: 'middle',
+    textShadow: true,
     sizeId: 'phone',
     motion: 'anim',
+    animWidth: 720,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -102,7 +122,6 @@ function resolveSize(entry) {
         w = Math.round(w * k);
         h = Math.round(h * k);
     }
-    const MAX_PIX = 1080 * 2340;
     const px = w * h;
     if (px > MAX_PIX) {
         const k = Math.sqrt(MAX_PIX / px);
@@ -112,14 +131,37 @@ function resolveSize(entry) {
     return { id: 'screen', label: entry.label, w, h };
 }
 
-function currentSize() {
+function stillTarget() {
     return resolveSize(SIZES.find((s) => s.id === state.sizeId) || SIZES[0]);
+}
+
+function animTarget() {
+    const base = stillTarget();
+    const w = Number(state.animWidth) || 720;
+    const h = Math.round((w * base.h) / base.w);
+    return { w, h };
+}
+
+function plannedSize() {
+    return state.motion === 'anim' ? animTarget() : stillTarget();
+}
+
+function look() {
+    return {
+        colors: state.colors,
+        pattern: state.pattern,
+        seed: state.seed,
+        text: state.text,
+        textSize: state.textSize,
+        textPos: state.textPos,
+        textShadow: state.textShadow,
+    };
 }
 
 /* ---------- live preview ---------- */
 
 function paintPreview(t) {
-    const size = currentSize();
+    const size = stillTarget();
     const ar = size.w / size.h;
     let dw = 300;
     let dh = dw / ar;
@@ -137,7 +179,7 @@ function paintPreview(t) {
     }
     const ctx = preview.getContext('2d');
     if (!ctx) return;
-    draw(ctx, W, H, { colors: state.colors, pattern: state.pattern, seed: state.seed, text: state.text }, t);
+    draw(ctx, W, H, look(), t);
 }
 
 function restartPreview() {
@@ -152,6 +194,12 @@ function restartPreview() {
         raf = requestAnimationFrame(loop);
     };
     loop();
+}
+
+function refreshPlanned() {
+    const size = plannedSize();
+    $('plannedSize').textContent = `هيتعمل: ${size.w} في ${size.h} بكسل`;
+    $('animField').hidden = state.motion !== 'anim';
 }
 
 /* ---------- controls ---------- */
@@ -231,6 +279,7 @@ function buildChips(boxId, options, read, write) {
         button.addEventListener('click', () => {
             write(option.value);
             refreshChips(boxId, read());
+            refreshPlanned();
         });
         box.appendChild(button);
     });
@@ -278,23 +327,49 @@ function saveFile(file) {
     }
 }
 
+function revealResult() {
+    const section = $('resultSection');
+    if (section && typeof section.scrollIntoView === 'function') {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
 function showResult(result) {
-    $('resultSection').hidden = false;
-    $('resultImg').src = result.files[0].url;
+    const section = $('resultSection');
+    section.hidden = false;
+    const img = $('resultImg');
+    img.src = result.files[0].url;
+
     const box = $('downloads');
     box.innerHTML = '';
     result.files.forEach((file) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'btn primary';
-        button.textContent = `نزّل ${file.format} · ${kb(file.bytes)}`;
+        button.textContent = result.animated
+            ? `نزّل ${file.format} · ${kb(file.bytes)} · ثابت على آيفون`
+            : `نزّل ${file.format} · ${kb(file.bytes)}`;
         button.addEventListener('click', () => saveFile(file));
         box.appendChild(button);
     });
+
+    $('animWarn').hidden = !result.animated;
     $('resultMeta').textContent = `المقاس ${result.w} في ${result.h} بكسل، ${result.animated ? 'متحركة' : 'ثابتة'}.`;
-    $('animNote').hidden = !result.animated;
     $('saved').textContent = '';
-    $('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // scroll only once the image is actually painted, not when the src is set
+    let done = false;
+    const once = () => {
+        if (done) return;
+        done = true;
+        revealResult();
+    };
+    img.addEventListener('load', once, { once: true });
+    if (typeof img.decode === 'function') {
+        img.decode().then(once).catch(() => {});
+    } else if (img.complete && img.naturalWidth) {
+        once();
+    }
 }
 
 /* ---------- generate ---------- */
@@ -302,8 +377,8 @@ function showResult(result) {
 async function generate() {
     if (busy) return;
     busy = true;
-    const target = currentSize();
-    const look = { colors: state.colors.slice(), pattern: state.pattern, seed: state.seed, text: state.text };
+    const target = plannedSize();
+    const current = look();
     $('error').hidden = true;
     $('saved').textContent = '';
     $('resultSection').hidden = true;
@@ -318,14 +393,14 @@ async function generate() {
             cv.height = target.h;
             const ctx = cv.getContext('2d');
             if (!ctx) throw new Error('no 2d context');
-            draw(ctx, target.w, target.h, look, 0);
+            draw(ctx, target.w, target.h, current, 0);
             setBusy('بجهز الصورة...', 0.4);
             await nextFrame();
             const png = await toBlob(cv, 'image/png');
             setBusy('بجهز نسخة JPEG...', 0.78);
             await nextFrame();
             const jpeg = await toBlob(cv, 'image/jpeg', 0.92);
-            const base = `brmagawy-${look.pattern}-${target.w}x${target.h}`;
+            const base = `brmagawy-${current.pattern}-${target.w}x${target.h}`;
             setBusy('', 1);
             showResult({
                 w: target.w,
@@ -339,36 +414,32 @@ async function generate() {
             return;
         }
 
-        const px = target.w * target.h;
-        const k = px > ANIM_MAX_PIX ? Math.sqrt(ANIM_MAX_PIX / px) : 1;
-        const W = Math.round(target.w * k);
-        const H = Math.round(target.h * k);
         const cv = document.createElement('canvas');
-        cv.width = W;
-        cv.height = H;
+        cv.width = target.w;
+        cv.height = target.h;
         const ctx = cv.getContext('2d');
         if (!ctx) throw new Error('no 2d context');
         const frames = [];
         for (let i = 0; i < ANIM_FRAMES; i++) {
             setBusy(`بجهز النسخة المتحركة... ${i + 1} من ${ANIM_FRAMES}`, (i + 1) / (ANIM_FRAMES + 1));
             await nextFrame();
-            draw(ctx, W, H, { ...look, grain: false }, i / ANIM_FRAMES);
+            draw(ctx, target.w, target.h, { ...current, grain: false }, i / ANIM_FRAMES);
             frames.push(cv.toDataURL('image/png'));
         }
         setBusy('بجمع الملف...', 0.95);
         await nextFrame();
-        const dataUrl = encodeApng(frames, W, H, ANIM_FRAME_MS);
+        const dataUrl = encodeApng(frames, target.w, target.h, ANIM_FRAME_MS);
         const blob = dataUrlToBlob(dataUrl);
         setBusy('', 1);
         showResult({
-            w: W,
-            h: H,
+            w: target.w,
+            h: target.h,
             animated: true,
             files: [
                 {
                     format: 'APNG',
                     bytes: blob.size,
-                    name: `brmagawy-${look.pattern}-${W}x${H}-animated.png`,
+                    name: `brmagawy-${current.pattern}-${target.w}x${target.h}-animated.png`,
                     blob,
                     url: URL.createObjectURL(blob),
                 },
@@ -412,14 +483,31 @@ buildChips('motion', MOTION_OPTIONS, () => state.motion, (value) => {
     $('gen').textContent = value === 'anim' ? 'اعمل الخلفية المتحركة' : 'اعمل الخلفية';
     restartPreview();
 });
+buildChips('animSizes', ANIM_WIDTHS, () => String(state.animWidth), (value) => {
+    state.animWidth = Number(value);
+});
 buildChips('sizes', SIZES.map((s) => ({ value: s.id, label: s.label })), () => state.sizeId, (value) => {
     state.sizeId = value;
+    restartPreview();
+});
+buildChips('textPos', TEXT_POSITIONS, () => state.textPos, (value) => {
+    state.textPos = value;
+    restartPreview();
+});
+buildChips('textShadow', SHADOW_OPTIONS, () => (state.textShadow ? 'on' : 'off'), (value) => {
+    state.textShadow = value === 'on';
     restartPreview();
 });
 $('text').addEventListener('input', (event) => {
     state.text = event.target.value;
     restartPreview();
 });
+$('textSize').addEventListener('input', (event) => {
+    state.textSize = Number(event.target.value);
+    $('textSizeOut').textContent = String(state.textSize);
+    restartPreview();
+});
 $('gen').addEventListener('click', generate);
 $('shuffle').addEventListener('click', shuffle);
+refreshPlanned();
 restartPreview();
