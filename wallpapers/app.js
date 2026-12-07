@@ -1,4 +1,4 @@
-import { draw, encodeApng } from './render.js?v=20261207c';
+import { draw, encodeApng } from './render.js?v=20261207d';
 
 const PRESETS = [
     { name: 'غروب الصحراء', colors: ['#FF5E62', '#FF9966', '#FFD166'], pattern: 'gradient' },
@@ -328,9 +328,10 @@ function saveFile(file) {
 }
 
 function revealResult() {
-    const section = $('resultSection');
-    if (section && typeof section.scrollIntoView === 'function') {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const box = $('downloads');
+    const target = box && box.children.length ? box : $('resultSection');
+    if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 }
 
