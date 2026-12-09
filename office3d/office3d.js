@@ -17,7 +17,7 @@ window.Office3D = (function () {
   function homeView() {
     var a = camera ? camera.aspect : 1.3;
     var t = Math.tan(25 * Math.PI / 180) * Math.min(a, 1.6);
-    var r = 17 / t;
+    var r = 14.6 / t;
     return { theta: -0.5, phi: 0.86, radius: clamp(r, 30, 52), tx: -0.6, ty: 1.1, tz: 1.5 };
   }
   var goal = null;
@@ -167,7 +167,7 @@ window.Office3D = (function () {
     sx.fillText('برمجاوي', 700, 160);
     var signTex = new THREE.CanvasTexture(sc); signTex.anisotropy = 4;
     var sign = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 1.6), new THREE.MeshBasicMaterial({ map: signTex, transparent: true }));
-    sign.position.set(0, 6.55, -12.9);
+    sign.position.set(0, 6.9, -12.9);
     scene.add(sign);
 
     // task board panel on the wall
@@ -187,7 +187,7 @@ window.Office3D = (function () {
     var reception = new THREE.Mesh(new THREE.BoxGeometry(6, 1.1, 1.7), deskMat);
     reception.position.set(-12.5, 0.55, 9.4);
     scene.add(reception);
-    var recLabel = makeFlatLabel('الاستقبال', { color: '#e3d9f7', height: 0.9, maxWidth: 5 });
+    var recLabel = makeFlatLabel('الاستقبال', { color: '#e3d9f7', height: 1.2, maxWidth: 6 });
     recLabel.position.set(-12.5, 0.17, 11.5);
     scene.add(recLabel);
 
@@ -217,7 +217,7 @@ window.Office3D = (function () {
       ch.position.set(7.5 + Math.cos(a) * 2.6, 0.28, 9.4 + Math.sin(a) * 2.6);
       scene.add(ch);
     }
-    var meetLabel = makeFlatLabel('غرفة الاجتماعات', { color: '#c3a8ff', height: 1.0, maxWidth: 8 });
+    var meetLabel = makeFlatLabel('غرفة الاجتماعات', { color: '#c3a8ff', height: 1.3, maxWidth: 8 });
     meetLabel.position.set(7.5, 0.17, 12.4);
     scene.add(meetLabel);
   }
@@ -334,7 +334,7 @@ window.Office3D = (function () {
       desk.position.set(zx, 0, zz - 1.9);
       world.add(desk);
 
-      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', height: 1.15, maxWidth: 6.5 });
+      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', height: 1.5, maxWidth: 7.5 });
       lbl.position.set(zx, 0.18, zz + 2.55);
       world.add(lbl);
     });
@@ -381,7 +381,7 @@ window.Office3D = (function () {
     g.add(body); g.add(head); g.add(ring);
     pickables.push(body); pickables.push(head); pickables.push(ring);
 
-    var lbl = makeLabel(m.name, { font: 48, color: '#ffffff', bg: 'rgba(10,4,20,0.85)', scale: 1.1 });
+    var lbl = makeLabel(m.name, { font: 48, color: '#ffffff', bg: 'rgba(10,4,20,0.85)', scale: 1.35 });
     lbl.position.set(0, 2.9, 0);
     g.add(lbl);
 
