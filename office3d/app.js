@@ -412,6 +412,11 @@
         '<span class="sub">مخفية لأن مفيش عملاء ولا CRM متوصل. لو حبيت تظهرها شغّلها من هنا.</span></span>' +
         '<button class="btn sm" type="button" data-act="toggle-sales">' + (state.settings.showSales ? 'اخفيها' : 'اظهرها') + '</button></div>' +
       '</div>' +
+      '<div class="sect"><h2>الصلاحيات</h2>' +
+        '<div class="row"><span class="grow"><span class="ttl">مين يقدر يعدّل</span><span class="sub">انت بس، المالك. مفيش حسابات للأعضاء، فاللي في المقر شخصيات عرض مش ناس بتدخل بحساب.</span></span></div>' +
+        '<div class="row"><span class="grow"><span class="ttl">مساعدين AI</span><span class="sub">جيمي وكينج مكتوب عليهم مساعد AI، ومش بيتحسبلهم إنهم نفذوا حاجة إلا لو مسجلة هنا فعلًا.</span></span></div>' +
+        '<div class="row"><span class="grow"><span class="ttl">التكاملات</span><span class="sub">أي تكامل مش متوصل بيظهر معطّل، ومش بيعرض أي رقم من عنده.</span></span></div>' +
+      '</div>' +
       '<div class="sect"><h2>التكاملات</h2>' +
         '<div class="row"><span class="grow"><span class="ttl">يوتيوب</span><span class="sub">مش متصل — الأرقام بتتقرأ من الاستوديو يدويًا</span></span><span class="badge">معطّل</span></div>' +
         '<div class="row"><span class="grow"><span class="ttl">إنستجرام</span><span class="sub">مش متصل — النشر بيتم من الاستوديو</span></span><span class="badge">معطّل</span></div>' +

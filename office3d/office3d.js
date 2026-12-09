@@ -12,7 +12,7 @@ window.Office3D = (function () {
   var avatars = [];
   var boardTex = null, boardCanvas = null;
   var active = false, raf = null;
-  var cam = { theta: -0.62, phi: 0.88, radius: 34, tx: 0, ty: 0.7, tz: 0.4 };
+  var cam = { theta: -0.62, phi: 0.87, radius: 32, tx: 0, ty: 0.6, tz: 0 };
   var goal = null;
   var pointers = {}, drag = null, pinchStart = 0, radiusStart = 0;
   var zonePos = {};
@@ -76,9 +76,36 @@ window.Office3D = (function () {
     return sp;
   }
 
+  function makeFlatLabel(text, opts) {
+    opts = opts || {};
+    var fs = 64, pad = 18;
+    var c = document.createElement('canvas');
+    var ctx = c.getContext('2d');
+    var font = '700 ' + fs + 'px system-ui, "Segoe UI", Tahoma, Arial, sans-serif';
+    ctx.font = font;
+    var w = Math.ceil(ctx.measureText(text).width) + pad * 2;
+    c.width = Math.max(64, w);
+    c.height = Math.round(fs * 1.5);
+    ctx = c.getContext('2d');
+    ctx.direction = 'rtl';
+    ctx.font = font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = opts.color || '#ffffff';
+    ctx.fillText(text, c.width / 2, c.height / 2 + 2);
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    var width = opts.width || 5;
+    var geo = new THREE.PlaneGeometry(width, width * (c.height / c.width));
+    var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    mesh.rotation.set(-Math.PI / 2, 0, Math.PI);
+    mesh.userData.ownTex = tex;
+    return mesh;
+  }
+
   /* ---------- static room ---------- */
   function addLights() {
-    scene.add(new THREE.HemisphereLight(0x9a7bff, 0x0a0414, 0.85));
+    scene.add(new THREE.HemisphereLight(0x9a7bff, 0x0a0414, 1.0));
     var d = new THREE.DirectionalLight(0xffffff, 0.85);
     d.position.set(14, 26, 16);
     scene.add(d);
@@ -286,8 +313,8 @@ window.Office3D = (function () {
       desk.position.set(zx, 0, zz - 1.9);
       world.add(desk);
 
-      var lbl = makeLabel(dept.name, { font: 56, color: dept.color || '#ffffff', border: 'rgba(255,255,255,0.28)', scale: 2.3 });
-      lbl.position.set(zx, 2.5, zz - 3.3);
+      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', width: 5.4 });
+      lbl.position.set(zx, 0.16, zz + 2.5);
       world.add(lbl);
     });
 
@@ -441,7 +468,7 @@ window.Office3D = (function () {
     goal = { theta: cam.theta, phi: 0.82, radius: 20, tx: p.x, ty: 0.9, tz: p.z };
   }
   function overview() {
-    goal = { theta: -0.62, phi: 0.88, radius: 34, tx: 0, ty: 0.7, tz: 0.4 };
+    goal = { theta: -0.62, phi: 0.87, radius: 32, tx: 0, ty: 0.6, tz: 0 };
   }
 
   function tick() {
