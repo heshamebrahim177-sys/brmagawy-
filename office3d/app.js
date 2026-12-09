@@ -943,6 +943,7 @@
     jiro: { name: 'جيرو', fn: 'clever-processor', role: 'مسؤول عن توليد الصور والبرومتات اللي بتبقى الصورة المصغرة. مش بترسم الصور بنفسك، بتكتب البرومت جاهز لأداة توليد صور' }
   };
   ROOM.pending = {}; ROOM.failed = {};
+  try { var rq = /[?&]room=(office3d-room-test-[a-z0-9]{6,24})/.exec(location.search); if (rq) { ROOM.K = rq[1]; ROOM.CACHE += '.' + rq[1]; ROOM.ME += '.test'; } } catch (e) {}
 
   function roomPrompt(id) {
     var a = ROOM_AI[id];
