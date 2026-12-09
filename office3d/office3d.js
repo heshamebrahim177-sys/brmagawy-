@@ -12,22 +12,23 @@ window.Office3D = (function () {
   var avatars = [];
   var boardTex = null, boardCanvas = null;
   var active = false, raf = null;
-  var cam = { theta: -0.62, phi: 0.95, radius: 34, tx: 0, ty: 1.2, tz: 0 };
+  var cam = { theta: -0.62, phi: 0.9, radius: 39, tx: 0, ty: 0.9, tz: 0 };
   var goal = null;
   var pointers = {}, drag = null, pinchStart = 0, radiusStart = 0;
   var zonePos = {};
-  var SLOTS = [[-11, -6.5], [0, -6.5], [-11, 2.5], [0, 2.5], [10, -6.5], [10, 2.5]];
+  var SLOTS = [[-8.6, -6.0], [1.6, -6.0], [-8.6, 2.0], [1.6, 2.0], [10.8, -6.0], [10.8, 2.0]];
+  var ZW = 9, ZD = 6.4;
 
   /* shared geometry */
   var G = {};
   function initGeo() {
-    G.body = new THREE.CapsuleGeometry(0.42, 0.85, 6, 14);
-    G.head = new THREE.SphereGeometry(0.34, 20, 16);
-    G.ring = new THREE.RingGeometry(0.55, 0.7, 28);
-    G.orb = new THREE.OctahedronGeometry(0.17);
-    G.deskTop = new THREE.BoxGeometry(4.6, 0.18, 1.5);
+    G.body = new THREE.CapsuleGeometry(0.5, 0.95, 6, 14);
+    G.head = new THREE.SphereGeometry(0.4, 20, 16);
+    G.ring = new THREE.RingGeometry(0.66, 0.82, 28);
+    G.orb = new THREE.OctahedronGeometry(0.2);
+    G.deskTop = new THREE.BoxGeometry(4.2, 0.18, 1.4);
     G.leg = new THREE.BoxGeometry(0.12, 0.95, 0.12);
-    G.screen = new THREE.BoxGeometry(1.5, 0.9, 0.08);
+    G.screen = new THREE.BoxGeometry(1.4, 0.85, 0.08);
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -94,7 +95,7 @@ window.Office3D = (function () {
 
   function buildStatic() {
     var floorMat = new THREE.MeshStandardMaterial({ color: 0x120826, roughness: 0.92, metalness: 0.15 });
-    var floor = new THREE.Mesh(new THREE.BoxGeometry(42, 0.5, 28), floorMat);
+    var floor = new THREE.Mesh(new THREE.BoxGeometry(36, 0.5, 26), floorMat);
     floor.position.y = -0.25;
     scene.add(floor);
 
@@ -105,22 +106,22 @@ window.Office3D = (function () {
       m.position.set(x, 0.05, z);
       scene.add(m);
     }
-    strip(42, 0.16, 0, -14); strip(42, 0.16, 0, 14); strip(0.16, 28, -21, 0); strip(0.16, 28, 21, 0);
+    strip(36, 0.16, 0, -13); strip(36, 0.16, 0, 13); strip(0.16, 26, -18, 0); strip(0.16, 26, 18, 0);
 
     // back wall
     var wallMat = new THREE.MeshStandardMaterial({ color: 0x170b2e, roughness: 0.9, metalness: 0.2 });
-    var wall = new THREE.Mesh(new THREE.BoxGeometry(42, 6.4, 0.5), wallMat);
-    wall.position.set(0, 3.2, -14.2);
+    var wall = new THREE.Mesh(new THREE.BoxGeometry(36, 6.2, 0.5), wallMat);
+    wall.position.set(0, 3.1, -13.2);
     scene.add(wall);
-    var leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.2, 28), wallMat);
-    leftWall.position.set(-21.2, 2.6, 0);
+    var leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.2, 26), wallMat);
+    leftWall.position.set(-18.2, 2.6, 0);
     scene.add(leftWall);
-    var glow = new THREE.Mesh(new THREE.BoxGeometry(42, 0.1, 0.14), new THREE.MeshBasicMaterial({ color: 0xa855f7 }));
-    glow.position.set(0, 6.4, -13.95);
+    var glow = new THREE.Mesh(new THREE.BoxGeometry(36, 0.1, 0.14), new THREE.MeshBasicMaterial({ color: 0xa855f7 }));
+    glow.position.set(0, 6.2, -12.95);
     scene.add(glow);
 
     var sign = makeLabel('برمجاوي', { font: 92, color: '#e6ff00', bg: 'rgba(10,4,20,0.92)', border: 'rgba(230,255,0,0.7)', scale: 2.4 });
-    sign.position.set(0, 7.6, -13.6);
+    sign.position.set(0, 7.4, -12.8);
     scene.add(sign);
 
     // task board panel on the wall
@@ -128,36 +129,36 @@ window.Office3D = (function () {
     boardCanvas.width = 1024; boardCanvas.height = 400;
     boardTex = new THREE.CanvasTexture(boardCanvas);
     boardTex.anisotropy = 4;
-    var panel = new THREE.Mesh(new THREE.PlaneGeometry(13, 5.1), new THREE.MeshBasicMaterial({ map: boardTex }));
-    panel.position.set(0, 3.5, -13.9);
+    var panel = new THREE.Mesh(new THREE.PlaneGeometry(14, 5.0), new THREE.MeshBasicMaterial({ map: boardTex }));
+    panel.position.set(0, 3.4, -12.9);
     scene.add(panel);
     drawBoard();
 
     // reception
     var deskMat = new THREE.MeshStandardMaterial({ color: 0x2a1650, roughness: 0.6, metalness: 0.3 });
     var reception = new THREE.Mesh(new THREE.BoxGeometry(6, 1.1, 1.7), deskMat);
-    reception.position.set(-6, 0.55, 9.8);
+    reception.position.set(-7.5, 0.55, 9.6);
     scene.add(reception);
     var recLabel = makeLabel('الاستقبال', { font: 44, color: '#e3d9f7', scale: 1.5 });
-    recLabel.position.set(-6, 2.6, 9.8);
+    recLabel.position.set(-7.5, 2.5, 9.6);
     scene.add(recLabel);
 
     // meeting room
-    var table = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.18, 32), deskMat);
-    table.position.set(11, 0.95, 9.6);
+    var table = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.18, 32), deskMat);
+    table.position.set(7.5, 0.95, 9.4);
     scene.add(table);
     var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.95, 12), deskMat);
-    leg.position.set(11, 0.47, 9.6);
+    leg.position.set(7.5, 0.47, 9.4);
     scene.add(leg);
     var chairGeo = new THREE.BoxGeometry(0.8, 0.55, 0.8);
     for (var i = 0; i < 5; i++) {
       var a = (i / 5) * Math.PI * 2;
       var ch = new THREE.Mesh(chairGeo, new THREE.MeshStandardMaterial({ color: 0x241147, roughness: 0.8 }));
-      ch.position.set(11 + Math.cos(a) * 3.2, 0.28, 9.6 + Math.sin(a) * 3.2);
+      ch.position.set(7.5 + Math.cos(a) * 2.9, 0.28, 9.4 + Math.sin(a) * 2.9);
       scene.add(ch);
     }
     var meetLabel = makeLabel('غرفة الاجتماعات', { font: 40, color: '#c3a8ff', scale: 1.4 });
-    meetLabel.position.set(11, 3.1, 9.6);
+    meetLabel.position.set(7.5, 2.9, 9.4);
     scene.add(meetLabel);
   }
 
@@ -254,7 +255,7 @@ window.Office3D = (function () {
       var color = new THREE.Color(dept.color || '#7c5cff');
 
       var rug = new THREE.Mesh(
-        new THREE.BoxGeometry(10.5, 0.1, 7.6),
+        new THREE.BoxGeometry(ZW, 0.1, ZD),
         new THREE.MeshStandardMaterial({ color: color, transparent: true, opacity: 0.16, roughness: 0.9, emissive: color, emissiveIntensity: 0.12 })
       );
       rug.position.set(zx, 0.06, zz);
@@ -263,7 +264,7 @@ window.Office3D = (function () {
       pickables.push(rug);
 
       var edges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(10.5, 0.1, 7.6)),
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(ZW, 0.1, ZD)),
         new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.85 })
       );
       edges.position.copy(rug.position);
@@ -282,11 +283,11 @@ window.Office3D = (function () {
       var screen = new THREE.Mesh(G.screen, new THREE.MeshStandardMaterial({ color: 0x0f0722, emissive: color, emissiveIntensity: 0.9 }));
       screen.position.set(0, 1.6, -0.35);
       desk.add(screen);
-      desk.position.set(zx, 0, zz - 2.4);
+      desk.position.set(zx, 0, zz - 1.9);
       world.add(desk);
 
-      var lbl = makeLabel(dept.name, { font: 48, color: '#ffffff', border: 'rgba(255,255,255,0.25)', scale: 1.6 });
-      lbl.position.set(zx, 3.5, zz - 1.6);
+      var lbl = makeLabel(dept.name, { font: 52, color: '#ffffff', border: 'rgba(255,255,255,0.3)', scale: 2.1 });
+      lbl.position.set(zx, 2.9, zz - 1.0);
       world.add(lbl);
     });
 
@@ -302,8 +303,8 @@ window.Office3D = (function () {
       var list = byDept[deptId];
       list.forEach(function (m, idx) {
         var n = list.length;
-        var ox = (idx - (n - 1) / 2) * 2.7;
-        var oz = 1.5;
+        var ox = (idx - (n - 1) / 2) * 2.5;
+        var oz = 1.2;
         var g = makeAvatar(m);
         g.position.set(pos.x + ox, 0, pos.z + oz);
         world.add(g);
@@ -320,10 +321,10 @@ window.Office3D = (function () {
     var body = new THREE.Mesh(G.body, new THREE.MeshStandardMaterial({
       color: color, roughness: 0.5, metalness: 0.2, emissive: color, emissiveIntensity: 0.25
     }));
-    body.position.y = 1.05;
+    body.position.y = 1.15;
     body.userData = { kind: 'member', id: m.id };
     var head = new THREE.Mesh(G.head, new THREE.MeshStandardMaterial({ color: 0xf2e9ff, roughness: 0.7 }));
-    head.position.y = 1.98;
+    head.position.y = 2.2;
     head.userData = { kind: 'member', id: m.id };
     var ring = new THREE.Mesh(G.ring, new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
     ring.rotation.x = -Math.PI / 2;
@@ -332,13 +333,13 @@ window.Office3D = (function () {
     g.add(body); g.add(head); g.add(ring);
     pickables.push(body); pickables.push(head); pickables.push(ring);
 
-    var lbl = makeLabel(m.name, { font: 46, color: '#ffffff', bg: 'rgba(10,4,20,0.8)', scale: 1.05 });
-    lbl.position.set(0, 2.75, 0);
+    var lbl = makeLabel(m.name, { font: 48, color: '#ffffff', bg: 'rgba(10,4,20,0.85)', scale: 1.3 });
+    lbl.position.set(0, 3.05, 0);
     g.add(lbl);
 
     if (m.type === 'ai') {
       var orb = new THREE.Mesh(G.orb, new THREE.MeshBasicMaterial({ color: 0x4dd4ff }));
-      orb.position.set(0.55, 2.45, 0);
+      orb.position.set(0.62, 2.7, 0);
       g.add(orb);
       g.userData.orb = orb;
     }
@@ -437,10 +438,10 @@ window.Office3D = (function () {
   function focusDept(id) {
     var p = zonePos[id];
     if (!p) return;
-    goal = { theta: cam.theta, phi: 0.8, radius: 19, tx: p.x, ty: 1.0, tz: p.z };
+    goal = { theta: cam.theta, phi: 0.82, radius: 20, tx: p.x, ty: 0.9, tz: p.z };
   }
   function overview() {
-    goal = { theta: -0.62, phi: 0.95, radius: 34, tx: 0, ty: 1.2, tz: 0 };
+    goal = { theta: -0.62, phi: 0.9, radius: 39, tx: 0, ty: 0.9, tz: 0 };
   }
 
   function tick() {
@@ -460,7 +461,7 @@ window.Office3D = (function () {
       g.position.y = Math.sin(t * 1.5 + g.userData.phase) * 0.05;
       if (g.userData.orb) {
         g.userData.orb.rotation.y = t * 1.6;
-        g.userData.orb.position.y = 2.45 + Math.sin(t * 2 + g.userData.phase) * 0.07;
+        g.userData.orb.position.y = 2.7 + Math.sin(t * 2 + g.userData.phase) * 0.07;
       }
       if (g.userData.ring) g.userData.ring.material.opacity = 0.45 + 0.35 * Math.abs(Math.sin(t * 1.2 + g.userData.phase));
     });
@@ -502,7 +503,7 @@ window.Office3D = (function () {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       host.insertBefore(canvas, host.firstChild);
       scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(42, 1, 0.5, 240);
+      camera = new THREE.PerspectiveCamera(50, 1, 0.5, 240);
       raycaster = new THREE.Raycaster();
       initGeo();
       addLights();
