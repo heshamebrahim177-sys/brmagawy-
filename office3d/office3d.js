@@ -185,10 +185,10 @@ window.Office3D = (function () {
     // reception
     var deskMat = new THREE.MeshStandardMaterial({ color: 0x2a1650, roughness: 0.6, metalness: 0.3 });
     var reception = new THREE.Mesh(new THREE.BoxGeometry(6, 1.1, 1.7), deskMat);
-    reception.position.set(-12.5, 0.55, 9.4);
+    reception.position.set(-10.6, 0.55, 9.4);
     scene.add(reception);
     var recLabel = makeFlatLabel('الاستقبال', { color: '#e3d9f7', height: 1.2, maxWidth: 6 });
-    recLabel.position.set(-12.5, 0.17, 11.5);
+    recLabel.position.set(-10.6, 0.17, 11.5);
     scene.add(recLabel);
 
     // meeting room floor + outline
