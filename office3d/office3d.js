@@ -12,7 +12,14 @@ window.Office3D = (function () {
   var avatars = [];
   var boardTex = null, boardCanvas = null;
   var active = false, raf = null;
-  var cam = { theta: -0.62, phi: 0.86, radius: 34, tx: 0, ty: 1.1, tz: 0.8 };
+  var cam = { theta: -0.5, phi: 0.86, radius: 34, tx: -0.6, ty: 1.1, tz: 1.5 };
+  var touched = false;
+  function homeView() {
+    var a = camera ? camera.aspect : 1.3;
+    var t = Math.tan(25 * Math.PI / 180) * Math.min(a, 1.6);
+    var r = 17 / t;
+    return { theta: -0.5, phi: 0.86, radius: clamp(r, 30, 52), tx: -0.6, ty: 1.1, tz: 1.5 };
+  }
   var goal = null;
   var pointers = {}, drag = null, pinchStart = 0, radiusStart = 0;
   var zonePos = {};
@@ -95,7 +102,9 @@ window.Office3D = (function () {
     ctx.fillText(text, c.width / 2, c.height / 2 + 2);
     var tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
-    var width = opts.width || 5;
+    var hgt = opts.height || 1.1;
+    var width = hgt * (c.width / c.height);
+    if (opts.maxWidth && width > opts.maxWidth) width = opts.maxWidth;
     var geo = new THREE.PlaneGeometry(width, width * (c.height / c.width));
     var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
     mesh.rotation.set(-Math.PI / 2, 0, 0);
@@ -147,17 +156,27 @@ window.Office3D = (function () {
     glow.position.set(0, 7.75, -12.95);
     scene.add(glow);
 
-    var sign = makeLabel('برمجاوي', { font: 92, color: '#e6ff00', bg: 'rgba(10,4,20,0.92)', border: 'rgba(230,255,0,0.7)', scale: 1.7 });
-    sign.position.set(0, 6.55, -12.8);
+    var sc = document.createElement('canvas');
+    sc.width = 1400; sc.height = 300;
+    var sx = sc.getContext('2d');
+    roundRect(sx, 6, 6, 1388, 288, 40);
+    sx.fillStyle = 'rgba(10,4,20,0.95)'; sx.fill();
+    sx.strokeStyle = 'rgba(230,255,0,0.8)'; sx.lineWidth = 10; sx.stroke();
+    sx.direction = 'rtl'; sx.textAlign = 'center'; sx.textBaseline = 'middle';
+    sx.fillStyle = '#e6ff00'; sx.font = '800 190px system-ui, Tahoma, Arial, sans-serif';
+    sx.fillText('برمجاوي', 700, 160);
+    var signTex = new THREE.CanvasTexture(sc); signTex.anisotropy = 4;
+    var sign = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 1.6), new THREE.MeshBasicMaterial({ map: signTex, transparent: true }));
+    sign.position.set(0, 6.55, -12.9);
     scene.add(sign);
 
     // task board panel on the wall
     boardCanvas = document.createElement('canvas');
-    boardCanvas.width = 1400; boardCanvas.height = 560;
+    boardCanvas.width = 1600; boardCanvas.height = 560;
     boardTex = new THREE.CanvasTexture(boardCanvas);
     boardTex.anisotropy = 4;
-    var panel = new THREE.Mesh(new THREE.PlaneGeometry(13, 5.2), new THREE.MeshBasicMaterial({ map: boardTex }));
-    panel.position.set(0, 2.8, -12.9);
+    var panel = new THREE.Mesh(new THREE.PlaneGeometry(17, 5.95), new THREE.MeshBasicMaterial({ map: boardTex }));
+    panel.position.set(0, 3.0, -12.9);
     panel.userData = { kind: 'board', id: 'board' };
     scene.add(panel);
     pickables.push(panel);
@@ -166,10 +185,10 @@ window.Office3D = (function () {
     // reception
     var deskMat = new THREE.MeshStandardMaterial({ color: 0x2a1650, roughness: 0.6, metalness: 0.3 });
     var reception = new THREE.Mesh(new THREE.BoxGeometry(6, 1.1, 1.7), deskMat);
-    reception.position.set(-7.2, 0.55, 8.6);
+    reception.position.set(-12.5, 0.55, 9.4);
     scene.add(reception);
-    var recLabel = makeLabel('الاستقبال', { font: 44, color: '#e3d9f7', scale: 1.5 });
-    recLabel.position.set(-7.2, 2.4, 8.6);
+    var recLabel = makeFlatLabel('الاستقبال', { color: '#e3d9f7', height: 0.9, maxWidth: 5 });
+    recLabel.position.set(-12.5, 0.17, 11.5);
     scene.add(recLabel);
 
     // meeting room floor + outline
@@ -195,11 +214,11 @@ window.Office3D = (function () {
     for (var i = 0; i < 5; i++) {
       var a = (i / 5) * Math.PI * 2;
       var ch = new THREE.Mesh(chairGeo, new THREE.MeshStandardMaterial({ color: 0x241147, roughness: 0.8 }));
-      ch.position.set(7.5 + Math.cos(a) * 2.9, 0.28, 9.4 + Math.sin(a) * 2.9);
+      ch.position.set(7.5 + Math.cos(a) * 2.6, 0.28, 9.4 + Math.sin(a) * 2.6);
       scene.add(ch);
     }
-    var meetLabel = makeFlatLabel('غرفة الاجتماعات', { color: '#c3a8ff', width: 4.2 });
-    meetLabel.position.set(7.5, 0.17, 11.9);
+    var meetLabel = makeFlatLabel('غرفة الاجتماعات', { color: '#c3a8ff', height: 1.0, maxWidth: 8 });
+    meetLabel.position.set(7.5, 0.17, 12.4);
     scene.add(meetLabel);
   }
 
@@ -219,11 +238,8 @@ window.Office3D = (function () {
     ctx.direction = 'rtl';
     ctx.textAlign = 'right';
     ctx.fillStyle = '#f2f2f2';
-    ctx.font = '700 62px system-ui, Tahoma, Arial, sans-serif';
-    ctx.fillText('لوحة المهام', W - 46, 84);
-    ctx.font = '400 30px system-ui, Tahoma, Arial, sans-serif';
-    ctx.fillStyle = '#b7a6d9';
-    ctx.fillText('برمجاوي · خمسة شورتس كل يوم من ١٠ لـ ٦', W - 46, 132);
+    ctx.font = '800 96px system-ui, Tahoma, Arial, sans-serif';
+    ctx.fillText('لوحة المهام', W - 50, 100);
 
     var cols = [
       { label: 'جديدة', color: '#a855f7', key: 'new' },
@@ -232,41 +248,25 @@ window.Office3D = (function () {
       { label: 'مكتملة', color: '#73c9a9', key: 'done' }
     ];
     var tasks = (d.tasks || []);
-    var pad = 46, gap = 26, top = 168;
+    var pad = 40, gap = 24, top = 140;
     var bw = (W - pad * 2 - gap * 3) / 4;
-    var bh = H - top - 34;
+    var bh = H - top - 30;
     cols.forEach(function (c, i) {
       var x = W - pad - bw - i * (bw + gap);
-      roundRect(ctx, x, top, bw, bh, 22);
+      roundRect(ctx, x, top, bw, bh, 26);
       ctx.fillStyle = 'rgba(36,17,71,0.95)';
       ctx.fill();
       ctx.strokeStyle = c.color;
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 8;
       ctx.stroke();
-
-      roundRect(ctx, x + 12, top + 12, bw - 24, 68, 16);
-      ctx.fillStyle = 'rgba(15,7,34,0.92)';
-      ctx.fill();
+      var list = tasks.filter(function (t) { return t.status === c.key; });
       ctx.textAlign = 'center';
       ctx.fillStyle = c.color;
-      ctx.font = '700 40px system-ui, Tahoma, Arial, sans-serif';
-      ctx.fillText(c.label, x + bw / 2, top + 60);
-
-      var list = tasks.filter(function (t) { return t.status === c.key; });
-      ctx.fillStyle = '#f2f2f2';
-      ctx.font = '700 54px system-ui, Tahoma, Arial, sans-serif';
-      ctx.fillText(String(list.length), x + bw / 2, top + 152);
-
-      ctx.font = '500 25px system-ui, Tahoma, Arial, sans-serif';
-      ctx.fillStyle = '#cbbce6';
-      list.slice(0, 3).forEach(function (t, k) {
-        var txt = t.title.length > 21 ? t.title.slice(0, 21) + '…' : t.title;
-        ctx.fillText(txt, x + bw / 2, top + 202 + k * 62);
-      });
-      if (list.length > 3) {
-        ctx.fillStyle = '#8f7fb5';
-        ctx.fillText('+' + (list.length - 3) + ' كمان', x + bw / 2, top + 202 + 3 * 62);
-      }
+      ctx.font = '800 84px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillText(c.label, x + bw / 2, top + 90);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 220px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillText(String(list.length), x + bw / 2, top + 270);
     });
     boardTex.needsUpdate = true;
   }
@@ -294,7 +294,7 @@ window.Office3D = (function () {
     scene.add(world);
 
     var d = window.OfficeData ? window.OfficeData() : { members: [], depts: [], tasks: [] };
-    var depts = d.depts || [];
+    var depts = (d.depts || []).filter(function (x) { return !x.hidden; });
 
     depts.forEach(function (dept, i) {
       var slot = SLOTS[i % SLOTS.length];
@@ -334,8 +334,7 @@ window.Office3D = (function () {
       desk.position.set(zx, 0, zz - 1.9);
       world.add(desk);
 
-      var lw = Math.min(4.4, Math.max(2.3, 4.9 - dept.name.length * 0.2));
-      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', width: lw });
+      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', height: 1.15, maxWidth: 6.5 });
       lbl.position.set(zx, 0.18, zz + 2.55);
       world.add(lbl);
     });
@@ -415,10 +414,12 @@ window.Office3D = (function () {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (!touched && !goal) { var hv = homeView(); cam.theta = hv.theta; cam.phi = hv.phi; cam.radius = hv.radius; cam.tx = hv.tx; cam.ty = hv.ty; cam.tz = hv.tz; updateCamera(); }
   }
 
   function bindControls(canvas) {
     canvas.addEventListener('pointerdown', function (e) {
+      touched = true;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       var n = Object.keys(pointers).length;
       if (n === 1) drag = { x: e.clientX, y: e.clientY, moved: 0 };
@@ -491,7 +492,7 @@ window.Office3D = (function () {
     goal = { theta: cam.theta, phi: 0.82, radius: 20, tx: p.x, ty: 0.9, tz: p.z };
   }
   function overview() {
-    goal = { theta: -0.62, phi: 0.86, radius: 34, tx: 0, ty: 1.1, tz: 0.8 };
+    goal = homeView();
   }
 
   function tick() {
