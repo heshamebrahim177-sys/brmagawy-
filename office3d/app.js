@@ -91,21 +91,42 @@
     return 'قبل ' + dd + ' يوم';
   }
 
-  /* ---------- seed (demo, flagged) ---------- */
+  /* ---------- data: imported from the office board (لوحة المكتب) ---------- */
+  var DATA_V = 2;
+  var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
+
+  // الكروت المفتوحة اللي كانت على لوحة المكتب وقت القراءة
+  function importedTasks() {
+    var now = nowISO();
+    return [
+      {
+        id: 'board-ugemini17963846289050',
+        title: 'تجهيز خطة النشر',
+        project: 'برمجاوي',
+        dept: 'publishing',
+        ownerId: 'jimmy',
+        due: null,
+        status: 'new',
+        output: 'خطة نشر فيها التايم لاين ومهمة كل واحد في الفريق',
+        source: 'لوحة المكتب',
+        sourceId: 'ugemini17963846289050',
+        demo: false,
+        history: [],
+        createdAt: now,
+        updatedAt: now
+      }
+    ];
+  }
+
   function seed() {
-    var base = new Date();
-    function at(h, m, off) {
-      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + (off || 0), h, m, 0, 0);
-      return isoLocal(d);
-    }
     var now = nowISO();
 
     var depts = [
-      { id: 'production', name: 'الإنتاج', desc: 'سكربت وصوت كل شورت', leadId: 'beto', color: '#7c5cff', hidden: false, demo: true },
-      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: 'king', color: '#4dd4ff', hidden: false, demo: true },
-      { id: 'publishing', name: 'النشر', desc: 'يوتيوب وإنستجرام والجدولة', leadId: 'king', color: '#e6ff00', hidden: false, demo: true },
-      { id: 'office', name: 'المكتب', desc: 'اللوحة والقرارات', leadId: 'hesham', color: '#a855f7', hidden: false, demo: true },
-      { id: 'marketing', name: 'التسويق والمبيعات', desc: 'الوصول والنمو وأي عميل جديد', leadId: 'hesham', color: '#ff8a3d', hidden: true, demo: true }
+      { id: 'production', name: 'الإنتاج', desc: 'سكربت وصوت كل شورت', leadId: 'beto', color: '#7c5cff', hidden: false, demo: false },
+      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: 'jiro', color: '#4dd4ff', hidden: false, demo: false },
+      { id: 'publishing', name: 'النشر', desc: 'يوتيوب وإنستجرام والجدولة', leadId: 'king', color: '#e6ff00', hidden: false, demo: false },
+      { id: 'office', name: 'المكتب', desc: 'اللوحة والقرارات', leadId: 'hesham', color: '#a855f7', hidden: false, demo: false },
+      { id: 'marketing', name: 'التسويق والمبيعات', desc: 'الوصول والنمو وأي عميل جديد', leadId: 'hesham', color: '#ff8a3d', hidden: true, demo: false }
     ];
 
     var members = [
@@ -115,65 +136,29 @@
         lastUpdate: now, demo: false
       },
       {
-        id: 'beto', name: 'بيتو', role: 'تنسيق القناة والفيديوهات (Dark Havio)', dept: 'production', type: 'persona',
-        color: '#7c5cff', resp: ['كتابة سكربت الشورتس', 'تنسيق مواعيد النشر', 'متابعة جودة الصوت'],
-        lastUpdate: at(8, 20), demo: true
+        id: 'king', name: 'كينج', role: 'توزيع الشغل والنشر على يوتيوب وإنستجرام', dept: 'publishing', type: 'ai',
+        color: '#a855f7', resp: ['توزيع الشغل على الفريق', 'النشر على يوتيوب وإنستجرام'],
+        lastUpdate: now, demo: false
       },
       {
-        id: 'jimmy', name: 'جيمي', role: 'مساعد AI على لوحة المكتب (Gemini)', dept: 'office', type: 'ai',
-        color: '#4dd4ff', resp: ['مراجعة الكروت على لوحة المكتب', 'اقتراح أفكار الدروس'],
-        lastUpdate: at(7, 55), demo: true
+        id: 'beto', name: 'بيتو', role: 'الاقتراحات والتخطيط', dept: 'office', type: 'persona',
+        color: '#7c5cff', resp: ['الاقتراحات والتخطيط'],
+        lastUpdate: now, demo: false
       },
       {
-        id: 'king', name: 'كينج', role: 'مساعد AI — البناء والنشر (Instinct)', dept: 'publishing', type: 'ai',
-        color: '#a855f7', resp: ['بناء الشورتس والمونتاج', 'النشر على يوتيوب وإنستجرام', 'تحديث أرقام القناة'],
-        lastUpdate: at(8, 40), demo: true
-      }
-    ];
-
-    var tasks = [
-      {
-        id: 't1', title: 'سكربت شورت ١٦:٠٠ — دالة بترجع قيمة', project: 'برمجاوي', dept: 'production', ownerId: 'beto',
-        due: at(14, 30), status: 'new', output: 'سكربت ٩٠ ثانية + نص الصوت', demo: true, history: [], createdAt: now, updatedAt: now
+        id: 'jimmy', name: 'جيمي', role: 'مراجعة كل حاجة مع بيتو وكينج وجيرو', dept: 'office', type: 'ai',
+        color: '#4dd4ff', resp: ['مراجعة كل حاجة مع بيتو وكينج وجيرو', 'تجهيز خطة النشر'],
+        lastUpdate: now, demo: false
       },
       {
-        id: 't2', title: 'مونتاج شورت ١٤:٠٠ — if / else عملي', project: 'برمجاوي', dept: 'editing', ownerId: 'king',
-        due: at(13, 0), status: 'doing', output: 'فيديو ٩٠ ثانية عمودي ١٠٨٠×١٩٢٠', demo: true, history: [], createdAt: now, updatedAt: now
-      },
-      {
-        id: 't3', title: 'شورت ١٢:٠٠ جاهز — محتاج موافقة قبل النشر', project: 'برمجاوي', dept: 'publishing', ownerId: 'hesham',
-        due: at(12, 0), status: 'review', output: 'موافقة على النشر', demo: true,
-        history: [{ at: at(9, 10), fromDept: 'production', toDept: 'publishing', by: 'بيتو', delivered: 'سكربت وصوت جاهزين', next: 'كينج' }],
-        createdAt: now, updatedAt: now
-      },
-      {
-        id: 't4', title: 'نشر شورت ١٠:٠٠ على يوتيوب وإنستجرام', project: 'برمجاوي', dept: 'publishing', ownerId: 'king',
-        due: at(10, 0), status: 'done', output: 'لينك المنشور على المنصتين', demo: true, history: [], createdAt: now, updatedAt: at(10, 6)
-      },
-      {
-        id: 't5', title: 'ثمبنيل درس ١٣ بنفس ستايل القناة', project: 'برمجاوي', dept: 'editing', ownerId: 'king',
-        due: at(20, 0, -1), status: 'doing', output: 'صورة ١٠٨٠×١٩٢٠', demo: true, history: [], createdAt: now, updatedAt: now
-      },
-      {
-        id: 't6', title: 'وصف وهاشتاجات شورت ١٨:٠٠', project: 'برمجاوي', dept: 'publishing', ownerId: 'king',
-        due: at(17, 30), status: 'new', output: 'وصف + هاشتاجات جاهزة للصق', demo: true, history: [], createdAt: now, updatedAt: now
-      },
-      {
-        id: 't7', title: 'خطة الأسبوع الجاي (٢٥ شورت)', project: 'برمجاوي', dept: 'office', ownerId: 'hesham',
-        due: at(18, 0), status: 'review', output: 'قرار على الخطة', demo: true, history: [], createdAt: now, updatedAt: now
-      },
-      {
-        id: 't8', title: 'مراجعة صوت الشورتات الخمسة', project: 'برمجاوي', dept: 'production', ownerId: 'beto',
-        due: at(8, 30), status: 'done', output: 'ملاحظات صوت مكتوبة', demo: true, history: [], createdAt: now, updatedAt: at(8, 45)
-      },
-      {
-        id: 't9', title: 'قياس أول ٢٤ ساعة على شورتس امبارح', project: 'برمجاوي', dept: 'publishing', ownerId: 'king',
-        due: at(11, 0), status: 'doing', output: 'رقم المشاهدات + ملاحظة واحدة', demo: true, history: [], createdAt: now, updatedAt: now
+        id: 'jiro', name: 'جيرو', role: 'توليد الصور والبرومتات', dept: 'editing', type: 'ai',
+        color: '#ff8a3d', resp: ['توليد الصور والبرومتات'],
+        lastUpdate: now, demo: false
       }
     ];
 
     return {
-      v: 1,
+      v: DATA_V,
       settings: {
         project: 'برمجاوي | Brmagawy',
         field: 'تعليم البرمجة من الصفر بالعربي — يوتيوب شورتس وإنستجرام',
@@ -181,9 +166,36 @@
       },
       members: members,
       depts: depts,
-      tasks: tasks,
+      tasks: importedTasks(),
       meta: { createdAt: now, savedAt: now }
     };
+  }
+
+  // ترحيل نسخة ١: نشيل المهام التجريبية، نحط مهام لوحة المكتب الحقيقية،
+  // ونسيب أي مهمة هو عملها بنفسه
+  function migrate(s) {
+    if (!s) return s;
+    var v = s.v || 1;
+    if (v >= DATA_V) return s;
+    var keep = (s.tasks || []).filter(function (t) { return !t.demo; });
+    var have = {};
+    keep.forEach(function (t) { have[t.id] = 1; });
+    importedTasks().forEach(function (t) { if (!have[t.id]) keep.push(t); });
+    s.tasks = keep;
+    var real = seed();
+    (s.members || []).forEach(function (m) {
+      for (var i = 0; i < real.members.length; i++) {
+        if (real.members[i].id === m.id) { m.role = real.members[i].role; m.resp = real.members[i].resp; m.demo = false; }
+      }
+    });
+    real.members.forEach(function (r) {
+      var found = false;
+      (s.members || []).forEach(function (m) { if (m.id === r.id) found = true; });
+      if (!found) s.members.push(r);
+    });
+    (s.depts || []).forEach(function (dd) { dd.demo = false; });
+    s.v = DATA_V;
+    return s;
   }
 
   /* ---------- state ---------- */
@@ -430,6 +442,7 @@
           '<button class="btn" type="button" data-act="import">ارفع نسخة</button>' +
           '<button class="btn danger" type="button" data-act="reset">رجّع كل حاجة من الأول</button>' +
         '</div>' +
+        '<div class="note">المهام اللي جوه المقر دي متاخدة من لوحة المكتب وقت القراءة (' + esc(BOARD_READ) + ')، ومفيش فيها حاجة تجريبية.</div>' +
         '<div class="note">البيانات محفوظة على المتصفح ده لوحده (localStorage). لو مسحت بيانات المتصفح أو فتحت من جهاز تاني هتبدأ من الأول. آخر حفظ: ' + esc(fmtTime(state.meta.savedAt)) + '</div>' +
       '</div>';
   }
@@ -931,7 +944,11 @@
 
   function init() {
     state = load();
-    if (!state) { state = seed(); save(true); }
+    if (state) {
+      var before = state.v || 1;
+      state = migrate(state);
+      if ((state.v || 1) !== before) save(true);
+    } else { state = seed(); save(true); }
     bind();
     window.OfficeData = function () {
       return { members: state.members, depts: visibleDepts(), tasks: state.tasks, counts: counts() };
