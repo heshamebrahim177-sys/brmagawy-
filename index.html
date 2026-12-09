@@ -148,10 +148,43 @@ let LAST={},OKAT='',BAD=false,WHO='king';
 const hm=t=>t?new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):null;
 function renderSync(ok){if(ok){OKAT=new Date().toISOString();BAD=false}else BAD=true;const m=(n,k)=>n+': '+(hm(LAST[k])||'لسه ماكتبش');setSync((BAD?'✗ مش متزامن، آخر نجاح '+(hm(OKAT)||'لسه'):'✓ متزامن '+hm(OKAT))+' · '+m('كينج','king')+' · '+m('بيتو','beto')+' · '+m('جيمي','gemini'))}
 let pushT=null,pending=false;
-function push(){pending=true;clearTimeout(pushT);pushT=setTimeout(()=>{const added=load('office.added.v1',[]),moves=load('office.moves.v1',{}),del=load('office.deleted.v1',[]),edits=load('office.edits.v1',{});const all=[...SEED,...added].filter(t=>!del.includes(t.id)).map(t=>({...t,title:ev('t:'+t.id,t.title),col:moves[t.id]||t.col}));const at=new Date().toISOString();try{localStorage.setItem('office.at',at)}catch(e){}const who=WHO;WHO='king';LAST={...LAST,[who]:at};
- rpc('set_board',{p_key:BK,p_state:{added,moves,deleted:del,edits,at,last:LAST,summary:sumText(all)}}).then(()=>{pending=false;renderSync(true)}).catch(()=>renderSync(false))},400)}
+const MTK='office.mt.v1',ETK='office.et.v1';
+function locSt(){return {added:load('office.added.v1',[]),moves:load('office.moves.v1',{}),deleted:load('office.deleted.v1',[]),edits:load('office.edits.v1',{}),mt:load(MTK,{}),et:load(ETK,{}),at:load('office.at',''),last:LAST}}
+function wLoc(st){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.deleted.v1',JSON.stringify(st.deleted||[]));localStorage.setItem('office.edits.v1',JSON.stringify(st.edits||{}));localStorage.setItem(MTK,JSON.stringify(st.mt||{}));localStorage.setItem(ETK,JSON.stringify(st.et||{}));localStorage.setItem('office.at',st.at||'')}catch(e){}}
+function mrg(srv,loc){srv=srv||{};loc=loc||{};
+ const A={},M={},E={},MT={},ET={},D={},now=new Date().toISOString();
+ (srv.added||[]).forEach(c=>{if(c&&c.id)A[c.id]=c});
+ (loc.added||[]).forEach(c=>{if(c&&c.id)A[c.id]=Object.assign({},A[c.id]||{},c)});
+ [...(srv.deleted||[]),...(loc.deleted||[])].forEach(i=>{if(i)D[i]=1});
+ const mergeMap=(sm,lm,st,lt,out,outT)=>{sm=sm||{};lm=lm||{};st=st||{};lt=lt||{};
+  const keys={};Object.keys(sm).forEach(k=>keys[k]=1);Object.keys(lm).forEach(k=>keys[k]=1);
+  Object.keys(keys).forEach(k=>{const a=st[k]||'',b=lt[k]||'';
+   if((k in lm)&&(!(k in sm)||(b&&(!a||b>=a)))){out[k]=lm[k];outT[k]=b||now}else{out[k]=sm[k];if(a)outT[k]=a}})};
+ mergeMap(srv.moves,loc.moves,srv.mt,loc.mt,M,MT);
+ mergeMap(srv.edits,loc.edits,srv.et,loc.et,E,ET);
+ const L=Object.assign({},srv.last||{},loc.last||{});
+ Object.keys(srv.last||{}).forEach(w=>{if((loc.last||{})[w]&&srv.last[w]>(loc.last||{})[w])L[w]=srv.last[w]});
+ const at=[srv.at||'',loc.at||''].sort().pop()||'';
+ return {added:Object.keys(A).map(k=>A[k]),moves:M,deleted:Object.keys(D),edits:E,mt:MT,et:ET,last:L,at:at};
+}
+function mSig(st){st=st||{};const a=(st.added||[]).slice().sort((x,y)=>x.id<y.id?-1:x.id>y.id?1:0).map(c=>[c.id,c.title,c.tag,c.who,c.col,c.note||'']);return JSON.stringify([a,Object.keys(st.moves||{}).sort().map(k=>[k,st.moves[k]]),[...(st.deleted||[])].sort(),Object.keys(st.edits||{}).sort().map(k=>[k,st.edits[k]])])}
+function mSum(st){const del=st.deleted||[],mv=st.moves||{},ed=st.edits||{};const all=[...SEED,...(st.added||[])].filter(t=>!del.includes(t.id)).map(t=>{const tk='t:'+t.id;return Object.assign({},t,{title:(tk in ed)?ed[tk]:t.title,col:mv[t.id]||t.col})});return sumText(all)}
+function push(silent){pending=true;clearTimeout(pushT);pushT=setTimeout(()=>{
+ const loc=locSt();const at=new Date().toISOString();const who=WHO;WHO='king';if(!silent)LAST=Object.assign({},LAST,{[who]:at});loc.at=at;loc.last=LAST;
+ rpc('get_board',{p_key:BK}).catch(()=>null).then(srv=>{const m=mrg(srv,loc);m.at=at;m.last=LAST;m.summary=mSum(m);
+  const ch=mSig(m)!==mSig(loc);wLoc(m);if(ch)render();
+  return rpc('set_board',{p_key:BK,p_state:m})}).then(()=>{pending=false;renderSync(true)}).catch(()=>{pending=false;renderSync(false)})
+},400)}
+function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{
+ if(st&&st.last)LAST=st.last;renderSync(true);
+ const loc=locSt();
+ if(!st||!st.at){if(loc.added.length||Object.keys(loc.moves).length)push();return}
+ const m=mrg(st,loc);
+ if(mSig(m)!==mSig(loc)){wLoc(m);render()}
+ if(mSig(m)!==mSig(st))push(1);
+}).catch(()=>renderSync(false))}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k.indexOf('office.')===0&&k!=='office.at')push()};
-function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{if(st&&st.last)LAST=st.last;renderSync(true);if(!st||!st.at){if(load('office.added.v1',[]).length||Object.keys(load('office.moves.v1',{})).length)push();return}const mine=load('office.at','');if(st.at>mine){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.deleted.v1',JSON.stringify(st.deleted||[]));localStorage.setItem('office.edits.v1',JSON.stringify(st.edits||{}));localStorage.setItem('office.at',st.at)}catch(e){}render()}else if(mine>st.at){push()}}).catch(()=>renderSync(false))}
+
 
 let tab='board',tag='شغل عام',draft='';
 const TABS=[['board','اللوحة'],['channel','القناة'],['room','الفريق'],['gemini','جيمي'],['gpt','جيرو'],['all','الكل']];
@@ -171,8 +204,8 @@ function board(){
   const add=()=>{const title=draft.trim();if(!title)return;save('office.added.v1',[...added,{id:'u'+Date.now(),title,tag,who:'صاحب القناة',col:'new'}]);draft='';render();roleRun(title,tag)};
   document.querySelectorAll('[data-addcol]').forEach(b=>b.onclick=()=>{const title=(prompt('عنوان الكارت الجديد')||'').trim();if(!title)return;const note=(prompt('ملاحظة (اختياري)')||'').trim();const card={id:'u'+Date.now(),title,tag,who:'صاحب القناة',col:b.dataset.addcol};if(note)card.note=note;save('office.added.v1',[...added,card]);render()});
   $('#add').onclick=add;$('#snd').onclick=sendAll;$('#txt').onkeydown=e=>{if(e.key==='Enter')add()};
-  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const t=all.find(x=>x.id===b.dataset.id);const i=COLS.findIndex(c=>c.id===t.col)+Number(b.dataset.m);if(i<0||i>=COLS.length)return;moves[t.id]=COLS[i].id;save('office.moves.v1',moves);render()});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const id=b.dataset.del;if(!confirm('تمسح الكارت ده؟'))return;if(String(id).startsWith('u')){save('office.added.v1',added.filter(x=>x.id!==id))}else{save('office.deleted.v1',[...del,id])}delete moves[id];save('office.moves.v1',moves);render()});
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const t=all.find(x=>x.id===b.dataset.id);const i=COLS.findIndex(c=>c.id===t.col)+Number(b.dataset.m);if(i<0||i>=COLS.length)return;moves[t.id]=COLS[i].id;save('office.moves.v1',moves);save('office.mt.v1',Object.assign({},load('office.mt.v1',{}),{[t.id]:new Date().toISOString()}));render()});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const id=b.dataset.del;if(!confirm('تمسح الكارت ده؟'))return;save('office.deleted.v1',[...new Set([...del,id])]);delete moves[id];save('office.moves.v1',moves);render()});
  });
  return h}
 const STATS=[["١٤", "دروس مبنية"], ["١", "منشور"], ["١٢", "مجدولين"], ["٢ في اليوم", "الإيقاع الجديد"]];
@@ -225,7 +258,7 @@ function render(){
  $('#tabs').innerHTML=TABS.map(([id,l])=>'<button type="button" class="'+(tab===id?'is-on':'')+'" data-t="'+id+'">'+l+'</button>').join('');
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
  $('#view').innerHTML=tab==='board'?board():tab==='channel'?channel():tab==='gemini'||tab==='gpt'?gemTab(tab):tab==='all'?allTab():room();$('#honest').innerHTML=ET('honest',HONEST);gemBind();
- document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e,e=load('office.edits.v1',{});const v=prompt('عدّل النص (سيبه فاضي علشان يرجع للأصلي)',k in e?e[k]:b.dataset.d);if(v===null)return;if(v.trim()==='')delete e[k];else e[k]=v;save('office.edits.v1',e);render()});
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e,e=load('office.edits.v1',{});const v=prompt('عدّل النص (سيبه فاضي علشان يرجع للأصلي)',k in e?e[k]:b.dataset.d);if(v===null)return;if(v.trim()==='')delete e[k];else e[k]=v;save('office.edits.v1',e);save('office.et.v1',Object.assign({},load('office.et.v1',{}),{[k]:new Date().toISOString()}));render()});
  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('تمسح السطر ده؟'))return;const e=load('office.edits.v1',{});e[b.dataset.x]='1';save('office.edits.v1',e);render()})}
 render();pull();ytPull();setInterval(ytPull,600000);setInterval(function(){if(!document.hidden)pull()},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
 (function(){var ctx=null,bus=null;document.addEventListener('click',function(e){var el=e.target;if(!(el&&el.closest&&el.closest('button, a.off-btn, [role=button]')))return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx){ctx=new AC();var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=6;comp.ratio.value=20;comp.attack.value=0.001;comp.release.value=0.12;var master=ctx.createGain();master.gain.value=2.6;var sh=ctx.createWaveShaper();var cv=new Float32Array(1024);for(var i=0;i<1024;i++){var x=i/511.5-1;cv[i]=Math.tanh(x*1.2)/Math.tanh(1.2)}sh.curve=cv;var out=ctx.createGain();out.gain.value=0.95;comp.connect(master);master.connect(sh);sh.connect(out);out.connect(ctx.destination);bus=comp}
