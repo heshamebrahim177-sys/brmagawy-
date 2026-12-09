@@ -1,0 +1,948 @@
+/* مقر برمجاوي — مكتب ثلاثي الأبعاد. ملف واحد، بدون أي مكتبات غير three.js المحلية. */
+(function () {
+  'use strict';
+
+  var LS_KEY = 'brmagawy-office3d-v1';
+  var TZ = 'Africa/Cairo';
+
+  var STATUS = [
+    { id: 'new', label: 'جديدة' },
+    { id: 'doing', label: 'قيد التنفيذ' },
+    { id: 'review', label: 'بانتظار المراجعة' },
+    { id: 'done', label: 'مكتملة' }
+  ];
+
+  var TYPE = {
+    owner: { label: 'المالك', cls: 'owner' },
+    human: { label: 'شخص حقيقي', cls: 'human' },
+    persona: { label: 'شخصية عرض', cls: 'persona' },
+    ai: { label: 'مساعد AI', cls: 'ai' }
+  };
+
+  /* ---------- utils ---------- */
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoLocal(d) {
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function nowISO() { return isoLocal(new Date()); }
+  function todayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function dueDate(t) { return t && t.due ? new Date(t.due) : null; }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(d);
+    } catch (e) { return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', timeZone: TZ }).format(d);
+    } catch (e) { return todayKey(d); }
+  }
+  function fmtFull(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }).format(d);
+    } catch (e) { return todayKey(d); }
+  }
+  function sameDay(a, b) { return todayKey(a) === todayKey(b); }
+  function isOverdue(t) {
+    var d = dueDate(t);
+    return !!d && t.status !== 'done' && d.getTime() < Date.now();
+  }
+  function isToday(t) {
+    var d = dueDate(t);
+    return !!d && sameDay(d, new Date());
+  }
+  function dueLabel(t) {
+    var d = dueDate(t);
+    if (!d) return 'من غير موعد';
+    if (t.status === 'done') return 'خلص ' + fmtDate(d);
+    if (isOverdue(t)) {
+      var days = Math.floor((Date.now() - d.getTime()) / 86400000);
+      return days >= 1 ? 'متأخر ' + days + ' يوم' : 'متأخر';
+    }
+    if (isToday(t)) return 'النهاردة ' + fmtTime(d);
+    return fmtDate(d) + ' · ' + fmtTime(d);
+  }
+  function statusLabel(id) {
+    for (var i = 0; i < STATUS.length; i++) if (STATUS[i].id === id) return STATUS[i].label;
+    return id;
+  }
+  function relTime(iso) {
+    if (!iso) return '—';
+    var diff = Date.now() - new Date(iso).getTime();
+    if (isNaN(diff)) return '—';
+    var m = Math.round(diff / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m < 60) return 'قبل ' + m + ' دقيقة';
+    var h = Math.round(m / 60);
+    if (h < 24) return 'قبل ' + h + ' ساعة';
+    var dd = Math.round(h / 24);
+    return 'قبل ' + dd + ' يوم';
+  }
+
+  /* ---------- seed (demo, flagged) ---------- */
+  function seed() {
+    var base = new Date();
+    function at(h, m, off) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + (off || 0), h, m, 0, 0);
+      return isoLocal(d);
+    }
+    var now = nowISO();
+
+    var depts = [
+      { id: 'production', name: 'الإنتاج', desc: 'سكربت وصوت كل شورت', leadId: 'beto', color: '#7c5cff', hidden: false, demo: true },
+      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: 'king', color: '#4dd4ff', hidden: false, demo: true },
+      { id: 'publishing', name: 'النشر', desc: 'يوتيوب وإنستجرام والجدولة', leadId: 'king', color: '#e6ff00', hidden: false, demo: true },
+      { id: 'office', name: 'المكتب', desc: 'اللوحة والقرارات', leadId: 'hesham', color: '#a855f7', hidden: false, demo: true },
+      { id: 'marketing', name: 'التسويق والمبيعات', desc: 'الوصول والنمو وأي عميل جديد', leadId: 'hesham', color: '#ff8a3d', hidden: true, demo: true }
+    ];
+
+    var members = [
+      {
+        id: 'hesham', name: 'هشام', role: 'المالك — القرار النهائي', dept: 'office', type: 'owner',
+        color: '#e6ff00', resp: ['الموافقة على كل شورت قبل النشر', 'مراجعة خطة الأسبوع', 'أي ربط أو مصاريف جديدة'],
+        lastUpdate: now, demo: false
+      },
+      {
+        id: 'beto', name: 'بيتو', role: 'تنسيق القناة والفيديوهات (Dark Havio)', dept: 'production', type: 'persona',
+        color: '#7c5cff', resp: ['كتابة سكربت الشورتس', 'تنسيق مواعيد النشر', 'متابعة جودة الصوت'],
+        lastUpdate: at(8, 20), demo: true
+      },
+      {
+        id: 'jimmy', name: 'جيمي', role: 'مساعد AI على لوحة المكتب (Gemini)', dept: 'office', type: 'ai',
+        color: '#4dd4ff', resp: ['مراجعة الكروت على لوحة المكتب', 'اقتراح أفكار الدروس'],
+        lastUpdate: at(7, 55), demo: true
+      },
+      {
+        id: 'king', name: 'كينج', role: 'مساعد AI — البناء والنشر (Instinct)', dept: 'publishing', type: 'ai',
+        color: '#a855f7', resp: ['بناء الشورتس والمونتاج', 'النشر على يوتيوب وإنستجرام', 'تحديث أرقام القناة'],
+        lastUpdate: at(8, 40), demo: true
+      }
+    ];
+
+    var tasks = [
+      {
+        id: 't1', title: 'سكربت شورت ١٦:٠٠ — دالة بترجع قيمة', project: 'برمجاوي', dept: 'production', ownerId: 'beto',
+        due: at(14, 30), status: 'new', output: 'سكربت ٩٠ ثانية + نص الصوت', demo: true, history: [], createdAt: now, updatedAt: now
+      },
+      {
+        id: 't2', title: 'مونتاج شورت ١٤:٠٠ — if / else عملي', project: 'برمجاوي', dept: 'editing', ownerId: 'king',
+        due: at(13, 0), status: 'doing', output: 'فيديو ٩٠ ثانية عمودي ١٠٨٠×١٩٢٠', demo: true, history: [], createdAt: now, updatedAt: now
+      },
+      {
+        id: 't3', title: 'شورت ١٢:٠٠ جاهز — محتاج موافقة قبل النشر', project: 'برمجاوي', dept: 'publishing', ownerId: 'hesham',
+        due: at(12, 0), status: 'review', output: 'موافقة على النشر', demo: true,
+        history: [{ at: at(9, 10), fromDept: 'production', toDept: 'publishing', by: 'بيتو', delivered: 'سكربت وصوت جاهزين', next: 'كينج' }],
+        createdAt: now, updatedAt: now
+      },
+      {
+        id: 't4', title: 'نشر شورت ١٠:٠٠ على يوتيوب وإنستجرام', project: 'برمجاوي', dept: 'publishing', ownerId: 'king',
+        due: at(10, 0), status: 'done', output: 'لينك المنشور على المنصتين', demo: true, history: [], createdAt: now, updatedAt: at(10, 6)
+      },
+      {
+        id: 't5', title: 'ثمبنيل درس ١٣ بنفس ستايل القناة', project: 'برمجاوي', dept: 'editing', ownerId: 'king',
+        due: at(20, 0, -1), status: 'doing', output: 'صورة ١٠٨٠×١٩٢٠', demo: true, history: [], createdAt: now, updatedAt: now
+      },
+      {
+        id: 't6', title: 'وصف وهاشتاجات شورت ١٨:٠٠', project: 'برمجاوي', dept: 'publishing', ownerId: 'king',
+        due: at(17, 30), status: 'new', output: 'وصف + هاشتاجات جاهزة للصق', demo: true, history: [], createdAt: now, updatedAt: now
+      },
+      {
+        id: 't7', title: 'خطة الأسبوع الجاي (٢٥ شورت)', project: 'برمجاوي', dept: 'office', ownerId: 'hesham',
+        due: at(18, 0), status: 'review', output: 'قرار على الخطة', demo: true, history: [], createdAt: now, updatedAt: now
+      },
+      {
+        id: 't8', title: 'مراجعة صوت الشورتات الخمسة', project: 'برمجاوي', dept: 'production', ownerId: 'beto',
+        due: at(8, 30), status: 'done', output: 'ملاحظات صوت مكتوبة', demo: true, history: [], createdAt: now, updatedAt: at(8, 45)
+      },
+      {
+        id: 't9', title: 'قياس أول ٢٤ ساعة على شورتس امبارح', project: 'برمجاوي', dept: 'publishing', ownerId: 'king',
+        due: at(11, 0), status: 'doing', output: 'رقم المشاهدات + ملاحظة واحدة', demo: true, history: [], createdAt: now, updatedAt: now
+      }
+    ];
+
+    return {
+      v: 1,
+      settings: {
+        project: 'برمجاوي | Brmagawy',
+        field: 'تعليم البرمجة من الصفر بالعربي — يوتيوب شورتس وإنستجرام',
+        showSales: false
+      },
+      members: members,
+      depts: depts,
+      tasks: tasks,
+      meta: { createdAt: now, savedAt: now }
+    };
+  }
+
+  /* ---------- state ---------- */
+  var state;
+  var storageOK = true;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.members || !s.depts || !s.tasks) return null;
+      return s;
+    } catch (e) { storageOK = false; return null; }
+  }
+
+  function save(silent) {
+    state.meta.savedAt = nowISO();
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+      storageOK = true;
+    } catch (e) { storageOK = false; }
+    paintSavePill();
+    if (!silent) toast('اتحفظ');
+  }
+
+  function paintSavePill() {
+    var el = document.getElementById('savepill');
+    if (!el) return;
+    if (!storageOK) { el.textContent = 'مش قادر يحفظ على المتصفح ده'; el.className = 'savepill'; return; }
+    el.textContent = 'محفوظ · ' + fmtTime(state.meta.savedAt);
+    el.className = 'savepill ok';
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+  }
+
+  /* ---------- selectors ---------- */
+  function memberById(id) {
+    for (var i = 0; i < state.members.length; i++) if (state.members[i].id === id) return state.members[i];
+    return null;
+  }
+  function deptById(id) {
+    for (var i = 0; i < state.depts.length; i++) if (state.depts[i].id === id) return state.depts[i];
+    return null;
+  }
+  function taskById(id) {
+    for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === id) return state.tasks[i];
+    return null;
+  }
+  function visibleDepts() {
+    return state.depts.filter(function (d) { return !d.hidden; });
+  }
+  function deptName(id) { var d = deptById(id); return d ? d.name : 'بدون قسم'; }
+  function memberName(id) { var m = memberById(id); return m ? m.name : 'من غير مسؤول'; }
+  function deptColor(id) { var d = deptById(id); return d ? d.color : '#7c5cff'; }
+  function tasksOf(memberId) {
+    return state.tasks.filter(function (t) { return t.ownerId === memberId && t.status !== 'done'; });
+  }
+  function tasksInDept(deptId) {
+    return state.tasks.filter(function (t) { return t.dept === deptId; });
+  }
+  function openTasks() {
+    return state.tasks.filter(function (t) { return t.status !== 'done'; });
+  }
+  function counts() {
+    var c = { overdue: 0, review: 0, todayDone: 0, open: 0, byStatus: { new: 0, doing: 0, review: 0, done: 0 } };
+    state.tasks.forEach(function (t) {
+      c.byStatus[t.status] = (c.byStatus[t.status] || 0) + 1;
+      if (t.status !== 'done') {
+        c.open++;
+        if (isOverdue(t)) c.overdue++;
+        if (t.status === 'review') c.review++;
+      } else if (t.updatedAt && sameDay(new Date(t.updatedAt), new Date())) {
+        c.todayDone++;
+      }
+    });
+    return c;
+  }
+
+  /* ---------- rendering ---------- */
+  var view = 'office';
+  var twoD = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function render() {
+    renderQuickNav();
+    renderStats();
+    renderBoard();
+    renderToday();
+    renderTeam();
+    renderSettings();
+    renderPlan();
+    paintSavePill();
+    if (window.Office3D) window.Office3D.refresh();
+  }
+
+  function renderQuickNav() {
+    var el = $('quicknav');
+    if (!el) return;
+    var html = '<button class="chip" type="button" data-act="fly-overview">نظرة عامة</button>';
+    visibleDepts().forEach(function (d) {
+      html += '<button class="chip" type="button" data-act="fly-dept" data-id="' + esc(d.id) + '">' +
+        '<span class="dot" style="background:' + esc(d.color) + '"></span>' + esc(d.name) + '</button>';
+    });
+    state.members.forEach(function (m) {
+      html += '<button class="chip" type="button" data-act="open-member" data-id="' + esc(m.id) + '">' +
+        '<span class="dot" style="background:' + esc(m.color) + '"></span>' + esc(m.name) + '</button>';
+    });
+    el.innerHTML = html;
+  }
+
+  function renderStats() {
+    var el = $('officestats');
+    if (!el) return;
+    var c = counts();
+    el.innerHTML =
+      '<div class="stat ' + (c.overdue ? 'bad' : 'good') + '"><b>' + c.overdue + '</b><span>متأخر</span></div>' +
+      '<div class="stat ' + (c.review ? 'warn' : 'good') + '"><b>' + c.review + '</b><span>مستني قرارك</span></div>' +
+      '<div class="stat good"><b>' + c.todayDone + '</b><span>خلص النهاردة</span></div>';
+  }
+
+  function taskCard(t) {
+    var cls = 'task' + (isOverdue(t) ? ' overdue' : '');
+    return '<button class="' + cls + '" type="button" data-act="open-task" data-id="' + esc(t.id) + '">' +
+      '<span class="t">' + esc(t.title) + '</span>' +
+      '<span class="meta">' +
+        '<span class="badge" style="background:' + esc(deptColor(t.dept)) + '22;color:' + esc(deptColor(t.dept)) + '">' + esc(deptName(t.dept)) + '</span>' +
+        '<span>' + esc(memberName(t.ownerId)) + '</span>' +
+        '<span class="due">' + esc(dueLabel(t)) + '</span>' +
+        (t.demo ? '<span class="badge demo">تجريبي</span>' : '') +
+      '</span>' +
+    '</button>';
+  }
+
+  function renderBoard() {
+    var el = $('board');
+    if (!el) return;
+    var html = '';
+    STATUS.forEach(function (s) {
+      var list = state.tasks.filter(function (t) { return t.status === s.id; });
+      list.sort(function (a, b) { return (a.due || '').localeCompare(b.due || ''); });
+      html += '<div class="col" data-s="' + s.id + '"><h3>' + s.label + ' <span class="n">' + list.length + '</span></h3>';
+      if (!list.length) html += '<p class="empty">مفيش حاجة هنا</p>';
+      list.forEach(function (t) { html += taskCard(t); });
+      html += '</div>';
+    });
+    el.innerHTML = html;
+  }
+
+  function renderToday() {
+    var el = $('view-today');
+    if (!el) return;
+    var overdue = openTasks().filter(isOverdue);
+    var today = openTasks().filter(function (t) { return isToday(t) && !isOverdue(t); });
+    var waiting = openTasks().filter(function (t) { return t.status === 'review'; });
+
+    function block(title, list, emptyMsg) {
+      var h = '<div class="sect"><h2>' + title + ' <span class="count">' + list.length + '</span></h2>';
+      if (!list.length) h += '<p class="empty">' + emptyMsg + '</p>';
+      list.forEach(function (t) {
+        h += '<button class="row" type="button" data-act="open-task" data-id="' + esc(t.id) + '">' +
+          '<span class="grow"><span class="ttl">' + esc(t.title) + '</span>' +
+          '<span class="sub">' + esc(deptName(t.dept)) + ' · ' + esc(memberName(t.ownerId)) + ' · ' + esc(dueLabel(t)) + '</span></span>' +
+          '<span class="badge s-' + t.status + '">' + statusLabel(t.status) + '</span>' +
+        '</button>';
+      });
+      return h + '</div>';
+    }
+
+    el.innerHTML = '<h2 style="font-size:15px;margin:0 0 4px">' + fmtFull(new Date().toISOString()) + '</h2>' +
+      '<p class="sub" style="font-size:12px;color:var(--muted);margin:0">اللي محتاج منك حاجة النهاردة</p>' +
+      block('متأخر', overdue, 'مفيش حاجة متأخرة') +
+      block('مستني قرارك', waiting, 'مفيش حاجة مستنية موافقتك') +
+      block('المطلوب النهاردة', today, 'مفيش تسليمات النهاردة');
+  }
+
+  function renderTeam() {
+    var el = $('view-team');
+    if (!el) return;
+    var html = '<div class="btnrow" style="margin-bottom:10px">' +
+      '<button class="btn neon" type="button" data-act="add-member">＋ عضو جديد</button></div>';
+    state.members.forEach(function (m) {
+      var open = tasksOf(m.id);
+      html += '<button class="row" type="button" data-act="open-member" data-id="' + esc(m.id) + '">' +
+        '<span class="dot" style="width:14px;height:14px;border-radius:50%;margin-top:5px;background:' + esc(m.color) + '"></span>' +
+        '<span class="grow"><span class="ttl">' + esc(m.name) + ' <span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span></span>' +
+        '<span class="sub">' + esc(m.role) + '</span>' +
+        '<span class="sub">' + esc(deptName(m.dept)) + ' · شغال على ' + open.length + ' مهمة · آخر تحديث ' + esc(relTime(m.lastUpdate)) + '</span></span>' +
+        (m.demo ? '<span class="badge demo">تجريبي</span>' : '') +
+      '</button>';
+    });
+    html += '<div class="note"><b>مين فيهم حقيقي؟</b> هشام هو المالك وحسابه الحقيقي. بيتو شخصية عرض لشخص شغال معاك فعليًا على القناة. جيمي وكينج مساعدين AI، ومكتوب عليهم كده، ومش بيتحسبلهم أي شغل ما اتعملش فعلًا.</div>';
+    el.innerHTML = html;
+  }
+
+  function renderSettings() {
+    var el = $('view-settings');
+    if (!el) return;
+    var dhtml = '';
+    state.depts.forEach(function (d) {
+      dhtml += '<div class="row"><span class="dot" style="width:12px;height:12px;border-radius:50%;margin-top:6px;background:' + esc(d.color) + '"></span>' +
+        '<span class="grow"><span class="ttl">' + esc(d.name) + (d.hidden ? ' <span class="badge">مخفي</span>' : '') + '</span>' +
+        '<span class="sub">' + esc(d.desc || '') + ' · مسؤول القسم: ' + esc(memberName(d.leadId)) + '</span></span>' +
+        '<span class="btnrow"><button class="btn sm" type="button" data-act="edit-dept" data-id="' + esc(d.id) + '">تعديل</button>' +
+        '<button class="btn sm danger" type="button" data-act="del-dept" data-id="' + esc(d.id) + '">مسح</button></span></div>';
+    });
+
+    el.innerHTML =
+      '<div class="sect"><h2>المقر</h2>' +
+        '<div class="field"><label for="set-project">اسم المشروع</label><input id="set-project" value="' + esc(state.settings.project) + '"></div>' +
+        '<div class="field"><label for="set-field">المجال</label><input id="set-field" value="' + esc(state.settings.field) + '"></div>' +
+        '<button class="btn purple" type="button" data-act="save-settings">حفظ الإعدادات</button>' +
+      '</div>' +
+      '<div class="sect"><h2>الأقسام <button class="btn sm neon" type="button" data-act="add-dept">＋ قسم</button></h2>' + dhtml + '</div>' +
+      '<div class="sect"><h2>العرض</h2>' +
+        '<div class="row"><span class="grow"><span class="ttl">وحدة التسويق والمبيعات</span>' +
+        '<span class="sub">مخفية لأن مفيش عملاء ولا CRM متوصل. لو حبيت تظهرها شغّلها من هنا.</span></span>' +
+        '<button class="btn sm" type="button" data-act="toggle-sales">' + (state.settings.showSales ? 'اخفيها' : 'اظهرها') + '</button></div>' +
+      '</div>' +
+      '<div class="sect"><h2>التكاملات</h2>' +
+        '<div class="row"><span class="grow"><span class="ttl">يوتيوب</span><span class="sub">مش متصل — الأرقام بتتقرأ من الاستوديو يدويًا</span></span><span class="badge">معطّل</span></div>' +
+        '<div class="row"><span class="grow"><span class="ttl">إنستجرام</span><span class="sub">مش متصل — النشر بيتم من الاستوديو</span></span><span class="badge">معطّل</span></div>' +
+        '<div class="row"><span class="grow"><span class="ttl">جوجل كالندر</span><span class="sub">مش متصل — المواعيد مكتوبة هنا بس</span></span><span class="badge">معطّل</span></div>' +
+        '<div class="note">مفيش أي ربط حقيقي من الصفحة دي. الأرقام والحالات اللي هنا هي اللي انت أو كينج كتبتوها، مش مسحوبة من يوتيوب.</div>' +
+      '</div>' +
+      '<div class="sect"><h2>البيانات</h2>' +
+        '<div class="btnrow">' +
+          '<button class="btn" type="button" data-act="clear-demo">امسح البيانات التجريبية</button>' +
+          '<button class="btn" type="button" data-act="export">نزّل نسخة JSON</button>' +
+          '<button class="btn" type="button" data-act="import">ارفع نسخة</button>' +
+          '<button class="btn danger" type="button" data-act="reset">رجّع كل حاجة من الأول</button>' +
+        '</div>' +
+        '<div class="note">البيانات محفوظة على المتصفح ده لوحده (localStorage). لو مسحت بيانات المتصفح أو فتحت من جهاز تاني هتبدأ من الأول. آخر حفظ: ' + esc(fmtTime(state.meta.savedAt)) + '</div>' +
+      '</div>';
+  }
+
+  function renderPlan() {
+    var el = $('plan');
+    if (!el) return;
+    var html = '';
+    visibleDepts().forEach(function (d) {
+      var people = state.members.filter(function (m) { return m.dept === d.id; });
+      html += '<div class="room" data-act="open-dept" data-id="' + esc(d.id) + '" role="button" tabindex="0">' +
+        '<h4><span>' + esc(d.name) + '</span><span>' + tasksInDept(d.id).length + ' مهمة</span></h4>' +
+        '<div class="people">';
+      if (!people.length) html += '<span class="sub" style="font-size:11px;color:var(--muted)">مفيش حد هنا</span>';
+      people.forEach(function (m) {
+        html += '<span class="person" data-act="open-member" data-id="' + esc(m.id) + '">' +
+          '<span class="dot" style="background:' + esc(m.color) + '"></span>' + esc(m.name) + '</span>';
+      });
+      html += '</div></div>';
+    });
+    html += '<div class="room" style="grid-column:1 / -1"><h4><span>غرفة الاجتماعات</span><span>—</span></h4>' +
+      '<span class="sub" style="font-size:11px;color:var(--muted)">مفيهاش مواعيد متوصلة. الاجتماعات بتتكتب في المهام.</span></div>';
+    el.innerHTML = html;
+  }
+
+  function setView(next) {
+    view = next;
+    ['office', 'board', 'today', 'team', 'settings'].forEach(function (v) {
+      var sec = $('view-' + v);
+      if (sec) sec.classList.toggle('hide', v !== next);
+    });
+    var tabs = document.querySelectorAll('#tabs button');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-view') === next);
+    if (window.Office3D) window.Office3D.setActive(next === 'office' && !twoD);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- sheet ---------- */
+  function openSheet(html) {
+    var sheet = $('sheet'), bd = $('backdrop');
+    sheet.innerHTML = html;
+    sheet.classList.add('open');
+    bd.classList.remove('hide');
+    sheet.scrollTop = 0;
+  }
+  function closeSheet() {
+    $('sheet').classList.remove('open');
+    $('backdrop').classList.add('hide');
+  }
+  function openModal(html) {
+    var m = $('modal');
+    m.innerHTML = '<div class="card">' + html + '</div>';
+    m.classList.remove('hide');
+  }
+  function closeModal() {
+    var m = $('modal');
+    m.classList.add('hide');
+    m.innerHTML = '';
+  }
+
+  function sheetHead(title, sub) {
+    return '<div class="sheet-head"><div><h3>' + title + '</h3>' +
+      (sub ? '<p class="sub" style="font-size:12px;color:var(--muted);margin:2px 0 0">' + sub + '</p>' : '') +
+      '</div><button class="close" type="button" data-act="close-sheet" aria-label="قفل">×</button></div>';
+  }
+
+  function openMember(id) {
+    var m = memberById(id);
+    if (!m) return;
+    var open = tasksOf(id);
+    var html = sheetHead(esc(m.name) + ' <span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span>', esc(m.role));
+    html += '<dl class="kv">' +
+      '<dt>القسم</dt><dd>' + esc(deptName(m.dept)) + '</dd>' +
+      '<dt>آخر تحديث</dt><dd>' + esc(relTime(m.lastUpdate)) + '</dd>' +
+      '<dt>مهام مفتوحة</dt><dd>' + open.length + '</dd>' +
+      '</dl>';
+    html += '<div class="block"><h4>المسؤوليات</h4><ul class="clean">' +
+      (m.resp && m.resp.length ? m.resp.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') : '<li>مفيش مسؤوليات مكتوبة</li>') +
+      '</ul></div>';
+    html += '<div class="block"><h4>شغال على إيه دلوقتي</h4>';
+    if (!open.length) html += '<p class="sub" style="font-size:12px;color:var(--muted);margin:0">مفيش مهام مفتوحة</p>';
+    open.forEach(function (t) {
+      html += '<div class="row" data-act="open-task" data-id="' + esc(t.id) + '" role="button" tabindex="0">' +
+        '<span class="grow"><span class="ttl">' + esc(t.title) + '</span>' +
+        '<span class="sub">' + esc(dueLabel(t)) + ' · ' + esc(deptName(t.dept)) + '</span></span>' +
+        '<span class="badge s-' + t.status + '">' + statusLabel(t.status) + '</span></div>';
+    });
+    html += '</div>';
+    if (m.type === 'ai') {
+      html += '<div class="note">مساعد AI. اللي مكتوب هنا بيانات تجريبية لحد ما يتوصل بشغل حقيقي، ومش بيتحسبله إنه عمل حاجة ما اتعملتش.</div>';
+    }
+    html += '<div class="btnrow" style="margin-top:12px">' +
+      '<button class="btn purple" type="button" data-act="add-task" data-member="' + esc(m.id) + '">＋ مهمة ليه</button>' +
+      '<button class="btn" type="button" data-act="edit-member" data-id="' + esc(m.id) + '">تعديل</button>' +
+      '<button class="btn danger" type="button" data-act="del-member" data-id="' + esc(m.id) + '">مسح</button>' +
+      '</div>';
+    openSheet(html);
+  }
+
+  function openDept(id) {
+    var d = deptById(id);
+    if (!d) return;
+    var list = tasksInDept(id);
+    var html = sheetHead(esc(d.name), esc(d.desc || ''));
+    html += '<dl class="kv">' +
+      '<dt>مسؤول القسم</dt><dd>' + esc(memberName(d.leadId)) + '</dd>' +
+      '<dt>المهام</dt><dd>' + list.length + ' مهمة · ' + list.filter(function (t) { return t.status !== 'done'; }).length + ' مفتوحة</dd>' +
+      '</dl>';
+    html += '<div class="block"><h4>الناس في القسم</h4>';
+    var people = state.members.filter(function (m) { return m.dept === id; });
+    if (!people.length) html += '<p class="sub" style="font-size:12px;color:var(--muted);margin:0">مفيش حد متسجل هنا</p>';
+    people.forEach(function (m) {
+      html += '<div class="row" data-act="open-member" data-id="' + esc(m.id) + '" role="button" tabindex="0">' +
+        '<span class="dot" style="width:12px;height:12px;border-radius:50%;margin-top:6px;background:' + esc(m.color) + '"></span>' +
+        '<span class="grow"><span class="ttl">' + esc(m.name) + '</span><span class="sub">' + esc(m.role) + '</span></span>' +
+        '<span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span></div>';
+    });
+    html += '</div><div class="block"><h4>مهام القسم</h4>';
+    if (!list.length) html += '<p class="sub" style="font-size:12px;color:var(--muted);margin:0">مفيش مهام</p>';
+    list.sort(function (a, b) { return (a.due || '').localeCompare(b.due || ''); }).forEach(function (t) {
+      html += '<div class="row" data-act="open-task" data-id="' + esc(t.id) + '" role="button" tabindex="0">' +
+        '<span class="grow"><span class="ttl">' + esc(t.title) + '</span>' +
+        '<span class="sub">' + esc(memberName(t.ownerId)) + ' · ' + esc(dueLabel(t)) + '</span></span>' +
+        '<span class="badge s-' + t.status + '">' + statusLabel(t.status) + '</span></div>';
+    });
+    html += '</div><div class="btnrow" style="margin-top:12px">' +
+      '<button class="btn purple" type="button" data-act="add-task" data-dept="' + esc(d.id) + '">＋ مهمة في القسم</button>' +
+      '<button class="btn" type="button" data-act="edit-dept" data-id="' + esc(d.id) + '">تعديل القسم</button>' +
+      '</div>';
+    openSheet(html);
+  }
+
+  function openTask(id) {
+    var t = taskById(id);
+    if (!t) return;
+    var html = sheetHead(esc(t.title), esc(t.project || '') + ' · ' + esc(deptName(t.dept)));
+    html += '<dl class="kv">' +
+      '<dt>المسؤول</dt><dd>' + esc(memberName(t.ownerId)) + '</dd>' +
+      '<dt>الموعد</dt><dd>' + esc(dueLabel(t)) + '</dd>' +
+      '<dt>الحالة</dt><dd>' + statusLabel(t.status) + '</dd>' +
+      '<dt>المخرج المطلوب</dt><dd>' + esc(t.output || 'مش مكتوب') + '</dd>' +
+      (t.demo ? '<dt>نوع البيانات</dt><dd>تجريبية — اقدر تعدّلها أو تمسحها</dd>' : '') +
+      '</dl>';
+    html += '<div class="block"><h4>انقل الحالة</h4><div class="btnrow">';
+    STATUS.forEach(function (s) {
+      html += '<button class="btn sm' + (t.status === s.id ? ' purple' : '') + '" type="button" data-act="set-status" data-id="' + esc(t.id) + '" data-status="' + s.id + '">' + s.label + '</button>';
+    });
+    html += '</div></div>';
+    if (t.history && t.history.length) {
+      html += '<div class="block"><h4>سجل التسليم</h4>';
+      t.history.slice().reverse().forEach(function (h) {
+        html += '<div class="row"><span class="grow"><span class="ttl">' + esc(deptName(h.fromDept)) + ' ← ' + esc(deptName(h.toDept)) + '</span>' +
+          '<span class="sub">سلّم: ' + esc(h.by || '—') + ' · استلم: ' + esc(h.next || '—') + '</span>' +
+          '<span class="sub">' + esc(h.delivered || '') + '</span></span>' +
+          '<span class="badge">' + esc(fmtDate(h.at)) + ' ' + esc(fmtTime(h.at)) + '</span></div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="btnrow" style="margin-top:12px">' +
+      '<button class="btn purple" type="button" data-act="handoff" data-id="' + esc(t.id) + '">انقلها لقسم تاني</button>' +
+      '<button class="btn" type="button" data-act="edit-task" data-id="' + esc(t.id) + '">تعديل</button>' +
+      '<button class="btn danger" type="button" data-act="del-task" data-id="' + esc(t.id) + '">مسح</button>' +
+      '</div>';
+    openSheet(html);
+  }
+
+  /* ---------- forms ---------- */
+  function memberOptions(selected) {
+    return state.members.map(function (m) {
+      return '<option value="' + esc(m.id) + '"' + (m.id === selected ? ' selected' : '') + '>' + esc(m.name) + '</option>';
+    }).join('');
+  }
+  function deptOptions(selected, includeHidden) {
+    return state.depts.filter(function (d) { return includeHidden || !d.hidden; }).map(function (d) {
+      return '<option value="' + esc(d.id) + '"' + (d.id === selected ? ' selected' : '') + '>' + esc(d.name) + '</option>';
+    }).join('');
+  }
+  function typeOptions(selected) {
+    return Object.keys(TYPE).map(function (k) {
+      return '<option value="' + k + '"' + (k === selected ? ' selected' : '') + '>' + TYPE[k].label + '</option>';
+    }).join('');
+  }
+
+  function memberForm(m) {
+    var isNew = !m;
+    m = m || { id: '', name: '', role: '', dept: (visibleDepts()[0] || {}).id, type: 'persona', resp: [], color: '#7c5cff' };
+    openModal('<h3>' + (isNew ? 'عضو جديد' : 'تعديل ' + esc(m.name)) + '</h3>' +
+      '<div class="field"><label for="f-name">الاسم</label><input id="f-name" value="' + esc(m.name) + '" placeholder="مثال: بيتو"></div>' +
+      '<div class="field"><label for="f-role">المسمى / بيعمل إيه</label><input id="f-role" value="' + esc(m.role) + '" placeholder="مثال: تنسيق القناة"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="f-dept">القسم</label><select id="f-dept">' + deptOptions(m.dept, true) + '</select></div>' +
+        '<div class="field"><label for="f-type">النوع</label><select id="f-type">' + typeOptions(m.type) + '</select></div>' +
+      '</div>' +
+      '<div class="field"><label for="f-resp">المسؤوليات (كل واحدة في سطر)</label><textarea id="f-resp">' + esc((m.resp || []).join('\n')) + '</textarea></div>' +
+      '<div class="field"><label for="f-color">اللون</label><input id="f-color" type="color" value="' + esc(m.color || '#7c5cff') + '" style="min-height:44px;padding:4px"></div>' +
+      '<div class="btnrow"><button class="btn neon" type="button" data-act="save-member" data-id="' + esc(m.id) + '">حفظ</button>' +
+      '<button class="btn" type="button" data-act="close-modal">إلغاء</button></div>');
+  }
+
+  function deptForm(d) {
+    var isNew = !d;
+    d = d || { id: '', name: '', desc: '', leadId: (state.members[0] || {}).id, color: '#7c5cff', hidden: false };
+    openModal('<h3>' + (isNew ? 'قسم جديد' : 'تعديل ' + esc(d.name)) + '</h3>' +
+      '<div class="field"><label for="d-name">اسم القسم</label><input id="d-name" value="' + esc(d.name) + '"></div>' +
+      '<div class="field"><label for="d-desc">بيعمل إيه</label><input id="d-desc" value="' + esc(d.desc || '') + '"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="d-lead">مسؤول القسم</label><select id="d-lead">' + memberOptions(d.leadId) + '</select></div>' +
+        '<div class="field"><label for="d-color">اللون</label><input id="d-color" type="color" value="' + esc(d.color || '#7c5cff') + '" style="min-height:44px;padding:4px"></div>' +
+      '</div>' +
+      '<div class="btnrow"><button class="btn neon" type="button" data-act="save-dept" data-id="' + esc(d.id) + '">حفظ</button>' +
+      '<button class="btn" type="button" data-act="close-modal">إلغاء</button></div>');
+  }
+
+  function taskForm(t, defaults) {
+    var isNew = !t;
+    defaults = defaults || {};
+    var d = new Date(Date.now() + 3600000);
+    t = t || {
+      id: '', title: '', project: state.settings.project, dept: defaults.dept || (visibleDepts()[0] || {}).id,
+      ownerId: defaults.member || (state.members[0] || {}).id, due: isoLocal(d), status: defaults.status || 'new', output: ''
+    };
+    openModal('<h3>' + (isNew ? 'مهمة جديدة' : 'تعديل المهمة') + '</h3>' +
+      '<div class="field"><label for="t-title">عنوان المهمة</label><input id="t-title" value="' + esc(t.title) + '" placeholder="مثال: مونتاج شورت ١٤:٠٠"></div>' +
+      '<div class="field"><label for="t-project">المشروع</label><input id="t-project" value="' + esc(t.project || '') + '"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="t-dept">القسم</label><select id="t-dept">' + deptOptions(t.dept, true) + '</select></div>' +
+        '<div class="field"><label for="t-owner">المسؤول عن التسليم</label><select id="t-owner">' + memberOptions(t.ownerId) + '</select></div>' +
+      '</div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="t-due">الموعد</label><input id="t-due" type="datetime-local" value="' + esc(t.due) + '"></div>' +
+        '<div class="field"><label for="t-status">الحالة</label><select id="t-status">' +
+          STATUS.map(function (s) { return '<option value="' + s.id + '"' + (s.id === t.status ? ' selected' : '') + '>' + s.label + '</option>'; }).join('') +
+        '</select></div>' +
+      '</div>' +
+      '<div class="field"><label for="t-output">المخرج المطلوب</label><input id="t-output" value="' + esc(t.output || '') + '" placeholder="مثال: فيديو ٩٠ ثانية عمودي"></div>' +
+      '<div class="btnrow"><button class="btn neon" type="button" data-act="save-task" data-id="' + esc(t.id) + '">حفظ</button>' +
+      '<button class="btn" type="button" data-act="close-modal">إلغاء</button></div>');
+  }
+
+  function handoffForm(t) {
+    var others = state.depts.filter(function (d) { return d.id !== t.dept; });
+    openModal('<h3>نقل «' + esc(t.title) + '» لقسم تاني</h3>' +
+      '<div class="field"><label for="h-dept">القسم الجديد</label><select id="h-dept">' +
+        others.map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(d.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label for="h-delivered">اتسلّم إيه</label><input id="h-delivered" placeholder="مثال: سكربت وصوت جاهزين"></div>' +
+      '<div class="field"><label for="h-next">مين عليه الخطوة الجاية</label><select id="h-next">' + memberOptions(t.ownerId) + '</select></div>' +
+      '<div class="btnrow"><button class="btn neon" type="button" data-act="save-handoff" data-id="' + esc(t.id) + '">انقل</button>' +
+      '<button class="btn" type="button" data-act="close-modal">إلغاء</button></div>');
+  }
+
+  /* ---------- actions ---------- */
+  function val(id) { var el = $(id); return el ? el.value : ''; }
+
+  var actions = {
+    'close-sheet': function () { closeSheet(); },
+    'close-modal': function () { closeModal(); },
+    'open-member': function (el) { openMember(el.getAttribute('data-id')); },
+    'open-dept': function (el) { openDept(el.getAttribute('data-id')); },
+    'open-task': function (el) { openTask(el.getAttribute('data-id')); },
+    'fly-dept': function (el) {
+      var id = el.getAttribute('data-id');
+      if (window.Office3D) window.Office3D.focusDept(id);
+      openDept(id);
+    },
+    'fly-overview': function () { if (window.Office3D) window.Office3D.overview(); },
+    'toggle2d': function () {
+      twoD = !twoD;
+      $('stage').classList.toggle('hide', twoD);
+      $('plan').classList.toggle('hide', !twoD);
+      $('toggle2d').textContent = twoD ? 'عرض 3D' : 'عرض 2D';
+      if (window.Office3D) window.Office3D.setActive(!twoD);
+      if (twoD) renderPlan();
+    },
+    'sort-due': function () {
+      state.tasks.sort(function (a, b) { return (a.due || '').localeCompare(b.due || ''); });
+      save(); render(); toast('اترتبوا حسب الموعد');
+    },
+    'add-task': function (el) {
+      taskForm(null, { dept: el.getAttribute('data-dept'), member: el.getAttribute('data-member') });
+    },
+    'edit-task': function (el) { taskForm(taskById(el.getAttribute('data-id'))); },
+    'save-task': function (el) {
+      var id = el.getAttribute('data-id');
+      var t = id ? taskById(id) : null;
+      var title = val('t-title').trim();
+      if (!title) { toast('اكتب عنوان للمهمة'); return; }
+      var payload = {
+        title: title,
+        project: val('t-project').trim(),
+        dept: val('t-dept'),
+        ownerId: val('t-owner'),
+        due: val('t-due'),
+        status: val('t-status'),
+        output: val('t-output').trim(),
+        updatedAt: nowISO()
+      };
+      if (t) {
+        Object.keys(payload).forEach(function (k) { t[k] = payload[k]; });
+      } else {
+        payload.id = uid('task');
+        payload.demo = false;
+        payload.history = [];
+        payload.createdAt = nowISO();
+        state.tasks.push(payload);
+        t = payload;
+      }
+      var owner = memberById(t.ownerId);
+      if (owner) owner.lastUpdate = nowISO();
+      closeModal();
+      save();
+      render();
+      openTask(t.id);
+    },
+    'del-task': function (el) {
+      var id = el.getAttribute('data-id');
+      if (!window.confirm('نمسح المهمة دي؟')) return;
+      state.tasks = state.tasks.filter(function (t) { return t.id !== id; });
+      closeSheet();
+      save(); render();
+      toast('اتمسحت');
+    },
+    'set-status': function (el) {
+      var t = taskById(el.getAttribute('data-id'));
+      if (!t) return;
+      t.status = el.getAttribute('data-status');
+      t.updatedAt = nowISO();
+      var m = memberById(t.ownerId);
+      if (m) m.lastUpdate = nowISO();
+      save(); render(); openTask(t.id);
+      toast('بقت ' + statusLabel(t.status));
+    },
+    'handoff': function (el) { handoffForm(taskById(el.getAttribute('data-id'))); },
+    'save-handoff': function (el) {
+      var t = taskById(el.getAttribute('data-id'));
+      if (!t) return;
+      var to = val('h-dept');
+      var nextId = val('h-next');
+      t.history = t.history || [];
+      t.history.push({
+        at: nowISO(),
+        fromDept: t.dept,
+        toDept: to,
+        by: memberName(t.ownerId),
+        delivered: val('h-delivered').trim(),
+        next: memberName(nextId)
+      });
+      t.dept = to;
+      t.ownerId = nextId;
+      t.updatedAt = nowISO();
+      var m = memberById(nextId);
+      if (m) m.lastUpdate = nowISO();
+      closeModal();
+      save(); render(); openTask(t.id);
+      toast('اتنقلت لـ ' + deptName(to));
+    },
+    'add-member': function () { memberForm(null); },
+    'edit-member': function (el) { memberForm(memberById(el.getAttribute('data-id'))); },
+    'save-member': function (el) {
+      var id = el.getAttribute('data-id');
+      var name = val('f-name').trim();
+      if (!name) { toast('اكتب الاسم'); return; }
+      var resp = val('f-resp').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (id) {
+        var m = memberById(id);
+        m.name = name; m.role = val('f-role').trim(); m.dept = val('f-dept');
+        m.type = val('f-type'); m.resp = resp; m.color = val('f-color'); m.lastUpdate = nowISO();
+      } else {
+        state.members.push({
+          id: uid('member'), name: name, role: val('f-role').trim(), dept: val('f-dept'),
+          type: val('f-type'), resp: resp, color: val('f-color'), lastUpdate: nowISO(), demo: false
+        });
+      }
+      closeModal();
+      save(); render();
+      toast('اتحفظ');
+    },
+    'del-member': function (el) {
+      var id = el.getAttribute('data-id');
+      var m = memberById(id);
+      if (!window.confirm('نمسح ' + (m ? m.name : 'العضو') + '؟ مهامه هتفضل من غير مسؤول.')) return;
+      state.members = state.members.filter(function (x) { return x.id !== id; });
+      state.tasks.forEach(function (t) { if (t.ownerId === id) t.ownerId = ''; });
+      closeSheet();
+      save(); render();
+      toast('اتمسح');
+    },
+    'add-dept': function () { deptForm(null); },
+    'edit-dept': function (el) { deptForm(deptById(el.getAttribute('data-id'))); },
+    'save-dept': function (el) {
+      var id = el.getAttribute('data-id');
+      var name = val('d-name').trim();
+      if (!name) { toast('اكتب اسم القسم'); return; }
+      if (id) {
+        var d = deptById(id);
+        d.name = name; d.desc = val('d-desc').trim(); d.leadId = val('d-lead'); d.color = val('d-color');
+      } else {
+        state.depts.push({
+          id: uid('dept'), name: name, desc: val('d-desc').trim(), leadId: val('d-lead'),
+          color: val('d-color'), hidden: false, demo: false
+        });
+      }
+      closeModal();
+      save(); render();
+      toast('اتحفظ');
+    },
+    'del-dept': function (el) {
+      var id = el.getAttribute('data-id');
+      if (!window.confirm('نمسح القسم ده؟ مهامه هتنقل لأول قسم تاني.')) return;
+      state.depts = state.depts.filter(function (d) { return d.id !== id; });
+      var fallback = state.depts[0] ? state.depts[0].id : '';
+      state.tasks.forEach(function (t) { if (t.dept === id) t.dept = fallback; });
+      state.members.forEach(function (m) { if (m.dept === id) m.dept = fallback; });
+      save(); render();
+      toast('اتمسح');
+    },
+    'save-settings': function () {
+      state.settings.project = val('set-project').trim() || state.settings.project;
+      state.settings.field = val('set-field').trim();
+      save(); render();
+      toast('اتحفظ');
+    },
+    'toggle-sales': function () {
+      state.settings.showSales = !state.settings.showSales;
+      var mk = deptById('marketing');
+      if (mk) mk.hidden = !state.settings.showSales;
+      save(); render();
+    },
+    'clear-demo': function () {
+      if (!window.confirm('هيمسح الكروت والأعضاء والأقسام التجريبية ويسيب اللي انت ضفته. تمام؟')) return;
+      state.tasks = state.tasks.filter(function (t) { return !t.demo; });
+      state.members = state.members.filter(function (m) { return !m.demo; });
+      state.depts = state.depts.filter(function (d) { return !d.demo; });
+      if (!state.depts.length) {
+        state.depts.push({ id: 'office', name: 'المكتب', desc: 'اللوحة والقرارات', leadId: (state.members[0] || {}).id || '', color: '#a855f7', hidden: false, demo: false });
+      }
+      if (!state.members.length) {
+        state.members.push({ id: 'hesham', name: 'هشام', role: 'المالك', dept: state.depts[0].id, type: 'owner', color: '#e6ff00', resp: [], lastUpdate: nowISO(), demo: false });
+      }
+      save(); render();
+      toast('اتمسحت البيانات التجريبية');
+    },
+    'export': function () {
+      try {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'brmagawy-office-' + todayKey() + '.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast('نزلت النسخة');
+      } catch (e) { toast('المتصفح منع التنزيل'); }
+    },
+    'import': function () {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'application/json';
+      input.onchange = function () {
+        var f = input.files && input.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var s = JSON.parse(String(r.result));
+            if (!s.members || !s.depts || !s.tasks) throw new Error('bad');
+            state = s;
+            save(); render();
+            toast('اترفعت');
+          } catch (e) { toast('الملف مش مفهوم'); }
+        };
+        r.readAsText(f);
+      };
+      input.click();
+    },
+    'reset': function () {
+      if (!window.confirm('هيرجع كل حاجة للبيانات التجريبية من الأول ويمسح اللي انت عملته. تمام؟')) return;
+      state = seed();
+      save(); render();
+      toast('رجعنا من الأول');
+    }
+  };
+
+  function bind() {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!el) return;
+      var act = el.getAttribute('data-act');
+      if (!actions[act]) return;
+      e.preventDefault();
+      e.stopPropagation();
+      actions[act](el, e);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeModal(); closeSheet(); }
+    });
+    var tabs = document.querySelectorAll('#tabs button');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
+    }
+  }
+
+  function init() {
+    state = load();
+    if (!state) { state = seed(); save(true); }
+    bind();
+    window.OfficeData = function () {
+      return { members: state.members, depts: visibleDepts(), tasks: state.tasks, counts: counts() };
+    };
+    window.OfficeUI = { openMember: openMember, openDept: openDept, openTask: openTask };
+    if (window.Office3D) window.Office3D.init();
+    if (window.Office3D && window.Office3D.available === false) {
+      twoD = true;
+      $('stage').classList.add('hide');
+      $('plan').classList.remove('hide');
+      $('toggle2d').textContent = 'عرض 3D';
+    }
+    render();
+    setView('office');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

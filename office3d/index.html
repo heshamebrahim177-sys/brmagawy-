@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مقر برمجاوي — المكتب ثلاثي الأبعاد</title>
+<meta name="theme-color" content="#0a0414">
+<meta name="description" content="مكتب افتراضي ثلاثي الأبعاد لشغل قناة برمجاوي: الفريق والأقسام والمهام في مكان واحد.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="head">
+  <div>
+    <h1>مقر <span class="accent">برمجاوي</span></h1>
+    <p class="sub">مكتب افتراضي — الفريق والمهام في مكان واحد</p>
+  </div>
+  <span class="savepill" id="savepill">بيتحمّل…</span>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="office" class="on">المقر</button>
+  <button data-view="board">اللوحة</button>
+  <button data-view="today">اليوم</button>
+  <button data-view="team">الفريق</button>
+  <button data-view="settings">الإعدادات</button>
+</nav>
+
+<main>
+  <section id="view-office">
+    <div class="chips" id="quicknav"></div>
+    <div class="stage" id="stage">
+      <div class="tools"><button type="button" data-act="toggle2d" id="toggle2d">عرض 2D</button></div>
+      <div class="hint">اسحب للف · بإصبعين للتقريب · اضغط على أي شخص أو قسم</div>
+    </div>
+    <div class="plan hide" id="plan"></div>
+    <div class="stats" id="officestats"></div>
+  </section>
+
+  <section id="view-board" class="hide">
+    <div class="btnrow" style="margin-bottom:10px">
+      <button class="btn neon" type="button" data-act="add-task">＋ مهمة جديدة</button>
+      <button class="btn" type="button" data-act="sort-due">ترتيب حسب الموعد</button>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section id="view-today" class="hide"></section>
+  <section id="view-team" class="hide"></section>
+  <section id="view-settings" class="hide"></section>
+</main>
+
+<p class="foot">
+  مقر برمجاوي · نسخة أولى<br>
+  التعديلات بتتحفظ على المتصفح اللي انت فاتح منه الصفحة، مفيش سيرفر ومفيش ربط مباشر بيوتيوب أو إنستجرام.
+</p>
+
+<div class="backdrop hide" id="backdrop" data-act="close-sheet"></div>
+<aside class="sheet" id="sheet" aria-live="polite"></aside>
+<div class="modal hide" id="modal"></div>
+<div class="toast"><span id="toast"></span></div>
+
+<script src="three.min.js"></script>
+<script src="office3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
