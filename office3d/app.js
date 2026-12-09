@@ -92,7 +92,7 @@
   }
 
   /* ---------- data: real work from the office board and the channel ---------- */
-  var DATA_V = 3;
+  var DATA_V = 4;
   var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
 
   // المهام الحقيقية: كارت لوحة المكتب + الشغل اللي كل واحد عليه دلوقتي
@@ -200,7 +200,7 @@
         lastUpdate: now, demo: false
       },
       {
-        id: 'beto', name: 'بيتو', role: 'الاقتراحات والتخطيط', dept: 'office', type: 'persona',
+        id: 'beto', name: 'بيتو', role: 'الاقتراحات والتخطيط', dept: 'production', type: 'persona',
         color: '#7c5cff', resp: ['الاقتراحات والتخطيط'],
         lastUpdate: now, demo: false
       },
@@ -236,6 +236,9 @@
     var v = s.v || 1;
     if (v >= DATA_V) return s;
     if (v < 2) s.tasks = (s.tasks || []).filter(function (t) { return !t.demo; });
+    if (v < 4) {
+      (s.members || []).forEach(function (m) { if (m.id === 'beto' && m.dept === 'office') m.dept = 'production'; });
+    }
     var have = {};
     (s.tasks || []).forEach(function (t) { have[t.id] = 1; });
     importedTasks().forEach(function (t) { if (!have[t.id]) s.tasks.push(t); });
@@ -338,6 +341,12 @@
       }
     });
     return c;
+  }
+
+  function hasDemo() {
+    return state.tasks.some(function (t) { return t.demo; }) ||
+      state.members.some(function (m) { return m.demo; }) ||
+      state.depts.some(function (d) { return d.demo; });
   }
 
   /* ---------- rendering ---------- */
@@ -494,12 +503,12 @@
       '</div>' +
       '<div class="sect"><h2>البيانات</h2>' +
         '<div class="btnrow">' +
-          '<button class="btn" type="button" data-act="clear-demo">امسح البيانات التجريبية</button>' +
+          (hasDemo() ? '<button class="btn" type="button" data-act="clear-demo">امسح البيانات التجريبية</button>' : '') +
           '<button class="btn" type="button" data-act="export">نزّل نسخة JSON</button>' +
           '<button class="btn" type="button" data-act="import">ارفع نسخة</button>' +
           '<button class="btn danger" type="button" data-act="reset">رجّع كل حاجة من الأول</button>' +
         '</div>' +
-        '<div class="note">المهام اللي جوه المقر دي متاخدة من لوحة المكتب وقت القراءة (' + esc(BOARD_READ) + ')، ومفيش فيها حاجة تجريبية.</div>' +
+        '<div class="note">المهام اللي جوه المقر دي شغل حقيقي: كارت لوحة المكتب (قراءة ' + esc(BOARD_READ) + ') + الشغل الحالي على القناة. مفيش حاجة تجريبية.</div>' +
         '<div class="note">البيانات محفوظة على المتصفح ده لوحده (localStorage). لو مسحت بيانات المتصفح أو فتحت من جهاز تاني هتبدأ من الأول. آخر حفظ: ' + esc(fmtTime(state.meta.savedAt)) + '</div>' +
       '</div>';
   }
@@ -589,7 +598,7 @@
     });
     html += '</div>';
     if (m.type === 'ai') {
-      html += '<div class="note">مساعد AI. اللي مكتوب هنا بيانات تجريبية لحد ما يتوصل بشغل حقيقي، ومش بيتحسبله إنه عمل حاجة ما اتعملتش.</div>';
+      html += '<div class="note">مساعد AI — شخصية في المقر، مش حساب حقيقي. المهام اللي فوق شغل مطلوب منه فعلًا، ومش بيتحسبله إنه عمل حاجة ما اتعملتش.</div>';
     }
     html += '<div class="btnrow" style="margin-top:12px">' +
       '<button class="btn purple" type="button" data-act="add-task" data-member="' + esc(m.id) + '">＋ مهمة ليه</button>' +
@@ -973,7 +982,7 @@
       input.click();
     },
     'reset': function () {
-      if (!window.confirm('هيرجع كل حاجة للبيانات التجريبية من الأول ويمسح اللي انت عملته. تمام؟')) return;
+      if (!window.confirm('هيرجع المهام الحقيقية من الأول ويمسح أي حاجة انت ضفتها. تمام؟')) return;
       state = seed();
       save(); render();
       toast('رجعنا من الأول');
