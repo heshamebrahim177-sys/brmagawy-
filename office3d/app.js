@@ -292,6 +292,219 @@
     return s;
   }
 
+  /* ---------- live board (same state as the office dashboard) ---------- */
+  var BOARD = {
+    SB: 'https://bsonbjdbfbvkberzmuqu.supabase.co',
+    SK: 'sb_publishable_EADCNYJj-JTWAvoWASQK_w_vW002xj7',
+    BK: 'office-c67fd4e55db47e85edb2443750b5dbe246a4',
+    NAME: 'office3d',
+    KEY: 'office3d.board.v1',
+    timer: null
+  };
+
+  function boardRpc(fn, body) {
+    return fetch(BOARD.SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: BOARD.SK, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function (txt) {
+      if (!txt) return null;
+      try { return JSON.parse(txt); } catch (e) { return null; }
+    });
+  }
+
+  function boardRead() { return boardRpc('get_board', { p_key: BOARD.BK }); }
+  function boardSet(st) { return boardRpc('set_board', { p_key: BOARD.BK, p_state: st }); }
+
+  function boardNorm(srv) {
+    var s = (srv && typeof srv === 'object') ? JSON.parse(JSON.stringify(srv)) : {};
+    if (!Array.isArray(s.added)) s.added = [];
+    if (!Array.isArray(s.deleted)) s.deleted = [];
+    if (!s.moves || typeof s.moves !== 'object') s.moves = {};
+    if (!s.mt || typeof s.mt !== 'object') s.mt = {};
+    if (!s.edits || typeof s.edits !== 'object') s.edits = {};
+    if (!s.et || typeof s.et !== 'object') s.et = {};
+    if (!s.last || typeof s.last !== 'object') s.last = {};
+    return s;
+  }
+
+  function boardCache(st) {
+    try { localStorage.setItem(BOARD.KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function boardCached() {
+    try { return boardNorm(JSON.parse(localStorage.getItem(BOARD.KEY) || 'null')); } catch (e) { return boardNorm(null); }
+  }
+
+  function boardCards(st) {
+    var del = {};
+    (st.deleted || []).forEach(function (id) { del[id] = 1; });
+    var ed = st.edits || {};
+    var out = [];
+    (st.added || []).forEach(function (c) {
+      if (!c || !c.id || del[c.id]) return;
+      out.push({
+        id: String(c.id),
+        title: ed['t:' + c.id] || c.title || '',
+        note: ed['n:' + c.id] || c.note || '',
+        who: c.who || '',
+        col: (st.moves || {})[c.id] || c.col || 'new'
+      });
+    });
+    return out;
+  }
+
+  var WHO_TO_MEMBER = {
+    'صاحب القناة': 'hesham', 'هشام': 'hesham', 'المدير': 'hesham',
+    'بيتو': 'beto', 'Gemini': 'jimmy', 'جيمي': 'jimmy', 'Jimmy': 'jimmy',
+    'كينج': 'king', 'King': 'king', 'شغال النشر': 'king',
+    'جيرو': 'jiro', 'Jiro': 'jiro'
+  };
+
+  function ownerFromWho(who) { return WHO_TO_MEMBER[String(who || '').trim()] || 'hesham'; }
+
+  function deptForOwner(id) {
+    if (id === 'king') return 'publishing';
+    if (id === 'jiro') return 'editing';
+    if (id === 'beto') return 'production';
+    return 'office';
+  }
+
+  function taskFromCard(card) {
+    var id = 'board-' + card.id;
+    var old = taskById(id);
+    var owner = ownerFromWho(card.who);
+    return {
+      id: id,
+      title: card.title,
+      project: (old && old.project) || 'برمجاوي',
+      dept: (old && old.dept) || deptForOwner(owner),
+      ownerId: owner,
+      due: old ? old.due : null,
+      status: ['new', 'doing', 'review', 'done'].indexOf(card.col) >= 0 ? card.col : 'new',
+      output: old ? old.output : '',
+      note: card.note || '',
+      who: card.who || '',
+      source: 'لوحة المكتب',
+      sourceId: card.id,
+      demo: false,
+      history: (old && old.history) || [],
+      createdAt: (old && old.createdAt) || nowISO(),
+      updatedAt: nowISO()
+    };
+  }
+
+  function boardApply(st) {
+    var cards = boardCards(st);
+    var seen = {};
+    var changed = false;
+    cards.forEach(function (c) {
+      var t = taskFromCard(c);
+      seen[t.id] = 1;
+      var idx = -1;
+      for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === t.id) idx = i;
+      if (idx === -1) { state.tasks.push(t); changed = true; }
+      else {
+        var old = state.tasks[idx];
+        if (old.title !== t.title || old.status !== t.status || old.note !== t.note || old.ownerId !== t.ownerId) changed = true;
+        state.tasks[idx] = t;
+      }
+    });
+    var before = state.tasks.length;
+    state.tasks = state.tasks.filter(function (t) {
+      return !(String(t.id).indexOf('board-') === 0 && !seen[t.id]);
+    });
+    if (state.tasks.length !== before) changed = true;
+    return changed;
+  }
+
+  function boardSyncLabel(ok, at) {
+    var el = document.getElementById('syncpill');
+    if (!el) return;
+    if (ok === true) { el.textContent = '✓ متزامن مع المكتب' + (at ? ' · ' + fmtTime(at) : ''); el.className = 'savepill ok'; }
+    else if (ok === false) { el.textContent = '✗ مش قادر أوصل للمكتب، شغال من المحفوظ'; el.className = 'savepill bad'; }
+    else { el.textContent = 'بيتزامن مع المكتب…'; el.className = 'savepill'; }
+  }
+
+  function boardPull() {
+    return boardRead().then(function (srv) {
+      if (!srv || !srv.at) { boardSyncLabel(true, ''); return false; }
+      var st = boardNorm(srv);
+      boardCache(st);
+      var changed = boardApply(st);
+      boardSyncLabel(true, st.at);
+      if (changed) { save(true); render(); }
+      return changed;
+    }).catch(function () {
+      boardSyncLabel(false);
+      return false;
+    });
+  }
+
+  function boardWrite(change) {
+    boardSyncLabel(null);
+    return boardRead().catch(function () { return null; }).then(function (srv) {
+      var st = boardNorm(srv);
+      change(st);
+      st.at = nowISO();
+      st.last = st.last || {};
+      st.last[BOARD.NAME] = st.at;
+      return boardSet(st).then(function () {
+        return boardRead().catch(function () { return null; });
+      }).then(function (after) {
+        if (after && after.at === st.at) {
+          boardCache(boardNorm(after));
+          boardApply(boardNorm(after));
+          save(true); render();
+          boardSyncLabel(true, st.at);
+          return true;
+        }
+        var st2 = boardNorm(after || st);
+        change(st2);
+        st2.at = nowISO();
+        st2.last = st2.last || {};
+        st2.last[BOARD.NAME] = st2.at;
+        return boardSet(st2).then(function () {
+          return boardRead().catch(function () { return null; });
+        }).then(function (a2) {
+          var ok = !!(a2 && a2.at === st2.at);
+          if (ok) {
+            boardCache(boardNorm(a2));
+            boardApply(boardNorm(a2));
+            save(true); render();
+            boardSyncLabel(true, st2.at);
+          } else {
+            boardSyncLabel(false);
+          }
+          return ok;
+        });
+      });
+    }).catch(function () { boardSyncLabel(false); return false; });
+  }
+
+  function boardMove(cardId, col) {
+    return boardWrite(function (st) {
+      st.moves[cardId] = col;
+      st.mt[cardId] = nowISO();
+    });
+  }
+
+  function boardStart() {
+    var cached = boardCached();
+    if (cached && cached.at) boardApply(cached);
+    boardPull();
+    BOARD.timer = setInterval(function () {
+      if (document.hidden) return;
+      boardPull();
+    }, 45000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) boardPull();
+    });
+  }
+
   /* ---------- state ---------- */
   var state;
   var storageOK = true;
@@ -543,7 +756,7 @@
           '<button class="btn danger" type="button" data-act="reset">رجّع كل حاجة من الأول</button>' +
         '</div>' +
         '<div class="note">المهام اللي جوه المقر دي شغل حقيقي: كارت لوحة المكتب (قراءة ' + esc(BOARD_READ) + ') + الشغل الحالي على القناة. مفيش حاجة تجريبية.</div>' +
-        '<div class="note">البيانات محفوظة على المتصفح ده لوحده (localStorage). لو مسحت بيانات المتصفح أو فتحت من جهاز تاني هتبدأ من الأول. آخر حفظ: ' + esc(fmtTime(state.meta.savedAt)) + '</div>' +
+        '<div class="note">المهام اللي جاية من لوحة المكتب بتتزامن معاها وهي شغالة قدامك (كل ٤٥ ثانية)، وأي تغيير حالة هنا بيروح للمكتب. المتصفح ده بيحفظ نسخة تشتغل بيها لو النت قطع. آخر حفظ: ' + esc(fmtTime(state.meta.savedAt)) + '</div>' +
       '</div>';
   }
 
@@ -868,12 +1081,18 @@
     'set-status': function (el) {
       var t = taskById(el.getAttribute('data-id'));
       if (!t) return;
-      t.status = el.getAttribute('data-status');
+      var next = el.getAttribute('data-status');
+      t.status = next;
       t.updatedAt = nowISO();
       var m = memberById(t.ownerId);
       if (m) m.lastUpdate = nowISO();
       save(); render(); openTask(t.id);
       toast('بقت ' + statusLabel(t.status));
+      if (t.sourceId) {
+        boardMove(t.sourceId, next).then(function (ok) {
+          toast(ok ? 'اتنقلت على لوحة المكتب كمان' : 'اتحفظت هنا بس، المكتب مش متاح دلوقتي');
+        });
+      }
     },
     'handoff': function (el) { handoffForm(taskById(el.getAttribute('data-id'))); },
     'save-handoff': function (el) {
@@ -1064,6 +1283,7 @@
     }
     render();
     setView('office');
+    boardStart();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
