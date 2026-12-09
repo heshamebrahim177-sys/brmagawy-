@@ -17,8 +17,8 @@ window.Office3D = (function () {
   function homeView() {
     var a = camera ? camera.aspect : 1.3;
     var t = Math.tan(25 * Math.PI / 180) * Math.min(a, 1.6);
-    var r = 14.6 / t;
-    return { theta: -0.5, phi: 0.86, radius: clamp(r, 30, 52), tx: -0.6, ty: 1.1, tz: 1.5 };
+    var r = 15.6 / t;
+    return { theta: -0.3, phi: 0.86, radius: clamp(r, 30, 52), tx: 0.8, ty: 1.1, tz: 1.5 };
   }
   var goal = null;
   var pointers = {}, drag = null, pinchStart = 0, radiusStart = 0;
