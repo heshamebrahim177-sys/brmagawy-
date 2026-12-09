@@ -1,0 +1,933 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <Item class="Model" referent="RBX0">
+    <Properties>
+      <string name="Name">BrmagawyRobbery</string>
+    </Properties>
+      <Item class="Script" referent="RBX01">
+        <Properties>
+          <string name="Name">LootSystemServer</string>
+        <token name="RunContext">1</token>
+          <ProtectedString name="Source"><![CDATA[-- ============================================================
+--  BRMAGAWY ROBBERY  |  سيرفر اللعبة
+--  كل لاعب عنده بيت وعربية فيهم لوت، وكل واحد بيشوف لوت بيته هو بس.
+--  اللي يتسرق بيوصله إشعار: مين خد ايه وامتى.
+-- ============================================================
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+
+local PLOTS_PER_ROW = 4
+local PLOT_X = 74
+local PLOT_Z = 86
+local HOUSE_SLOTS = 4
+local CAR_SLOTS = 2
+local RESTOCK_SECONDS = 40
+local STEAL_COOLDOWN = 2.5
+
+local LOOT_TYPES = {
+	{ name = "تليفزيون", value = 250, color = Color3.fromRGB(48, 52, 66), size = Vector3.new(2.4, 1.5, 0.35) },
+	{ name = "لابتوب", value = 400, color = Color3.fromRGB(205, 205, 215), size = Vector3.new(1.6, 0.25, 1.1) },
+	{ name = "ذهب", value = 600, color = Color3.fromRGB(255, 196, 46), size = Vector3.new(0.9, 0.9, 0.9) },
+	{ name = "ساعة", value = 350, color = Color3.fromRGB(90, 200, 255), size = Vector3.new(0.8, 0.8, 0.45) },
+	{ name = "موبايل", value = 300, color = Color3.fromRGB(28, 28, 34), size = Vector3.new(0.8, 1.4, 0.22) },
+	{ name = "كاميرا", value = 450, color = Color3.fromRGB(95, 105, 115), size = Vector3.new(1.1, 0.9, 0.8) },
+	{ name = "خاتم ألماس", value = 900, color = Color3.fromRGB(220, 240, 255), size = Vector3.new(0.6, 0.6, 0.6) },
+}
+
+-- ---------- وقت القاهرة ----------
+local function clockText()
+	local total = os.time() + 2 * 3600
+	local secs = total % 86400
+	local h = math.floor(secs / 3600)
+	local m = math.floor((secs % 3600) / 60)
+	local suffix = "ص"
+	if h >= 12 then
+		suffix = "م"
+	end
+	local h12 = h % 12
+	if h12 == 0 then
+		h12 = 12
+	end
+	return string.format("%d:%02d %s", h12, m, suffix)
+end
+
+-- ---------- الريموتس ----------
+local function makeRemote(name, className)
+	local found = ReplicatedStorage:FindFirstChild(name)
+	if found then
+		return found
+	end
+	local r = Instance.new(className)
+	r.Name = name
+	r.Parent = ReplicatedStorage
+	return r
+end
+
+local StateEvent = makeRemote("BrmagawyLoot_State", "RemoteEvent")
+local AskEvent = makeRemote("BrmagawyLoot_Ask", "RemoteEvent")
+local StealEvent = makeRemote("BrmagawyLoot_Steal", "RemoteEvent")
+local NotifyEvent = makeRemote("BrmagawyLoot_Notify", "RemoteEvent")
+local NewsEvent = makeRemote("BrmagawyLoot_News", "RemoteEvent")
+local ToastEvent = makeRemote("BrmagawyLoot_Toast", "RemoteEvent")
+
+-- ---------- العالم ----------
+local village = Workspace:FindFirstChild("BrmagawyRobberyVillage")
+if not village then
+	village = Instance.new("Folder")
+	village.Name = "BrmagawyRobberyVillage"
+	village.Parent = Workspace
+end
+
+local function ensureGround()
+	local base = Workspace:FindFirstChild("Baseplate")
+	if base and base:IsA("BasePart") then
+		return base.Position.Y + base.Size.Y * 0.5
+	end
+	local p = Instance.new("Part")
+	p.Name = "Baseplate"
+	p.Size = Vector3.new(1200, 4, 1200)
+	p.Position = Vector3.new(0, -2, 0)
+	p.Anchored = true
+	p.Material = Enum.Material.Grass
+	p.Color = Color3.fromRGB(74, 110, 64)
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = Workspace
+	return 0
+end
+
+local GROUND = ensureGround()
+
+local function ensureSpawn()
+	local sp = Workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+	if sp then
+		return sp
+	end
+	local s = Instance.new("SpawnLocation")
+	s.Name = "SpawnLocation"
+	s.Size = Vector3.new(26, 1, 26)
+	s.Position = Vector3.new(0, GROUND + 0.5, 0)
+	s.Anchored = true
+	s.Color = Color3.fromRGB(255, 214, 64)
+	s.Material = Enum.Material.Neon
+	s.TopSurface = Enum.SurfaceType.Smooth
+	s.BottomSurface = Enum.SurfaceType.Smooth
+	s.Parent = Workspace
+	return s
+end
+
+ensureSpawn()
+
+-- جو اللعبة
+Lighting.ClockTime = 17.2
+Lighting.Brightness = 2
+Lighting.Ambient = Color3.fromRGB(92, 88, 110)
+Lighting.OutdoorAmbient = Color3.fromRGB(120, 116, 140)
+Lighting.FogEnd = 1400
+
+-- ---------- أدوات بناء ----------
+local function newPart(props, parent)
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.Material = Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	if parent then
+		p.Parent = parent
+	end
+	return p
+end
+
+local function newTag(adornee, text, color, offsetY, sizeX)
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "Tag"
+	bb.Size = UDim2.new(0, sizeX or 170, 0, 36)
+	bb.StudsOffset = Vector3.new(0, offsetY or 2, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 90
+	bb.Adornee = adornee
+	local t = Instance.new("TextLabel")
+	t.BackgroundTransparency = 1
+	t.Size = UDim2.new(1, 0, 1, 0)
+	t.Font = Enum.Font.GothamBold
+	t.TextScaled = true
+	t.TextColor3 = color
+	t.TextStrokeTransparency = 0.4
+	t.Text = text
+	t.Parent = bb
+	bb.Parent = adornee
+	return bb
+end
+
+local function plotCenter(index)
+	local col = (index - 1) % PLOTS_PER_ROW
+	local row = math.floor((index - 1) / PLOTS_PER_ROW)
+	local x = (col - (PLOTS_PER_ROW - 1) / 2) * PLOT_X
+	local z = row * PLOT_Z - PLOT_Z * 0.5
+	return Vector3.new(x, GROUND, z)
+end
+
+-- ---------- بناء بيت لاعب ----------
+local function buildPlot(d)
+	local c = plotCenter(d.index)
+	local plot = Instance.new("Model")
+	plot.Name = "Plot_" .. d.name
+	plot:SetAttribute("PlotOwner", d.owner)
+
+	local pad = newPart({
+		Name = "Ground",
+		Size = Vector3.new(62, 1, 52),
+		CFrame = CFrame.new(c + Vector3.new(0, 0.5, 0)),
+		Color = Color3.fromRGB(58, 62, 70),
+		Material = Enum.Material.Concrete,
+	}, plot)
+
+	local hc = c + Vector3.new(-12, 0, 0)
+	local wall = Color3.fromRGB(196, 184, 166)
+
+	newPart({ Name = "BackWall", Size = Vector3.new(22, 12, 1), CFrame = CFrame.new(hc + Vector3.new(0, 7, -8)), Color = wall }, plot)
+	newPart({ Name = "LeftWall", Size = Vector3.new(1, 12, 16), CFrame = CFrame.new(hc + Vector3.new(-11, 7, 0)), Color = wall }, plot)
+	newPart({ Name = "RightWall", Size = Vector3.new(1, 12, 16), CFrame = CFrame.new(hc + Vector3.new(11, 7, 0)), Color = wall }, plot)
+	newPart({ Name = "FrontLeft", Size = Vector3.new(7, 12, 1), CFrame = CFrame.new(hc + Vector3.new(-7.5, 7, 8)), Color = wall }, plot)
+	newPart({ Name = "FrontRight", Size = Vector3.new(7, 12, 1), CFrame = CFrame.new(hc + Vector3.new(7.5, 7, 8)), Color = wall }, plot)
+	newPart({ Name = "DoorHeader", Size = Vector3.new(8, 3, 1), CFrame = CFrame.new(hc + Vector3.new(0, 11.5, 8)), Color = wall }, plot)
+	newPart({ Name = "Roof", Size = Vector3.new(23, 1, 17), CFrame = CFrame.new(hc + Vector3.new(0, 13.5, 0)), Color = Color3.fromRGB(150, 82, 70) }, plot)
+	newPart({ Name = "Shelf", Size = Vector3.new(18, 0.4, 1.8), CFrame = CFrame.new(hc + Vector3.new(0, 3.2, -7)), Color = Color3.fromRGB(120, 92, 64), Material = Enum.Material.Wood }, plot)
+
+	local door = newPart({
+		Name = "DoorZone",
+		Size = Vector3.new(8, 6, 1.5),
+		CFrame = CFrame.new(hc + Vector3.new(0, 4, 8)),
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+	}, plot)
+
+	local cc = c + Vector3.new(19, 0, 5)
+	newPart({ Name = "CarBody", Size = Vector3.new(11, 1.6, 4.6), CFrame = CFrame.new(cc + Vector3.new(0, 2.4, 0)), Color = Color3.fromRGB(190, 42, 52) }, plot)
+	newPart({ Name = "CarCabin", Size = Vector3.new(5, 2.4, 4.2), CFrame = CFrame.new(cc + Vector3.new(-0.8, 4.2, 0)), Color = Color3.fromRGB(60, 70, 90) }, plot)
+	local wheelColor = Color3.fromRGB(24, 24, 26)
+	newPart({ Name = "Wheel1", Size = Vector3.new(2.4, 2.4, 1.2), CFrame = CFrame.new(cc + Vector3.new(-3.4, 1.2, -2.3)), Color = wheelColor }, plot)
+	newPart({ Name = "Wheel2", Size = Vector3.new(2.4, 2.4, 1.2), CFrame = CFrame.new(cc + Vector3.new(-3.4, 1.2, 2.3)), Color = wheelColor }, plot)
+	newPart({ Name = "Wheel3", Size = Vector3.new(2.4, 2.4, 1.2), CFrame = CFrame.new(cc + Vector3.new(3.4, 1.2, -2.3)), Color = wheelColor }, plot)
+	newPart({ Name = "Wheel4", Size = Vector3.new(2.4, 2.4, 1.2), CFrame = CFrame.new(cc + Vector3.new(3.4, 1.2, 2.3)), Color = wheelColor }, plot)
+
+	local body = plot:FindFirstChild("CarBody")
+
+	local sign = newPart({
+		Name = "Sign",
+		Size = Vector3.new(14, 6, 0.6),
+		CFrame = CFrame.new(c + Vector3.new(-12, 6, 20)),
+		Color = Color3.fromRGB(38, 32, 58),
+		Material = Enum.Material.SmoothPlastic,
+	}, plot)
+	newTag(sign, "بيت " .. d.name, Color3.fromRGB(255, 232, 110), 4.6, 230)
+	newPart({ Name = "SignPost", Size = Vector3.new(1, 6, 1), CFrame = CFrame.new(c + Vector3.new(-12, 3, 20)), Color = Color3.fromRGB(70, 62, 92) }, plot)
+
+	-- أماكن اللوت
+	d.slots = { house = {}, car = {} }
+	local xs = { -6.3, -2.1, 2.1, 6.3 }
+	for i = 1, HOUSE_SLOTS do
+		d.slots.house[i] = hc + Vector3.new(xs[i], 3.4, -7)
+	end
+	d.slots.car[1] = cc + Vector3.new(3.2, 3.2, -1.2)
+	d.slots.car[2] = cc + Vector3.new(3.2, 3.2, 1.2)
+
+	-- أزرار السرقة
+	local doorPrompt = Instance.new("ProximityPrompt")
+	doorPrompt.ActionText = "اكسر وسرق"
+	doorPrompt.ObjectText = "بيت " .. d.name
+	doorPrompt.HoldDuration = 2
+	doorPrompt.MaxActivationDistance = 14
+	doorPrompt.RequiresLineOfSight = false
+	doorPrompt:SetAttribute("PlotOwner", d.owner)
+	doorPrompt:SetAttribute("LootPlace", "house")
+	doorPrompt.Parent = door
+
+	local carPrompt = Instance.new("ProximityPrompt")
+	carPrompt.ActionText = "افتح العربية"
+	carPrompt.ObjectText = "عربية " .. d.name
+	carPrompt.HoldDuration = 1.5
+	carPrompt.MaxActivationDistance = 14
+	carPrompt.RequiresLineOfSight = false
+	carPrompt:SetAttribute("PlotOwner", d.owner)
+	carPrompt:SetAttribute("LootPlace", "car")
+	carPrompt.Parent = body
+
+	plot.PrimaryPart = pad
+	plot.Parent = village
+	return plot
+end
+
+-- ---------- بيانات اللاعبين ----------
+local plots = {}
+local lastSteal = {}
+
+local function newLoot(d, def, place, slotIndex)
+	local base = d.slots[place][slotIndex]
+	local pos = base + Vector3.new(0, def.size.Y * 0.5, 0)
+	local p = newPart({
+		Name = "Loot",
+		Size = def.size,
+		CFrame = CFrame.new(pos),
+		Color = def.color,
+		CanCollide = false,
+		CanQuery = false,
+	}, d.model)
+	p:SetAttribute("LootOwner", d.owner)
+	newTag(p, def.name .. " · " .. tostring(def.value), Color3.fromRGB(255, 238, 150), 1.6, 150)
+	return { name = def.name, value = def.value, place = place, slot = slotIndex, part = p }
+end
+
+local function addLoot(d, place)
+	local count = HOUSE_SLOTS
+	if place == "car" then
+		count = CAR_SLOTS
+	end
+	for i = 1, count do
+		if d.items[place][i] == nil then
+			local def = LOOT_TYPES[math.random(1, #LOOT_TYPES)]
+			d.items[place][i] = newLoot(d, def, place, i)
+			return true
+		end
+	end
+	return false
+end
+
+local function stateFor(plr)
+	local d = plots[plr.UserId]
+	if not d then
+		return { ready = false }
+	end
+	local function pack(place)
+		local count = HOUSE_SLOTS
+		if place == "car" then
+			count = CAR_SLOTS
+		end
+		local out = {}
+		local total = 0
+		for i = 1, count do
+			local it = d.items[place][i]
+			if it and it.part and it.part.Parent then
+				out[#out + 1] = { name = it.name, value = it.value }
+				total = total + it.value
+			end
+		end
+		return out, total
+	end
+	local house, houseTotal = pack("house")
+	local car, carTotal = pack("car")
+	return {
+		ready = true,
+		name = d.name,
+		house = house,
+		car = car,
+		total = houseTotal + carTotal,
+		stolen = d.stolen,
+		stolenCount = d.stolenCount,
+		log = d.log,
+	}
+end
+
+local function doSteal(thiefName, thiefUserId, victimUserId, place)
+	local d = plots[victimUserId]
+	if not d then
+		return false, "صاحب البيت مش موجود دلوقتي"
+	end
+	local order = { place, "house", "car" }
+	local item = nil
+	local foundPlace = nil
+	for oi = 1, #order do
+		local p = order[oi]
+		local count = HOUSE_SLOTS
+		if p == "car" then
+			count = CAR_SLOTS
+		end
+		local pool = {}
+		for i = 1, count do
+			local it = d.items[p][i]
+			if it and it.part and it.part.Parent then
+				pool[#pool + 1] = it
+			end
+		end
+		if #pool > 0 then
+			item = pool[math.random(1, #pool)]
+			foundPlace = p
+			break
+		end
+	end
+	if item == nil then
+		return false, "مفيش حاجة هنا دلوقتي"
+	end
+	d.items[foundPlace][item.slot] = nil
+	item.part:Destroy()
+	local entry = {
+		item = item.name,
+		value = item.value,
+		place = foundPlace,
+		thief = thiefName,
+		time = clockText(),
+	}
+	table.insert(d.log, 1, entry)
+	while #d.log > 30 do
+		table.remove(d.log)
+	end
+	local owner = Players:GetPlayerByUserId(victimUserId)
+	if owner then
+		NotifyEvent:FireClient(owner, entry)
+		StateEvent:FireClient(owner, stateFor(owner))
+	end
+	if thiefUserId then
+		local thiefData = plots[thiefUserId]
+		if thiefData then
+			thiefData.stolen = thiefData.stolen + item.value
+			thiefData.stolenCount = thiefData.stolenCount + 1
+		end
+	end
+	return true, entry
+end
+
+local function onStealPrompt(player, d, place)
+	if not d then
+		return
+	end
+	if player.UserId == d.owner then
+		return
+	end
+	local now = os.clock()
+	local last = lastSteal[player.UserId]
+	if last and now - last < STEAL_COOLDOWN then
+		return
+	end
+	lastSteal[player.UserId] = now
+	local ok, res = doSteal(player.DisplayName, player.UserId, d.owner, place)
+	if ok then
+		NewsEvent:FireAllClients({
+			text = res.thief .. " سرق " .. res.item .. " من " .. d.name,
+			time = res.time,
+		})
+		StateEvent:FireClient(player, stateFor(player))
+	else
+		ToastEvent:FireClient(player, { text = res })
+	end
+end
+
+local function wirePrompts(d)
+	local list = d.model:GetDescendants()
+	for i = 1, #list do
+		local obj = list[i]
+		if obj:IsA("ProximityPrompt") then
+			obj.Triggered:Connect(function(player)
+				onStealPrompt(player, d, obj:GetAttribute("LootPlace"))
+			end)
+		end
+	end
+end
+
+local function freeIndex()
+	local used = {}
+	for _, d in pairs(plots) do
+		used[d.index] = true
+	end
+	local i = 1
+	while used[i] do
+		i = i + 1
+	end
+	return i
+end
+
+local function setupPlayer(player)
+	if plots[player.UserId] then
+		return
+	end
+	local d = {
+		owner = player.UserId,
+		name = player.DisplayName,
+		index = freeIndex(),
+		items = { house = {}, car = {} },
+		slots = { house = {}, car = {} },
+		stolen = 0,
+		stolenCount = 0,
+		log = {},
+	}
+	d.model = buildPlot(d)
+	plots[player.UserId] = d
+	wirePrompts(d)
+	for i = 1, HOUSE_SLOTS do
+		addLoot(d, "house")
+	end
+	for i = 1, CAR_SLOTS do
+		addLoot(d, "car")
+	end
+	local ui = nil
+	if script.Parent then
+		ui = script.Parent:FindFirstChild("LootUI")
+	end
+	if ui then
+		local copy = ui:Clone()
+		copy.Parent = player:WaitForChild("PlayerGui")
+	end
+	StateEvent:FireClient(player, stateFor(player))
+end
+
+AskEvent.OnServerEvent:Connect(function(player)
+	if plots[player.UserId] then
+		StateEvent:FireClient(player, stateFor(player))
+	end
+end)
+
+StealEvent.OnServerEvent:Connect(function(player, mode)
+	if mode ~= "demo" then
+		return
+	end
+	local ok = doSteal("لاعب تجريبي (ديمو)", nil, player.UserId, "house")
+	if not ok then
+		ToastEvent:FireClient(player, { text = "لوتك فاضي دلوقتي، استنى شوية وهيتملى تاني" })
+	end
+end)
+
+Players.PlayerAdded:Connect(setupPlayer)
+local existing = Players:GetPlayers()
+for i = 1, #existing do
+	setupPlayer(existing[i])
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	local d = plots[player.UserId]
+	if d then
+		if d.model then
+			d.model:Destroy()
+		end
+		plots[player.UserId] = nil
+	end
+end)
+
+-- إعادة تعبئة اللوت كل شوية
+task.spawn(function()
+	while true do
+		task.wait(RESTOCK_SECONDS)
+		for _, d in pairs(plots) do
+			addLoot(d, "house")
+			addLoot(d, "car")
+		end
+		local list = Players:GetPlayers()
+		for i = 1, #list do
+			if plots[list[i].UserId] then
+				StateEvent:FireClient(list[i], stateFor(list[i]))
+			end
+		end
+	end
+end)
+
+-- لو حد وقع من العالم
+task.spawn(function()
+	while true do
+		task.wait(3)
+		local list = Players:GetPlayers()
+		for i = 1, #list do
+			local char = list[i].Character
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			if hrp and hrp.Position.Y < GROUND - 15 then
+				hrp.CFrame = CFrame.new(0, GROUND + 8, 0)
+			end
+		end
+	end
+end)
+]]></ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ScreenGui" referent="RBX02">
+        <Properties>
+          <string name="Name">LootUI</string>
+          <bool name="Enabled">true</bool>
+          <bool name="ResetOnSpawn">false</bool>
+          <bool name="IgnoreGuiInset">true</bool>
+          <int name="DisplayOrder">60</int>
+        </Properties>
+      <Item class="LocalScript" referent="RBX03">
+        <Properties>
+          <string name="Name">LootUI</string>
+          <ProtectedString name="Source"><![CDATA[-- ============================================================
+--  BRMAGAWY ROBBERY  |  واجهة اللاعب (عربي - من اليمين للشمال)
+--  كل لاعب يشوف لوت بيته وعربيته هو بس.
+-- ============================================================
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local plr = Players.LocalPlayer
+local gui = script.Parent
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.DisplayOrder = 60
+
+local StateEvent = ReplicatedStorage:WaitForChild("BrmagawyLoot_State")
+local AskEvent = ReplicatedStorage:WaitForChild("BrmagawyLoot_Ask")
+local StealEvent = ReplicatedStorage:WaitForChild("BrmagawyLoot_Steal")
+local NotifyEvent = ReplicatedStorage:WaitForChild("BrmagawyLoot_Notify")
+local NewsEvent = ReplicatedStorage:WaitForChild("BrmagawyLoot_News")
+local ToastEvent = ReplicatedStorage:WaitForChild("BrmagawyLoot_Toast")
+
+local C = {
+	panel = Color3.fromRGB(34, 28, 54),
+	row = Color3.fromRGB(46, 39, 70),
+	accent = Color3.fromRGB(255, 214, 64),
+	text = Color3.fromRGB(238, 235, 248),
+	dim = Color3.fromRGB(172, 164, 194),
+	red = Color3.fromRGB(226, 92, 92),
+	blue = Color3.fromRGB(104, 168, 255),
+}
+
+local function make(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props) do
+		o[k] = v
+	end
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+-- ---------- التنبيهات ----------
+local toastHolder = make("Frame", {
+	Name = "Toasts",
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -14, 0, 14),
+	Size = UDim2.new(0, 380, 0, 0),
+	BackgroundTransparency = 1,
+}, gui)
+make("UIListLayout", {
+	Padding = UDim.new(0, 8),
+	SortOrder = Enum.SortOrder.LayoutOrder,
+	HorizontalAlignment = Enum.HorizontalAlignment.Right,
+}, toastHolder)
+
+local toastCount = 0
+local function toast(text, color)
+	toastCount = toastCount + 1
+	local f = make("Frame", {
+		Size = UDim2.new(1, 0, 0, 64),
+		BackgroundColor3 = C.panel,
+		BackgroundTransparency = 0.05,
+		BorderSizePixel = 0,
+		LayoutOrder = toastCount,
+	}, toastHolder)
+	make("UICorner", { CornerRadius = UDim.new(0, 12) }, f)
+	make("UIStroke", { Color = color, Thickness = 2 }, f)
+	make("UIPadding", {
+		PaddingTop = UDim.new(0, 8),
+		PaddingBottom = UDim.new(0, 8),
+		PaddingLeft = UDim.new(0, 12),
+		PaddingRight = UDim.new(0, 12),
+	}, f)
+	make("TextLabel", {
+		Size = UDim2.new(1, 0, 1, 0),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 17,
+		TextWrapped = true,
+		TextColor3 = C.text,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		Text = text,
+	}, f)
+	task.delay(10, function()
+		if f and f.Parent then
+			f:Destroy()
+		end
+	end)
+end
+
+-- ---------- زر الفتح ----------
+local openBtn = make("TextButton", {
+	Name = "OpenBtn",
+	AnchorPoint = Vector2.new(1, 1),
+	Position = UDim2.new(1, -16, 1, -16),
+	Size = UDim2.new(0, 168, 0, 56),
+	BackgroundColor3 = C.accent,
+	BorderSizePixel = 0,
+	Font = Enum.Font.GothamBold,
+	TextSize = 22,
+	TextColor3 = Color3.fromRGB(32, 24, 8),
+	Text = "🎒 لوتي",
+}, gui)
+make("UICorner", { CornerRadius = UDim.new(0, 14) }, openBtn)
+
+-- ---------- اللوحة ----------
+local panel = make("Frame", {
+	Name = "Panel",
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -16, 0, 84),
+	Size = UDim2.new(0, 420, 0, 560),
+	BackgroundColor3 = C.panel,
+	BorderSizePixel = 0,
+	Visible = false,
+}, gui)
+make("UICorner", { CornerRadius = UDim.new(0, 16) }, panel)
+make("UIStroke", { Color = C.accent, Thickness = 2 }, panel)
+
+local title = make("TextLabel", {
+	Size = UDim2.new(1, -72, 0, 40),
+	Position = UDim2.new(0, 60, 0, 12),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.GothamBold,
+	TextSize = 24,
+	TextColor3 = C.accent,
+	TextXAlignment = Enum.TextXAlignment.Right,
+	Text = "🎒 لوتي",
+}, panel)
+
+local closeBtn = make("TextButton", {
+	Size = UDim2.new(0, 40, 0, 40),
+	Position = UDim2.new(0, 12, 0, 12),
+	BackgroundColor3 = C.row,
+	BorderSizePixel = 0,
+	Font = Enum.Font.GothamBold,
+	TextSize = 20,
+	TextColor3 = C.text,
+	Text = "✕",
+}, panel)
+make("UICorner", { CornerRadius = UDim.new(0, 10) }, closeBtn)
+
+local nameLabel = make("TextLabel", {
+	Size = UDim2.new(1, -24, 0, 22),
+	Position = UDim2.new(0, 12, 0, 58),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.Gotham,
+	TextSize = 17,
+	TextColor3 = C.dim,
+	TextXAlignment = Enum.TextXAlignment.Right,
+	Text = "اسمك: ...",
+}, panel)
+
+local statsLabel = make("TextLabel", {
+	Size = UDim2.new(1, -24, 0, 24),
+	Position = UDim2.new(0, 12, 0, 82),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.GothamBold,
+	TextSize = 18,
+	TextColor3 = C.text,
+	TextXAlignment = Enum.TextXAlignment.Right,
+	Text = "قيمة لوتك: 0  ·  غنيمتك: 0",
+}, panel)
+
+local scroll = make("ScrollingFrame", {
+	Size = UDim2.new(1, -24, 0, 322),
+	Position = UDim2.new(0, 12, 0, 114),
+	BackgroundTransparency = 1,
+	BorderSizePixel = 0,
+	CanvasSize = UDim2.new(0, 0, 0, 0),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	ScrollBarThickness = 6,
+	ScrollBarImageColor3 = C.accent,
+	ClipsDescendants = true,
+}, panel)
+make("UIListLayout", {
+	Padding = UDim.new(0, 6),
+	SortOrder = Enum.SortOrder.LayoutOrder,
+}, scroll)
+
+local demoBtn = make("TextButton", {
+	Size = UDim2.new(1, -24, 0, 44),
+	Position = UDim2.new(0, 12, 1, -106),
+	BackgroundColor3 = Color3.fromRGB(150, 64, 150),
+	BorderSizePixel = 0,
+	Font = Enum.Font.GothamBold,
+	TextSize = 18,
+	TextColor3 = C.text,
+	Text = "جرّب إشعار السرقة (ديمو)",
+}, panel)
+make("UICorner", { CornerRadius = UDim.new(0, 12) }, demoBtn)
+
+local refreshBtn = make("TextButton", {
+	Size = UDim2.new(1, -24, 0, 40),
+	Position = UDim2.new(0, 12, 1, -54),
+	BackgroundColor3 = C.row,
+	BorderSizePixel = 0,
+	Font = Enum.Font.GothamBold,
+	TextSize = 17,
+	TextColor3 = C.text,
+	Text = "تحديث",
+}, panel)
+make("UICorner", { CornerRadius = UDim.new(0, 12) }, refreshBtn)
+
+-- ---------- رسم القوائم ----------
+local rowIndex = 0
+local function clearRows()
+	local kids = scroll:GetChildren()
+	for i = 1, #kids do
+		local c = kids[i]
+		if c:IsA("TextLabel") then
+			c:Destroy()
+		end
+	end
+	rowIndex = 0
+end
+
+local function addRow(text, color, height)
+	rowIndex = rowIndex + 1
+	local r = make("TextLabel", {
+		Size = UDim2.new(1, -6, 0, height),
+		BackgroundColor3 = C.row,
+		BackgroundTransparency = 0.25,
+		BorderSizePixel = 0,
+		Font = Enum.Font.Gotham,
+		TextSize = 17,
+		TextColor3 = color,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		LayoutOrder = rowIndex,
+		Text = text,
+	}, scroll)
+	make("UICorner", { CornerRadius = UDim.new(0, 8) }, r)
+	return r
+end
+
+local function render(state)
+	clearRows()
+	if not state or not state.ready then
+		addRow("جاري التحميل...", C.dim, 34)
+		return
+	end
+	nameLabel.Text = "اسمك: " .. tostring(state.name)
+	statsLabel.Text = "قيمة لوتك: " .. tostring(state.total) .. "  ·  غنيمتك: " .. tostring(state.stolen)
+	addRow("🏠 البيت", C.accent, 32)
+	if #state.house == 0 then
+		addRow("فاضي دلوقتي — هيتملى لوحده", C.dim, 28)
+	else
+		for i = 1, #state.house do
+			addRow(state.house[i].name .. "  ·  " .. tostring(state.house[i].value), C.text, 28)
+		end
+	end
+	addRow("🚗 العربية", C.accent, 32)
+	if #state.car == 0 then
+		addRow("فاضية دلوقتي — هتتملى لوحدها", C.dim, 28)
+	else
+		for i = 1, #state.car do
+			addRow(state.car[i].name .. "  ·  " .. tostring(state.car[i].value), C.text, 28)
+		end
+	end
+	addRow("📋 اللي اتسرق منك", C.accent, 32)
+	if #state.log == 0 then
+		addRow("لسه محدش سرق منك", C.dim, 28)
+	else
+		local shown = #state.log
+		if shown > 8 then
+			shown = 8
+		end
+		for i = 1, shown do
+			local e = state.log[i]
+			local where = "البيت"
+			if e.place == "car" then
+				where = "العربية"
+			end
+			addRow(tostring(e.thief) .. " خد " .. tostring(e.item) .. " من " .. where .. " · " .. tostring(e.time), C.red, 28)
+		end
+	end
+end
+
+-- ---------- الأحداث ----------
+openBtn.Activated:Connect(function()
+	panel.Visible = not panel.Visible
+	if panel.Visible then
+		AskEvent:FireServer()
+	end
+end)
+
+closeBtn.Activated:Connect(function()
+	panel.Visible = false
+end)
+
+demoBtn.Activated:Connect(function()
+	StealEvent:FireServer("demo")
+end)
+
+refreshBtn.Activated:Connect(function()
+	AskEvent:FireServer()
+end)
+
+StateEvent.OnClientEvent:Connect(render)
+
+NotifyEvent.OnClientEvent:Connect(function(entry)
+	local where = "البيت"
+	if entry.place == "car" then
+		where = "العربية"
+	end
+	toast("⚠️ " .. tostring(entry.thief) .. " خد " .. tostring(entry.item) .. " من " .. where .. "\nالساعة " .. tostring(entry.time), C.red)
+	AskEvent:FireServer()
+end)
+
+NewsEvent.OnClientEvent:Connect(function(msg)
+	toast("📢 " .. tostring(msg.text) .. "\nالساعة " .. tostring(msg.time), C.blue)
+end)
+
+ToastEvent.OnClientEvent:Connect(function(msg)
+	toast("ℹ️ " .. tostring(msg.text), C.accent)
+end)
+
+-- ---------- إخفاء لوت الناس التانية ----------
+local function applyVisibility()
+	local root = Workspace:FindFirstChild("BrmagawyRobberyVillage")
+	if not root then
+		return
+	end
+	local list = root:GetDescendants()
+	for i = 1, #list do
+		local obj = list[i]
+		if obj:IsA("BasePart") then
+			local owner = obj:GetAttribute("LootOwner")
+			if owner ~= nil then
+				local mine = (owner == plr.UserId)
+				local tag = obj:FindFirstChild("Tag")
+				if mine then
+					obj.Transparency = 0
+					if tag then
+						tag.Enabled = true
+					end
+				else
+					obj.Transparency = 1
+					if tag then
+						tag.Enabled = false
+					end
+				end
+			end
+		end
+		if obj:IsA("ProximityPrompt") then
+			local plotOwner = obj:GetAttribute("PlotOwner")
+			if plotOwner ~= nil then
+				obj.Enabled = (plotOwner ~= plr.UserId)
+			end
+		end
+	end
+end
+
+task.spawn(function()
+	while true do
+		applyVisibility()
+		task.wait(1.5)
+	end
+end)
+
+AskEvent:FireServer()
+
+task.delay(5, function()
+	local list = Players:GetPlayers()
+	if #list > 1 then
+		toast("روح لبيت حد تاني واضغط زر «اكسر وسرق»", C.accent)
+	else
+		toast("انت لوحدك دلوقتي. اضغط «لوتي» وبعدها زر الديمو عشان تشوف الإشعار", C.accent)
+	end
+end)
+]]></ProtectedString>
+        </Properties>
+      </Item>
+      </Item>
+  </Item>
+</roblox>
