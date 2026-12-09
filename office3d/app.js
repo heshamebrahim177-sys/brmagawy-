@@ -92,7 +92,7 @@
   }
 
   /* ---------- data: real work from the office board and the channel ---------- */
-  var DATA_V = 7;
+  var DATA_V = 8;
   var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
 
   // المهام الحقيقية: كارت لوحة المكتب + الشغل اللي كل واحد عليه دلوقتي
@@ -104,7 +104,7 @@
 
     var depts = [
       { id: 'production', name: 'الإنتاج', desc: 'سكربت وصوت كل شورت', leadId: 'beto', color: '#7c5cff', hidden: false, demo: false },
-      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: 'jiro', color: '#4dd4ff', hidden: false, demo: false },
+      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: '', color: '#4dd4ff', hidden: false, demo: false },
       { id: 'publishing', name: 'النشر', desc: 'يوتيوب وإنستجرام والجدولة', leadId: 'king', color: '#e6ff00', hidden: false, demo: false },
       { id: 'office', name: 'المكتب', desc: 'اللوحة والقرارات', leadId: 'hesham', color: '#a855f7', hidden: false, demo: false },
       { id: 'marketing', name: 'التسويق والمبيعات', desc: 'الوصول والنمو وأي عميل جديد', leadId: 'hesham', color: '#ff8a3d', hidden: true, demo: false }
@@ -127,13 +127,8 @@
         lastUpdate: now, demo: false
       },
       {
-        id: 'jimmy', name: 'جيمي', role: 'مراجعة كل حاجة مع بيتو وكينج وجيرو', dept: 'office', type: 'ai',
-        color: '#4dd4ff', resp: ['مراجعة كل حاجة مع بيتو وكينج وجيرو', 'تجهيز خطة النشر'],
-        lastUpdate: now, demo: false
-      },
-      {
-        id: 'jiro', name: 'جيرو', role: 'توليد الصور والبرومتات', dept: 'editing', type: 'ai',
-        color: '#ff8a3d', resp: ['توليد الصور والبرومتات'],
+        id: 'jimmy', name: 'جيمي', role: 'مراجعة كل حاجة مع بيتو وكينج', dept: 'office', type: 'ai',
+        color: '#4dd4ff', resp: ['مراجعة كل حاجة مع بيتو وكينج', 'تجهيز خطة النشر'],
         lastUpdate: now, demo: false
       }
     ];
@@ -166,6 +161,12 @@
     }
     if (v < 4) {
       (s.members || []).forEach(function (m) { if (m.id === 'beto' && m.dept === 'office') m.dept = 'production'; });
+    }
+    if (v < 8) {
+      s.members = (s.members || []).filter(function (m) { return m.id !== 'jiro'; });
+      (s.tasks || []).forEach(function (t) { if (t.ownerId === 'jiro') t.ownerId = ''; });
+      (s.depts || []).forEach(function (dd) { if (dd.leadId === 'jiro') dd.leadId = ''; });
+      if (s.chainOverrides) Object.keys(s.chainOverrides).forEach(function (k) { if (s.chainOverrides[k] === 'jiro') delete s.chainOverrides[k]; });
     }
     var have = {};
     (s.tasks || []).forEach(function (t) { have[t.id] = 1; });
@@ -258,15 +259,13 @@
   var WHO_TO_MEMBER = {
     'صاحب القناة': 'hesham', 'هشام': 'hesham', 'المدير': 'hesham',
     'بيتو': 'beto', 'Gemini': 'jimmy', 'جيمي': 'jimmy', 'Jimmy': 'jimmy',
-    'كينج': 'king', 'King': 'king', 'شغال النشر': 'king',
-    'جيرو': 'jiro', 'Jiro': 'jiro'
+    'كينج': 'king', 'King': 'king', 'شغال النشر': 'king'
   };
 
-  function ownerFromWho(who) { return WHO_TO_MEMBER[String(who || '').trim()] || 'hesham'; }
+  function ownerFromWho(who) { return WHO_TO_MEMBER[String(who || '').trim()] || ''; }
 
   function deptForOwner(id) {
     if (id === 'king') return 'publishing';
-    if (id === 'jiro') return 'editing';
     if (id === 'beto') return 'production';
     return 'office';
   }
@@ -403,6 +402,34 @@
     });
   }
 
+  function whoLabelFor(ownerId, deptId) {
+    return ownerId ? memberName(ownerId) : ('قسم ' + deptName(deptId));
+  }
+
+  function boardUpdateCard(cardId, f) {
+    return boardWrite(function (st) {
+      var now = isoUtc();
+      (st.added || []).forEach(function (c, i) {
+        if (c && c.id === cardId) {
+          var r = Object.assign({}, c);
+          if (f.who !== undefined) r.who = f.who;
+          if (f.tag !== undefined) r.tag = f.tag;
+          if (f.due !== undefined) { if (f.due) r.due = f.due; else delete r.due; }
+          st.added[i] = r;
+        }
+      });
+      if (f.title !== undefined) { st.edits['t:' + cardId] = f.title; st.et['t:' + cardId] = now; }
+      if (f.note !== undefined) { st.edits['n:' + cardId] = f.note; st.et['n:' + cardId] = now; }
+      if (f.col !== undefined) { st.moves[cardId] = f.col; st.mt[cardId] = now; }
+    });
+  }
+
+  function boardDeleteCard(cardId) {
+    return boardWrite(function (st) {
+      if (st.deleted.indexOf(cardId) < 0) st.deleted.push(cardId);
+    });
+  }
+
   function boardMove(cardId, col) {
     return boardWrite(function (st) {
       st.moves[cardId] = col;
@@ -502,7 +529,7 @@
     var d = deptById(deptId);
     if (d && d.leadId && memberById(d.leadId)) return d.leadId;
     for (var i = 0; i < state.members.length; i++) if (state.members[i].dept === deptId) return state.members[i].id;
-    return state.members[0] ? state.members[0].id : '';
+    return '';
   }
 
   function chainOwnerFor(task, deptId) {
@@ -523,19 +550,20 @@
     if (!nextDept) { toast('آخر مرحلة، مفيش مهمة جديدة'); return; }
     var ownerId = chainOwnerFor(task, nextDept);
     var title = task.title + ' — ' + deptName(nextDept);
-    var note = 'جاية من ' + memberName(task.ownerId) + ' بعد ما خلّص «' + task.title + '»';
+    var whoLabel = ownerId ? memberName(ownerId) : ('قسم ' + deptName(nextDept));
+    var note = 'جاية من ' + (task.ownerId ? memberName(task.ownerId) : ('قسم ' + deptName(task.dept))) + ' بعد ما خلّص «' + task.title + '»';
     var due = chainDue();
     task.history = task.history || [];
     task.history.push({
       at: nowISO(), fromDept: task.dept, toDept: nextDept,
-      by: memberName(task.ownerId), delivered: task.output || '', next: memberName(ownerId)
+      by: memberName(task.ownerId), delivered: task.output || '', next: whoLabel
     });
     save(true);
-    boardAddCard({ title: title, tag: deptName(nextDept), who: memberName(ownerId), note: note, due: due, col: 'new' })
+    boardAddCard({ title: title, tag: deptName(nextDept), who: whoLabel, note: note, due: due, col: 'new' })
       .then(function (ok) {
         if (ok) {
           boardPull();
-          toast('اتعملت مهمة لـ ' + memberName(ownerId) + ' في ' + deptName(nextDept));
+          toast('اتعملت مهمة لـ ' + whoLabel + ' في ' + deptName(nextDept));
         } else {
           var id = 'chain-' + task.id + '-' + nextDept;
           if (!taskById(id)) {
@@ -919,8 +947,9 @@
       var nxOwner = chainOwnerFor(t, nx);
       html += '<div class="note">السلسلة: ' + esc(chainStages().map(deptName).join(' ← ')) + '</div>' +
         '<div class="row"><span class="grow"><span class="ttl">' + esc(deptName(nx)) + '</span>' +
-        '<span class="sub">لما تخلص، بتتعمل مهمة لـ ' + esc(memberName(nxOwner)) + ' ميعادها ' + esc(fmtDate(new Date(chainDue()))) + '</span></span></div>' +
+        '<span class="sub">لما تخلص، بتتعمل مهمة لـ ' + esc(nxOwner ? memberName(nxOwner) : 'قسم ' + deptName(nx)) + ' ميعادها ' + esc(fmtDate(new Date(chainDue()))) + '</span></span></div>' +
         '<div class="field"><label for="chain-owner">المسؤول بعدها</label><select id="chain-owner">' +
+        '<option value=""' + (!nxOwner ? ' selected' : '') + '>القسم (من غير شخص)</option>' +
         state.members.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === nxOwner ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('') +
         '</select></div>' +
         '<button class="btn sm" type="button" data-act="set-chain-owner" data-id="' + esc(t.id) + '">احفظ المسؤول</button>';
@@ -936,7 +965,7 @@
 
   /* ---------- forms ---------- */
   function memberOptions(selected) {
-    return state.members.map(function (m) {
+    return '<option value=""' + (!selected ? ' selected' : '') + '>من غير مسؤول (القسم)</option>' + state.members.map(function (m) {
       return '<option value="' + esc(m.id) + '"' + (m.id === selected ? ' selected' : '') + '>' + esc(m.name) + '</option>';
     }).join('');
   }
@@ -1064,8 +1093,31 @@
         output: val('t-output').trim(),
         updatedAt: nowISO()
       };
+      if (t && t.sourceId) {
+        var fields = {
+          title: payload.title, note: payload.output || t.note || '', col: payload.status,
+          who: whoLabelFor(payload.ownerId, payload.dept), tag: deptName(payload.dept), due: payload.due || ''
+        };
+        closeModal();
+        toast('بيتحفظ على لوحة المكتب…');
+        boardUpdateCard(t.sourceId, fields).then(function (ok) {
+          toast(ok ? 'اتحفظ على لوحة المكتب' : 'ماتحفظش، المكتب مش متاح دلوقتي');
+          if (taskById(t.id)) openTask(t.id);
+        });
+        return;
+      }
       if (t) {
         Object.keys(payload).forEach(function (k) { t[k] = payload[k]; });
+      } else if (!id) {
+        closeModal();
+        toast('بيتضاف على لوحة المكتب…');
+        boardAddCard({
+          title: payload.title, tag: deptName(payload.dept), who: whoLabelFor(payload.ownerId, payload.dept),
+          note: payload.output || '', due: payload.due || '', col: payload.status || 'new'
+        }).then(function (ok) {
+          toast(ok ? 'اتضافت على لوحة المكتب' : 'ماتضافتش، المكتب مش متاح دلوقتي. جرب تاني');
+        });
+        return;
       } else {
         payload.id = uid('task');
         payload.demo = false;
@@ -1084,8 +1136,15 @@
     'del-task': function (el) {
       var id = el.getAttribute('data-id');
       if (!window.confirm('نمسح المهمة دي؟')) return;
-      state.tasks = state.tasks.filter(function (t) { return t.id !== id; });
+      var dt = taskById(id);
       closeSheet();
+      if (dt && dt.sourceId) {
+        boardDeleteCard(dt.sourceId).then(function (ok) {
+          toast(ok ? 'اتمسحت من لوحة المكتب' : 'ماتمسحتش، المكتب مش متاح دلوقتي');
+        });
+        return;
+      }
+      state.tasks = state.tasks.filter(function (t) { return t.id !== id; });
       save(); render();
       toast('اتمسحت');
     },
@@ -1115,7 +1174,7 @@
       state.chainOverrides = state.chainOverrides || {};
       state.chainOverrides[t.id] = val('chain-owner');
       save(); openTask(t.id);
-      toast('تمام، الخطوة الجاية بقت لـ ' + memberName(state.chainOverrides[t.id]));
+      toast('تمام، الخطوة الجاية اتحفظت');
     },
     'handoff': function (el) { handoffForm(taskById(el.getAttribute('data-id'))); },
     'save-handoff': function (el) {
