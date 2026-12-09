@@ -98,7 +98,7 @@ window.Office3D = (function () {
     var width = opts.width || 5;
     var geo = new THREE.PlaneGeometry(width, width * (c.height / c.width));
     var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
-    mesh.rotation.set(-Math.PI / 2, 0, Math.PI);
+    mesh.rotation.set(-Math.PI / 2, 0, 0);
     mesh.userData.ownTex = tex;
     return mesh;
   }
@@ -164,10 +164,10 @@ window.Office3D = (function () {
     // reception
     var deskMat = new THREE.MeshStandardMaterial({ color: 0x2a1650, roughness: 0.6, metalness: 0.3 });
     var reception = new THREE.Mesh(new THREE.BoxGeometry(6, 1.1, 1.7), deskMat);
-    reception.position.set(-7.5, 0.55, 9.6);
+    reception.position.set(-7.2, 0.55, 8.6);
     scene.add(reception);
     var recLabel = makeLabel('الاستقبال', { font: 44, color: '#e3d9f7', scale: 1.5 });
-    recLabel.position.set(-7.5, 2.5, 9.6);
+    recLabel.position.set(-7.2, 2.4, 8.6);
     scene.add(recLabel);
 
     // meeting room
@@ -313,8 +313,8 @@ window.Office3D = (function () {
       desk.position.set(zx, 0, zz - 1.9);
       world.add(desk);
 
-      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', width: 5.4 });
-      lbl.position.set(zx, 0.16, zz + 2.5);
+      var lbl = makeFlatLabel(dept.name, { color: dept.color || '#ffffff', width: 5.6 });
+      lbl.position.set(zx, 0.17, zz + 2.4);
       world.add(lbl);
     });
 
