@@ -249,6 +249,7 @@
         title: ed['t:' + c.id] || c.title || '',
         note: ed['n:' + c.id] || c.note || '',
         who: c.who || '',
+        tag: c.tag || '',
         col: (st.moves || {})[c.id] || c.col || 'new',
         due: c.due || ''
       });
