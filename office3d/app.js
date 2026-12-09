@@ -92,7 +92,7 @@
   }
 
   /* ---------- data: real work from the office board and the channel ---------- */
-  var DATA_V = 8;
+  var DATA_V = 9;
   var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
 
   // المهام الحقيقية: كارت لوحة المكتب + الشغل اللي كل واحد عليه دلوقتي
@@ -104,7 +104,7 @@
 
     var depts = [
       { id: 'production', name: 'الإنتاج', desc: 'سكربت وصوت كل شورت', leadId: 'beto', color: '#7c5cff', hidden: false, demo: false },
-      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: '', color: '#4dd4ff', hidden: false, demo: false },
+      { id: 'editing', name: 'المونتاج', desc: 'قص وتجميع الشورت ٩٠ ثانية', leadId: 'jiro', color: '#4dd4ff', hidden: false, demo: false },
       { id: 'publishing', name: 'النشر', desc: 'يوتيوب وإنستجرام والجدولة', leadId: 'king', color: '#e6ff00', hidden: false, demo: false },
       { id: 'office', name: 'المكتب', desc: 'اللوحة والقرارات', leadId: 'hesham', color: '#a855f7', hidden: false, demo: false },
       { id: 'marketing', name: 'التسويق والمبيعات', desc: 'الوصول والنمو وأي عميل جديد', leadId: 'hesham', color: '#ff8a3d', hidden: true, demo: false }
@@ -114,22 +114,27 @@
       {
         id: 'hesham', name: 'هشام', role: 'المالك — القرار النهائي', dept: 'office', type: 'owner',
         color: '#e6ff00', resp: ['الموافقة على كل شورت قبل النشر', 'مراجعة خطة الأسبوع', 'أي ربط أو مصاريف جديدة'],
-        lastUpdate: now, demo: false
+        lastUpdate: '', demo: false
       },
       {
         id: 'king', name: 'كينج', role: 'توزيع الشغل والنشر على يوتيوب وإنستجرام', dept: 'publishing', type: 'ai',
         color: '#a855f7', resp: ['توزيع الشغل على الفريق', 'النشر على يوتيوب وإنستجرام'],
-        lastUpdate: now, demo: false
+        lastUpdate: '', demo: false
       },
       {
         id: 'beto', name: 'بيتو', role: 'الاقتراحات والتخطيط', dept: 'production', type: 'persona',
         color: '#7c5cff', resp: ['الاقتراحات والتخطيط'],
-        lastUpdate: now, demo: false
+        lastUpdate: '', demo: false
       },
       {
-        id: 'jimmy', name: 'جيمي', role: 'مراجعة كل حاجة مع بيتو وكينج', dept: 'office', type: 'ai',
-        color: '#4dd4ff', resp: ['مراجعة كل حاجة مع بيتو وكينج', 'تجهيز خطة النشر'],
-        lastUpdate: now, demo: false
+        id: 'jimmy', name: 'جيمي', role: 'مراجعة كل حاجة مع بيتو وكينج وجيرو', dept: 'office', type: 'ai',
+        color: '#4dd4ff', resp: ['مراجعة كل حاجة مع بيتو وكينج وجيرو', 'تجهيز خطة النشر'],
+        lastUpdate: '', demo: false
+      },
+      {
+        id: 'jiro', name: 'جيرو', role: 'توليد الصور والبرومتات', dept: 'editing', type: 'ai',
+        color: '#ff8a3d', resp: ['توليد الصور والبرومتات', 'برومتات الصور اللي بتبقى صورة مصغرة'],
+        lastUpdate: '', demo: false
       }
     ];
 
@@ -162,11 +167,9 @@
     if (v < 4) {
       (s.members || []).forEach(function (m) { if (m.id === 'beto' && m.dept === 'office') m.dept = 'production'; });
     }
-    if (v < 8) {
-      s.members = (s.members || []).filter(function (m) { return m.id !== 'jiro'; });
-      (s.tasks || []).forEach(function (t) { if (t.ownerId === 'jiro') t.ownerId = ''; });
-      (s.depts || []).forEach(function (dd) { if (dd.leadId === 'jiro') dd.leadId = ''; });
-      if (s.chainOverrides) Object.keys(s.chainOverrides).forEach(function (k) { if (s.chainOverrides[k] === 'jiro') delete s.chainOverrides[k]; });
+    if (v < 9) {
+      (s.members || []).forEach(function (m) { m.lastUpdate = ''; });
+      (s.depts || []).forEach(function (dd) { if (dd.id === 'editing' && !dd.leadId) dd.leadId = 'jiro'; });
     }
     var have = {};
     (s.tasks || []).forEach(function (t) { have[t.id] = 1; });
@@ -260,13 +263,15 @@
   var WHO_TO_MEMBER = {
     'صاحب القناة': 'hesham', 'هشام': 'hesham', 'المدير': 'hesham',
     'بيتو': 'beto', 'Gemini': 'jimmy', 'جيمي': 'jimmy', 'Jimmy': 'jimmy',
-    'كينج': 'king', 'King': 'king', 'شغال النشر': 'king'
+    'كينج': 'king', 'King': 'king', 'شغال النشر': 'king',
+    'جيرو': 'jiro', 'Jiro': 'jiro'
   };
 
   function ownerFromWho(who) { return WHO_TO_MEMBER[String(who || '').trim()] || ''; }
 
   function deptForOwner(id) {
     if (id === 'king') return 'publishing';
+    if (id === 'jiro') return 'editing';
     if (id === 'beto') return 'production';
     return 'office';
   }
@@ -721,7 +726,7 @@
         '<span class="dot" style="width:14px;height:14px;border-radius:50%;margin-top:5px;background:' + esc(m.color) + '"></span>' +
         '<span class="grow"><span class="ttl">' + esc(m.name) + ' <span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span></span>' +
         '<span class="sub">' + esc(m.role) + '</span>' +
-        '<span class="sub">' + esc(deptName(m.dept)) + ' · شغال على ' + open.length + ' مهمة · آخر تحديث ' + esc(relTime(m.lastUpdate)) + '</span></span>' +
+        '<span class="sub">' + esc(deptName(m.dept)) + ' · شغال على ' + open.length + ' مهمة' + (m.lastUpdate ? ' · آخر تحديث ' + esc(relTime(m.lastUpdate)) : '') + '</span></span>' +
         (m.demo ? '<span class="badge demo">تجريبي</span>' : '') +
       '</button>';
     });
@@ -854,7 +859,7 @@
     var html = sheetHead(esc(m.name) + ' <span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span>', esc(m.role));
     html += '<dl class="kv">' +
       '<dt>القسم</dt><dd>' + esc(deptName(m.dept)) + '</dd>' +
-      '<dt>آخر تحديث</dt><dd>' + esc(relTime(m.lastUpdate)) + '</dd>' +
+      (m.lastUpdate ? '<dt>آخر تحديث</dt><dd>' + esc(relTime(m.lastUpdate)) + '</dd>' : '') +
       '<dt>مهام مفتوحة</dt><dd>' + open.length + '</dd>' +
       '</dl>';
     html += '<div class="block"><h4>المسؤوليات</h4><ul class="clean">' +
