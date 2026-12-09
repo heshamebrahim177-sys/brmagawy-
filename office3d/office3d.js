@@ -12,7 +12,7 @@ window.Office3D = (function () {
   var avatars = [];
   var boardTex = null, boardCanvas = null;
   var active = false, raf = null;
-  var cam = { theta: -0.62, phi: 0.9, radius: 36, tx: 0, ty: 0.8, tz: 1.4 };
+  var cam = { theta: -0.62, phi: 0.88, radius: 34, tx: 0, ty: 0.7, tz: 0.4 };
   var goal = null;
   var pointers = {}, drag = null, pinchStart = 0, radiusStart = 0;
   var zonePos = {};
@@ -286,7 +286,7 @@ window.Office3D = (function () {
       desk.position.set(zx, 0, zz - 1.9);
       world.add(desk);
 
-      var lbl = makeLabel(dept.name, { font: 52, color: '#ffffff', border: 'rgba(255,255,255,0.3)', scale: 1.9 });
+      var lbl = makeLabel(dept.name, { font: 56, color: dept.color || '#ffffff', border: 'rgba(255,255,255,0.28)', scale: 2.3 });
       lbl.position.set(zx, 2.5, zz - 3.3);
       world.add(lbl);
     });
@@ -333,7 +333,7 @@ window.Office3D = (function () {
     g.add(body); g.add(head); g.add(ring);
     pickables.push(body); pickables.push(head); pickables.push(ring);
 
-    var lbl = makeLabel(m.name, { font: 48, color: '#ffffff', bg: 'rgba(10,4,20,0.85)', scale: 1.3 });
+    var lbl = makeLabel(m.name, { font: 48, color: '#ffffff', bg: 'rgba(10,4,20,0.85)', scale: 1.1 });
     lbl.position.set(0, 2.9, 0);
     g.add(lbl);
 
@@ -441,7 +441,7 @@ window.Office3D = (function () {
     goal = { theta: cam.theta, phi: 0.82, radius: 20, tx: p.x, ty: 0.9, tz: p.z };
   }
   function overview() {
-    goal = { theta: -0.62, phi: 0.9, radius: 36, tx: 0, ty: 0.8, tz: 1.4 };
+    goal = { theta: -0.62, phi: 0.88, radius: 34, tx: 0, ty: 0.7, tz: 0.4 };
   }
 
   function tick() {
