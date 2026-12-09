@@ -92,124 +92,12 @@
   }
 
   /* ---------- data: real work from the office board and the channel ---------- */
-  var DATA_V = 5;
+  var DATA_V = 7;
   var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
 
   // المهام الحقيقية: كارت لوحة المكتب + الشغل اللي كل واحد عليه دلوقتي
-  function importedTasks() {
-    var now = nowISO();
-    function at(h, m, off) {
-      var d = new Date();
-      d.setDate(d.getDate() + (off || 0));
-      d.setHours(h, m, 0, 0);
-      return isoLocal(d);
-    }
-    function t(o) {
-      o.project = 'برمجاوي';
-      o.demo = false;
-      o.history = [];
-      o.createdAt = now;
-      o.updatedAt = now;
-      return o;
-    }
-    return [
-      t({
-        id: 'board-ugemini17963846289050',
-        title: 'تجهيز خطة النشر',
-        dept: 'publishing',
-        ownerId: 'jimmy',
-        due: null,
-        status: 'new',
-        output: 'خطة نشر فيها التايم لاين ومهمة كل واحد في الفريق',
-        source: 'لوحة المكتب',
-        sourceId: 'ugemini17963846289050'
-      }),
-      t({
-        id: 'real-verify-id',
-        title: 'إنهاء التحقق من الهوية في يوتيوب',
-        dept: 'office',
-        ownerId: 'hesham',
-        due: null,
-        status: 'doing',
-        output: 'التحقق مقبول',
-        source: 'شغل القناة'
-      }),
-      t({
-        id: 'real-l39-l43',
-        title: 'نشر الخمسة L39-L43 على يوتيوب في مواعيدهم',
-        dept: 'publishing',
-        ownerId: 'king',
-        due: at(10, 0, 1),
-        status: 'new',
-        output: 'الخمسة ظاهرين على القناة ١٠ و١٢ و٢ و٤ و٦ يوم ١٠ ديسمبر',
-        source: 'شغل القناة'
-      }),
-      t({
-        id: 'real-covers',
-        title: 'كوفر الدرس ٣٦ المكسور وكوفر الدرس الطويل',
-        dept: 'editing',
-        ownerId: 'king',
-        due: at(12, 0, 0),
-        status: 'doing',
-        output: 'كوفر جديد متأكد من ظهوره على الفيديو',
-        source: 'شغل القناة'
-      }),
-      t({
-        id: 'real-numbers',
-        title: 'أرقام يوتيوب وإنستجرام اليومية',
-        dept: 'publishing',
-        ownerId: 'king',
-        due: at(22, 30, 0),
-        status: 'new',
-        output: 'أرقام اليوم على المنصتين: مشاهدات ومتابعين',
-        source: 'شغل القناة'
-      }),
-      t({
-        id: 'real-review-hq',
-        title: 'مراجعة المقر ثلاثي الأبعاد وأي شغل جديد قبل ما يطلع',
-        dept: 'office',
-        ownerId: 'beto',
-        due: null,
-        status: 'new',
-        output: 'ملاحظات مكتوبة أو موافقة',
-        source: 'شغل القناة'
-      }),
-      t({
-        id: 'board-u1795955807374',
-        title: 'سلسلة تطوير الألعاب: الحلقة ٢',
-        dept: 'production',
-        ownerId: 'beto',
-        due: null,
-        status: 'done',
-        output: 'حلقة تطوير الألعاب ٢',
-        source: 'لوحة المكتب',
-        sourceId: 'u1795955807374'
-      }),
-      t({
-        id: 'board-u1795955807375',
-        title: 'سلسلة تطوير الألعاب: حلقة كل يوم (3 دقايق)',
-        dept: 'production',
-        ownerId: 'beto',
-        due: null,
-        status: 'review',
-        output: 'حلقة ٣ دقايق جاهزة للمراجعة',
-        source: 'لوحة المكتب',
-        sourceId: 'u1795955807375'
-      }),
-      t({
-        id: 'board-u1796149291862',
-        title: 'الكل يساعد كينج',
-        dept: 'office',
-        ownerId: 'hesham',
-        due: null,
-        status: 'doing',
-        output: '',
-        note: 'Gemini: يا كينج، قولي إيه أكتر حاجة معطلة الدنيا حالياً عشان نبدأ ننجزها سوا؟ | Gemini: في انتظار رد كينج على الرسالة عشان نبدأ نتحرك في اللعبة ونظبط النشر. | Gemini: يا كينج، المدير بيسأل، رديت عليا ولا لسه عشان ندوس في اللعبة؟ | Gemini: يا كينج، المدير بيسأل إيه الجديد؟ في حاجة معطلة ولا نبدأ؟',
-        source: 'لوحة المكتب',
-        sourceId: 'u1796149291862'
-      })
-    ];
-  }
+  // مفيش مهام مكتوبة جوه التطبيق: لوحة المكتب هي المصدر الوحيد
+  function importedTasks() { return []; }
 
   function seed() {
     var now = nowISO();
@@ -260,6 +148,7 @@
       members: members,
       depts: depts,
       tasks: importedTasks(),
+      chainOverrides: {},
       meta: { createdAt: now, savedAt: now }
     };
   }
@@ -270,6 +159,11 @@
     var v = s.v || 1;
     if (v >= DATA_V) return s;
     if (v < 2) s.tasks = (s.tasks || []).filter(function (t) { return !t.demo; });
+    if (v < 7) {
+      s.tasks = (s.tasks || []).filter(function (t) {
+        return !(String(t.id).indexOf('board-') === 0 || String(t.id).indexOf('real-') === 0);
+      });
+    }
     if (v < 4) {
       (s.members || []).forEach(function (m) { if (m.id === 'beto' && m.dept === 'office') m.dept = 'production'; });
     }
@@ -288,6 +182,7 @@
       if (!found) s.members.push(r);
     });
     (s.depts || []).forEach(function (dd) { dd.demo = false; });
+    if (!s.chainOverrides) s.chainOverrides = {};
     s.v = DATA_V;
     return s;
   }
@@ -353,7 +248,8 @@
         title: ed['t:' + c.id] || c.title || '',
         note: ed['n:' + c.id] || c.note || '',
         who: c.who || '',
-        col: (st.moves || {})[c.id] || c.col || 'new'
+        col: (st.moves || {})[c.id] || c.col || 'new',
+        due: c.due || ''
       });
     });
     return out;
@@ -375,6 +271,11 @@
     return 'office';
   }
 
+  function deptFromTag(tag) {
+    for (var i = 0; i < state.depts.length; i++) if (state.depts[i].name === tag) return state.depts[i].id;
+    return '';
+  }
+
   function taskFromCard(card) {
     var id = 'board-' + card.id;
     var old = taskById(id);
@@ -383,9 +284,9 @@
       id: id,
       title: card.title,
       project: (old && old.project) || 'برمجاوي',
-      dept: (old && old.dept) || deptForOwner(owner),
+      dept: deptFromTag(card.tag) || (old && old.dept) || deptForOwner(owner),
       ownerId: owner,
-      due: old ? old.due : null,
+      due: card.due || (old ? old.due : null),
       status: ['new', 'doing', 'review', 'done'].indexOf(card.col) >= 0 ? card.col : 'new',
       output: old ? old.output : '',
       note: card.note || '',
@@ -487,6 +388,21 @@
     }).catch(function () { boardSyncLabel(false); return false; });
   }
 
+  function boardAddCard(card) {
+    return boardWrite(function (st) {
+      st.added = st.added || [];
+      var id = card.id || ('u' + Date.now());
+      var rec = { id: id, title: card.title, tag: card.tag, who: card.who, col: card.col || 'new' };
+      if (card.note) rec.note = card.note;
+      if (card.due) rec.due = card.due;
+      var found = false;
+      for (var i = 0; i < st.added.length; i++) {
+        if (st.added[i] && st.added[i].id === id) { st.added[i] = Object.assign({}, st.added[i], rec); found = true; }
+      }
+      if (!found) st.added.push(rec);
+    });
+  }
+
   function boardMove(cardId, col) {
     return boardWrite(function (st) {
       st.moves[cardId] = col;
@@ -568,6 +484,75 @@
   function deptName(id) { var d = deptById(id); return d ? d.name : 'بدون قسم'; }
   function memberName(id) { var m = memberById(id); return m ? m.name : 'من غير مسؤول'; }
   function deptColor(id) { var d = deptById(id); return d ? d.color : '#7c5cff'; }
+  var CHAIN = ['production', 'editing', 'publishing', 'marketing'];
+
+  function chainStages() {
+    var vis = visibleDepts().map(function (d) { return d.id; });
+    return CHAIN.filter(function (id) { return vis.indexOf(id) >= 0; });
+  }
+
+  function chainNext(deptId) {
+    var seq = chainStages();
+    var i = seq.indexOf(deptId);
+    if (i === -1 || i + 1 >= seq.length) return null;
+    return seq[i + 1];
+  }
+
+  function deptLead(deptId) {
+    var d = deptById(deptId);
+    if (d && d.leadId && memberById(d.leadId)) return d.leadId;
+    for (var i = 0; i < state.members.length; i++) if (state.members[i].dept === deptId) return state.members[i].id;
+    return state.members[0] ? state.members[0].id : '';
+  }
+
+  function chainOwnerFor(task, deptId) {
+    var ov = state.chainOverrides && state.chainOverrides[task.id];
+    if (ov && memberById(ov)) return ov;
+    return deptLead(deptId);
+  }
+
+  function chainDue() {
+    var d = new Date();
+    if (d.getHours() >= 18) d.setDate(d.getDate() + 1);
+    d.setHours(18, 0, 0, 0);
+    return isoLocal(d);
+  }
+
+  function chainFire(task) {
+    var nextDept = chainNext(task.dept);
+    if (!nextDept) { toast('آخر مرحلة، مفيش مهمة جديدة'); return; }
+    var ownerId = chainOwnerFor(task, nextDept);
+    var title = task.title + ' — ' + deptName(nextDept);
+    var note = 'جاية من ' + memberName(task.ownerId) + ' بعد ما خلّص «' + task.title + '»';
+    var due = chainDue();
+    task.history = task.history || [];
+    task.history.push({
+      at: nowISO(), fromDept: task.dept, toDept: nextDept,
+      by: memberName(task.ownerId), delivered: task.output || '', next: memberName(ownerId)
+    });
+    save(true);
+    boardAddCard({ title: title, tag: deptName(nextDept), who: memberName(ownerId), note: note, due: due, col: 'new' })
+      .then(function (ok) {
+        if (ok) {
+          boardPull();
+          toast('اتعملت مهمة لـ ' + memberName(ownerId) + ' في ' + deptName(nextDept));
+        } else {
+          var id = 'chain-' + task.id + '-' + nextDept;
+          if (!taskById(id)) {
+            state.tasks.push({
+              id: id, title: title, project: task.project, dept: nextDept, ownerId: ownerId,
+              due: due, status: 'new', output: task.output || '', note: note,
+              source: 'سلسلة', sourceId: '', demo: false, history: [],
+              createdAt: nowISO(), updatedAt: nowISO()
+            });
+          }
+          save(); render();
+          toast('اتعملت هنا، وهتتنقل للمكتب لما الشبكة ترجع');
+        }
+        if (taskById(task.id)) openTask(task.id);
+      });
+  }
+
   function tasksOf(memberId) {
     return state.tasks.filter(function (t) { return t.ownerId === memberId && t.status !== 'done'; });
   }
@@ -776,6 +761,15 @@
         html += '<span class="person" data-act="open-member" data-id="' + esc(m.id) + '">' +
           '<span class="dot" style="background:' + esc(m.color) + '"></span>' + esc(m.name) + '</span>';
       });
+      html += '</div>';
+      var tks = tasksInDept(d.id);
+      html += '<div class="roomtasks">';
+      if (!tks.length) html += '<span class="sub" style="font-size:11px;color:var(--muted)">مفيش مهام في القسم ده</span>';
+      tks.slice(0, 4).forEach(function (t) {
+        var c = t.status === 'done' ? '#73c9a9' : t.status === 'review' ? '#d4b36a' : t.status === 'doing' ? '#4dd4ff' : '#a855f7';
+        html += '<div class="rtask"><span class="dot" style="background:' + c + '"></span>' + esc(t.title) + '</div>';
+      });
+      if (tks.length > 4) html += '<div class="rtask more">+' + (tks.length - 4) + ' كمان</div>';
       html += '</div></div>';
     });
     html += '<div class="room" style="grid-column:1 / -1"><h4><span>غرفة الاجتماعات</span><span>—</span></h4>' +
@@ -917,6 +911,21 @@
       });
       html += '</div>';
     }
+    var nx = chainNext(t.dept);
+    html += '<div class="block"><h4>الخطوة الجاية</h4>';
+    if (!nx) {
+      html += '<div class="note">آخر مرحلة في السلسلة (' + esc(chainStages().map(deptName).join(' ← ')) + ') — لما تخلص مفيش مهمة جديدة بتتعمل.</div>';
+    } else {
+      var nxOwner = chainOwnerFor(t, nx);
+      html += '<div class="note">السلسلة: ' + esc(chainStages().map(deptName).join(' ← ')) + '</div>' +
+        '<div class="row"><span class="grow"><span class="ttl">' + esc(deptName(nx)) + '</span>' +
+        '<span class="sub">لما تخلص، بتتعمل مهمة لـ ' + esc(memberName(nxOwner)) + ' ميعادها ' + esc(fmtDate(new Date(chainDue()))) + '</span></span></div>' +
+        '<div class="field"><label for="chain-owner">المسؤول بعدها</label><select id="chain-owner">' +
+        state.members.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === nxOwner ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('') +
+        '</select></div>' +
+        '<button class="btn sm" type="button" data-act="set-chain-owner" data-id="' + esc(t.id) + '">احفظ المسؤول</button>';
+    }
+    html += '</div>';
     html += '<div class="btnrow" style="margin-top:12px">' +
       '<button class="btn purple" type="button" data-act="handoff" data-id="' + esc(t.id) + '">انقلها لقسم تاني</button>' +
       '<button class="btn" type="button" data-act="edit-task" data-id="' + esc(t.id) + '">تعديل</button>' +
@@ -1084,17 +1093,29 @@
       var t = taskById(el.getAttribute('data-id'));
       if (!t) return;
       var next = el.getAttribute('data-status');
+      var was = t.status;
       t.status = next;
       t.updatedAt = nowISO();
       var m = memberById(t.ownerId);
       if (m) m.lastUpdate = nowISO();
       save(); render(); openTask(t.id);
       toast('بقت ' + statusLabel(t.status));
+      var doneNow = (next === 'done' && was !== 'done');
+      var after = function () { if (doneNow) chainFire(t); };
       if (t.sourceId) {
         boardMove(t.sourceId, next).then(function (ok) {
           toast(ok ? 'اتنقلت على لوحة المكتب كمان' : 'اتحفظت هنا بس، المكتب مش متاح دلوقتي');
+          after();
         });
-      }
+      } else after();
+    },
+    'set-chain-owner': function (el) {
+      var t = taskById(el.getAttribute('data-id'));
+      if (!t) return;
+      state.chainOverrides = state.chainOverrides || {};
+      state.chainOverrides[t.id] = val('chain-owner');
+      save(); openTask(t.id);
+      toast('تمام، الخطوة الجاية بقت لـ ' + memberName(state.chainOverrides[t.id]));
     },
     'handoff': function (el) { handoffForm(taskById(el.getAttribute('data-id'))); },
     'save-handoff': function (el) {
@@ -1275,7 +1296,7 @@
     window.OfficeData = function () {
       return { members: state.members, depts: visibleDepts(), tasks: state.tasks, counts: counts() };
     };
-    window.OfficeUI = { openMember: openMember, openDept: openDept, openTask: openTask };
+    window.OfficeUI = { openMember: openMember, openDept: openDept, openTask: openTask, openBoard: function () { setView('board'); } };
     if (window.Office3D) window.Office3D.init();
     if (window.Office3D && window.Office3D.available === false) {
       twoD = true;
