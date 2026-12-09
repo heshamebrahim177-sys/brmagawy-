@@ -92,7 +92,7 @@
   }
 
   /* ---------- data: real work from the office board and the channel ---------- */
-  var DATA_V = 4;
+  var DATA_V = 5;
   var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
 
   // المهام الحقيقية: كارت لوحة المكتب + الشغل اللي كل واحد عليه دلوقتي
@@ -173,6 +173,40 @@
         status: 'new',
         output: 'ملاحظات مكتوبة أو موافقة',
         source: 'شغل القناة'
+      }),
+      t({
+        id: 'board-u1795955807374',
+        title: 'سلسلة تطوير الألعاب: الحلقة ٢',
+        dept: 'production',
+        ownerId: 'beto',
+        due: null,
+        status: 'done',
+        output: 'حلقة تطوير الألعاب ٢',
+        source: 'لوحة المكتب',
+        sourceId: 'u1795955807374'
+      }),
+      t({
+        id: 'board-u1795955807375',
+        title: 'سلسلة تطوير الألعاب: حلقة كل يوم (3 دقايق)',
+        dept: 'production',
+        ownerId: 'beto',
+        due: null,
+        status: 'review',
+        output: 'حلقة ٣ دقايق جاهزة للمراجعة',
+        source: 'لوحة المكتب',
+        sourceId: 'u1795955807375'
+      }),
+      t({
+        id: 'board-u1796149291862',
+        title: 'الكل يساعد كينج',
+        dept: 'office',
+        ownerId: 'hesham',
+        due: null,
+        status: 'doing',
+        output: '',
+        note: 'Gemini: يا كينج، قولي إيه أكتر حاجة معطلة الدنيا حالياً عشان نبدأ ننجزها سوا؟ | Gemini: في انتظار رد كينج على الرسالة عشان نبدأ نتحرك في اللعبة ونظبط النشر. | Gemini: يا كينج، المدير بيسأل، رديت عليا ولا لسه عشان ندوس في اللعبة؟ | Gemini: يا كينج، المدير بيسأل إيه الجديد؟ في حاجة معطلة ولا نبدأ؟',
+        source: 'لوحة المكتب',
+        sourceId: 'u1796149291862'
       })
     ];
   }
@@ -650,6 +684,7 @@
       '<dt>الموعد</dt><dd>' + esc(dueLabel(t)) + '</dd>' +
       '<dt>الحالة</dt><dd>' + statusLabel(t.status) + '</dd>' +
       '<dt>المخرج المطلوب</dt><dd>' + esc(t.output || 'مش مكتوب') + '</dd>' +
+      (t.note ? '<dt>التفاصيل</dt><dd>' + esc(t.note) + '</dd>' : '') +
       (t.demo ? '<dt>نوع البيانات</dt><dd>تجريبية — اقدر تعدّلها أو تمسحها</dd>' : '') +
       '</dl>';
     html += '<div class="block"><h4>انقل الحالة</h4><div class="btnrow">';
