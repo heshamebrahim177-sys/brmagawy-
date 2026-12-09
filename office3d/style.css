@@ -163,3 +163,26 @@ ul.clean li{margin:2px 0}
   .stage{aspect-ratio:auto;height:clamp(340px,58vh,520px)}
   .chips{flex-wrap:wrap;overflow-x:visible}
 }
+
+/* room + meeting */
+.meetbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#2a1650;border:1px solid var(--neon);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13px}
+.meetbar .mb{display:flex;gap:6px}
+.rsync{margin-bottom:6px}
+.rnotice{background:#2b1f4d;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:#d9ccf2;margin:6px 0}
+.rlist{display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow:auto;padding:6px 2px;margin:6px 0}
+.rmsg{max-width:88%;align-self:flex-start;background:#1d0f3a;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.rmsg.mine{align-self:flex-end;background:#2a1650;border-color:var(--purple,#a855f7)}
+.rmsg.pend{opacity:.7}
+.rmsg.fail{border-color:#a33;color:#f0b4b4}
+.rname{font-size:12px;margin-bottom:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rname b{font-size:13px}
+.rtime{color:var(--muted);font-size:10px}
+.rtext{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
+.rempty{color:var(--muted);font-size:13px;text-align:center;padding:14px}
+.rme{font-size:12px;color:var(--muted);margin:4px 0}
+.linkbtn{background:none;border:0;color:#9dc4ff;text-decoration:underline;padding:0;font-size:12px}
+.rcomp{display:flex;gap:8px;align-items:flex-end}
+.rcomp textarea{flex:1;min-height:52px;background:#0f0722;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:15px;resize:none}
+.rpres{margin-top:10px;font-size:12px}
+.rp{display:flex;flex-direction:column;gap:1px;padding:5px 0;border-bottom:1px solid var(--line)}
+.rp .rs{color:var(--muted)}

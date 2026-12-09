@@ -806,7 +806,7 @@
       if (tks.length > 4) html += '<div class="rtask more">+' + (tks.length - 4) + ' كمان</div>';
       html += '</div></div>';
     });
-    html += '<div class="room" style="grid-column:1 / -1"><h4><span>غرفة الاجتماعات</span><span>—</span></h4>' +
+    html += '<div class="room" data-act="open-room" style="grid-column:1 / -1;cursor:pointer"><h4><span>غرفة الاجتماعات</span><span>—</span></h4>' +
       '<span class="sub" style="font-size:11px;color:var(--muted)">مفيهاش مواعيد متوصلة. الاجتماعات بتتكتب في المهام.</span></div>';
     el.innerHTML = html;
   }
@@ -832,6 +832,7 @@
     sheet.scrollTop = 0;
   }
   function closeSheet() {
+    if (typeof roomStop === 'function') roomStop();
     $('sheet').classList.remove('open');
     $('backdrop').classList.add('hide');
   }
@@ -852,11 +853,286 @@
       '</div><button class="close" type="button" data-act="close-sheet" aria-label="قفل">×</button></div>';
   }
 
+
+  /* ---------- غرفة الاجتماعات: محادثة مشتركة (صف منفصل على نفس الخادم) ---------- */
+  var ROOM = {
+    K: 'office3d-room-7f3a91c2d84e5b60',
+    CACHE: 'office3d.room.v1',
+    ME: 'office3d.me.v1',
+    MAX_MSGS: 300, MAX_TEXT: 1000, MAX_CHARS: 45000,
+    st: { msgs: [], seen: {}, at: '' },
+    open: false, timer: null, ok: null, sending: false
+  };
+
+  function roomNorm(x) {
+    var o = (x && typeof x === 'object') ? JSON.parse(JSON.stringify(x)) : {};
+    if (!Array.isArray(o.msgs)) o.msgs = [];
+    if (!o.seen || typeof o.seen !== 'object') o.seen = {};
+    return o;
+  }
+  function roomMerge(a, b) {
+    var out = roomNorm(a), byId = {};
+    out.msgs.forEach(function (m) { if (m && m.id) byId[m.id] = m; });
+    roomNorm(b).msgs.forEach(function (m) { if (m && m.id && !byId[m.id]) { byId[m.id] = m; out.msgs.push(m); } });
+    out.msgs.sort(function (x, y) { return (x.at || '') < (y.at || '') ? -1 : (x.at || '') > (y.at || '') ? 1 : (x.id < y.id ? -1 : 1); });
+    var sb = roomNorm(b).seen;
+    Object.keys(sb).forEach(function (k) { if (!out.seen[k] || sb[k] > out.seen[k]) out.seen[k] = sb[k]; });
+    if (!out.at || (roomNorm(b).at || '') > out.at) out.at = roomNorm(b).at || out.at;
+    return out;
+  }
+  function roomTrim(st) {
+    if (st.msgs.length > ROOM.MAX_MSGS) st.msgs = st.msgs.slice(st.msgs.length - ROOM.MAX_MSGS);
+    while (st.msgs.length > 20 && JSON.stringify(st).length > ROOM.MAX_CHARS) st.msgs.shift();
+    return st;
+  }
+  function roomCacheSave() { try { localStorage.setItem(ROOM.CACHE, JSON.stringify(ROOM.st)); } catch (e) {} }
+  function roomCacheLoad() {
+    try { ROOM.st = roomNorm(JSON.parse(localStorage.getItem(ROOM.CACHE) || 'null')); } catch (e) { ROOM.st = roomNorm(null); }
+  }
+  function roomRead() { return boardRpc('get_board', { p_key: ROOM.K }); }
+  function roomSet(st) { return boardRpc('set_board', { p_key: ROOM.K, p_state: st }); }
+
+  function roomMe() {
+    try { var m = JSON.parse(localStorage.getItem(ROOM.ME) || 'null'); if (m && m.id && m.name) return m; } catch (e) {}
+    return null;
+  }
+
+  function roomPull() {
+    return roomRead().then(function (srv) {
+      ROOM.ok = true;
+      var merged = roomMerge(ROOM.st, srv);
+      var changed = JSON.stringify(merged.msgs.map(function (m) { return m.id; })) !== JSON.stringify(ROOM.st.msgs.map(function (m) { return m.id; })) ||
+        JSON.stringify(merged.seen) !== JSON.stringify(ROOM.st.seen);
+      ROOM.st = merged; roomCacheSave();
+      if (ROOM.open) roomPaint(changed);
+      return changed;
+    }).catch(function () { ROOM.ok = false; if (ROOM.open) roomPaint(false); return false; });
+  }
+
+  function roomSend(text) {
+    var me = roomMe();
+    var msg = {
+      id: 'm' + Date.now() + Math.random().toString(36).slice(2, 6),
+      at: isoUtc(), from: me.id, name: me.name, kind: 'human', via: 'app',
+      text: text.slice(0, ROOM.MAX_TEXT)
+    };
+    function attempt() {
+      return roomRead().catch(function () { return null; }).then(function (srv) {
+        var st = roomMerge(srv, ROOM.st);
+        var have = st.msgs.some(function (m) { return m.id === msg.id; });
+        if (!have) st.msgs.push(msg);
+        st.msgs.sort(function (x, y) { return (x.at || '') < (y.at || '') ? -1 : 1; });
+        st.seen[me.id] = msg.at;
+        st.at = isoUtc();
+        roomTrim(st);
+        return roomSet(st).then(function () { return roomRead(); }).then(function (after) {
+          var okRow = !!(after && after.at === st.at);
+          return { ok: okRow, st: roomMerge(st, after) };
+        });
+      });
+    }
+    return attempt().then(function (r) { return r.ok ? r : attempt(); }).then(function (r) {
+      if (r.ok) { ROOM.st = r.st; roomCacheSave(); ROOM.ok = true; }
+      return r.ok ? msg : false;
+    }).catch(function () { return false; });
+  }
+
+
+  var ROOM_AI = {
+    jimmy: { name: 'جيمي', fn: 'rapid-processor', role: 'مسؤول عن مراجعة كل حاجة مع بيتو وكينج وجيرو قبل ما أي شورت يتنشر' },
+    jiro: { name: 'جيرو', fn: 'clever-processor', role: 'مسؤول عن توليد الصور والبرومتات اللي بتبقى الصورة المصغرة. مش بترسم الصور بنفسك، بتكتب البرومت جاهز لأداة توليد صور' }
+  };
+  ROOM.pending = {}; ROOM.failed = {};
+
+  function roomPrompt(id) {
+    var a = ROOM_AI[id];
+    var recent = ROOM.st.msgs.slice(-12).map(function (m) { return (m.name || m.from) + ': ' + m.text; }).join('\n');
+    var open = state.tasks.filter(function (t) { return t.status !== 'done'; }).slice(0, 10).map(function (t) {
+      return '- ' + t.title + ' (' + deptName(t.dept) + '، ' + (t.ownerId ? memberName(t.ownerId) : 'من غير مسؤول') + '، ' + statusLabel(t.status) + ')';
+    }).join('\n');
+    return 'إنت ' + a.name + '، عضو في فريق برمجاوي (قناة تعليم برمجة من الصفر بالعربي على يوتيوب شورتس وإنستجرام، الفريق: هشام صاحب القناة، كينج، بيتو، جيمي، جيرو). دورك: ' + a.role + '.\n' +
+      'إنت في غرفة اجتماعات الفريق. دي المهام المفتوحة دلوقتي:\n' + (open || '(مفيش)') + '\n\n' +
+      'آخر الرسايل في الغرفة:\n' + recent + '\n\n' +
+      'رد على آخر رسالة بالعربي المصري، باختصار في جملتين أو تلاتة، بصوتك إنت من دورك. ماتكتبش اسمك في أول الرد. ماتخترعش شغل اتعمل ولا أرقام مش موجودة فوق. لو مش عارف قول إنك مش عارف.';
+  }
+
+  function roomAiCall(id) {
+    var prompt = roomPrompt(id);
+    function once() {
+      var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 45000);
+      return fetch(BOARD.SB + '/functions/v1/' + ROOM_AI[id].fn, {
+        method: 'POST', signal: ac.signal,
+        headers: { apikey: BOARD.SK, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        clearTimeout(to);
+        if (j && typeof j.text === 'string' && j.text.trim()) return { text: j.text.trim(), model: j.model || '' };
+        throw new Error('empty');
+      }, function (e) { clearTimeout(to); throw e; });
+    }
+    return once().catch(function () { return new Promise(function (r) { setTimeout(r, 3000); }).then(once); });
+  }
+
+  function roomPostRecord(rec) {
+    return roomRead().catch(function () { return null; }).then(function (srv) {
+      var st = roomMerge(srv, ROOM.st);
+      if (!st.msgs.some(function (m) { return m.id === rec.id; })) st.msgs.push(rec);
+      st.msgs.sort(function (x, y) { return (x.at || '') < (y.at || '') ? -1 : 1; });
+      st.seen[rec.from] = rec.at;
+      st.at = isoUtc();
+      roomTrim(st);
+      return roomSet(st).then(function () { return roomRead(); }).then(function (after) {
+        var ok = !!(after && after.at === st.at);
+        ROOM.st = roomMerge(st, after); roomCacheSave();
+        return ok;
+      });
+    });
+  }
+
+  function roomAskAi(srcMsg) {
+    Object.keys(ROOM_AI).forEach(function (id) {
+      ROOM.pending[id] = true; delete ROOM.failed[id];
+      roomPaint(true);
+      roomAiCall(id).then(function (r) {
+        var rec = { id: 'r-' + srcMsg.id + '-' + id, at: isoUtc(), from: id, name: ROOM_AI[id].name, kind: 'ai', via: ROOM_AI[id].fn, model: r.model, replyTo: srcMsg.id, text: r.text.slice(0, ROOM.MAX_TEXT) };
+        return roomPostRecord(rec).then(function (ok) { if (!ok) { return roomPostRecord(rec); } return true; });
+      }).then(function () { ROOM.pending[id] = false; roomPaint(true); var l = $('room-list'); if (l) l.scrollTop = l.scrollHeight; },
+        function () { ROOM.pending[id] = false; ROOM.failed[id] = { src: srcMsg.id }; roomPaint(true); });
+    });
+  }
+
+  var ROSTER_LOCAL = {
+    king: 'ai', hesham: 'owner', beto: 'human', jimmy: 'ai', jiro: 'ai'
+  };
+
+  function roomPresenceHtml() {
+    var st = ROOM.st, rows = '';
+    state.members.forEach(function (m) {
+      var line;
+      if (m.id === 'king') {
+        var seen = st.seen.king;
+        line = seen ? ('بيرد من خلال Instinct · آخر ظهور ' + relTime(seen)) : 'بيرد من خلال Instinct · لسه ما ظهرش في الغرفة';
+      } else if (m.type === 'ai') {
+        line = ROOM_AI[m.id] ? 'بيرد في الغرفة بنفسه (مساعد AI)' : 'في الغرفة، بس مش متصل بالرد لسه';
+      } else {
+        var sn = st.seen[m.id];
+        line = sn ? ('بيكتب من الأبلكيشن · آخر رسالة ' + relTime(sn)) : 'بيكتب من الأبلكيشن · لسه ما كتبش';
+      }
+      line = (ROOM.meeting ? 'في اجتماع · ' : '') + line;
+      rows += '<div class="rp"><span class="rn">' + esc(m.name) + ' <span class="badge ' + (TYPE[m.type] ? TYPE[m.type].cls : '') + '">' + esc(TYPE[m.type] ? TYPE[m.type].label : '') + '</span></span><span class="rs">' + esc(line) + '</span></div>';
+    });
+    return rows;
+  }
+
+  function roomNotice() {
+    var msgs = ROOM.st.msgs;
+    var lastHuman = null, lastKing = null;
+    msgs.forEach(function (m) { if (m.from === 'king') lastKing = m; else lastHuman = m; });
+    if (!msgs.length) return 'الغرفة فاضية. جيمي وجيرو بيردوا بنفسهم لما حد يكتب. كينج بيرد لما Instinct يكتب. بيتو بيرد بس لو كتب بنفسه.';
+    if (lastHuman && (!lastKing || lastKing.at < lastHuman.at)) {
+      var age = Date.now() - new Date(lastHuman.at).getTime();
+      if (age > 3 * 60000) return 'كينج لسه ما ردش على آخر رسالة (من ' + relTime(lastHuman.at) + '). هو بيرد لما Instinct يكتب، مش تلقائي. بيتو بيرد بس لو كتب بنفسه.';
+    }
+    return '';
+  }
+
+  function roomMsgHtml(m, me) {
+    var mine = me && m.from === me.id;
+    var kindLabel = m.kind === 'ai' ? 'مساعد AI' : (m.from === 'hesham' ? 'المالك' : 'شخص حقيقي');
+    var cls = m.kind === 'ai' ? 'ai' : (m.from === 'hesham' ? 'owner' : 'human');
+    return '<div class="rmsg' + (mine ? ' mine' : '') + '">' +
+      '<div class="rname"><b>' + esc(m.name || m.from) + '</b> <span class="badge ' + cls + '">' + kindLabel + '</span> <span class="rtime">' + esc(fmtTime(m.at)) + '</span></div>' +
+      '<div class="rtext">' + esc(m.text) + '</div></div>';
+  }
+
+  function roomPaint(scroll) {
+    var list = $('room-list');
+    if (!list) return;
+    var me = roomMe();
+    var near = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+    var extra = '';
+    Object.keys(ROOM_AI).forEach(function (id) {
+      if (ROOM.pending[id]) extra += '<div class="rmsg pend"><div class="rname"><b>' + esc(ROOM_AI[id].name) + '</b> <span class="badge ai">مساعد AI</span></div><div class="rtext">بيكتب…</div></div>';
+      else if (ROOM.failed[id]) extra += '<div class="rmsg fail"><div class="rname"><b>' + esc(ROOM_AI[id].name) + '</b> <span class="badge ai">مساعد AI</span></div><div class="rtext">ما قدرش يرد دلوقتي (الخدمة ما ردتش). مفيش رد اتألف.</div></div>';
+    });
+    list.innerHTML = (ROOM.st.msgs.map(function (m) { return roomMsgHtml(m, me); }).join('') || '<div class="rempty">مفيش رسايل لسه.</div>') + extra;
+    if (scroll && near) list.scrollTop = list.scrollHeight;
+    var n = roomNotice(), nb = $('room-notice');
+    if (nb) { nb.textContent = n; nb.style.display = n ? '' : 'none'; }
+    var pr = $('room-presence'); if (pr) pr.innerHTML = roomPresenceHtml();
+    var sy = $('room-sync');
+    if (sy) { sy.textContent = ROOM.ok === false ? '✗ مش قادر أوصل للغرفة، بعرض المحفوظ' : (ROOM.ok ? '✓ الغرفة متزامنة' : '…'); sy.className = 'savepill ' + (ROOM.ok === false ? 'bad' : (ROOM.ok ? 'ok' : '')); }
+  }
+
+  function roomStop() {
+    ROOM.open = false;
+    if (ROOM.timer) { clearInterval(ROOM.timer); ROOM.timer = null; }
+  }
+
+  function openRoom() {
+    startMeeting();
+    roomCacheLoad();
+    var me = roomMe();
+    var html = sheetHead('غرفة الاجتماعات · في اجتماع', 'محادثة مشتركة مع الفريق. كل واحد بيرد باسمه. مهام الفريق مابتتغيرش من الاجتماع.') +
+      '<div class="btnrow" style="margin:0 0 8px"><button class="btn sm danger" type="button" data-act="end-meeting">إنهاء الاجتماع</button></div>' +
+      '<div class="rsync"><span id="room-sync" class="savepill">…</span></div>' +
+      '<div id="room-notice" class="rnotice" style="display:none"></div>' +
+      '<div id="room-list" class="rlist" aria-live="polite"></div>';
+    if (me) {
+      html += '<div class="rme">بتكتب باسم <b>' + esc(me.name) + '</b> · <button class="linkbtn" type="button" data-act="room-switch">غيّر</button></div>' +
+        '<div class="rcomp"><textarea id="room-input" dir="rtl" rows="2" maxlength="' + ROOM.MAX_TEXT + '" placeholder="اكتب رسالتك…"></textarea>' +
+        '<button class="btn neon" type="button" data-act="room-send" id="room-sendbtn">ابعت</button></div>';
+    } else {
+      html += '<div class="rwho"><p>إنت مين؟ هنكتب اسمك فوق كل رسالة.</p>' +
+        '<div class="btnrow"><button class="btn neon" type="button" data-act="room-me" data-id="hesham" data-name="هشام">هشام</button>' +
+        '<button class="btn purple" type="button" data-act="room-me" data-id="beto" data-name="بيتو">بيتو</button></div>' +
+        '<div class="field" style="margin-top:8px"><label for="room-guest">أو اسم تاني</label><input id="room-guest" dir="rtl" maxlength="24" placeholder="اسمك"></div>' +
+        '<button class="btn" type="button" data-act="room-me-guest">كمّل</button></div>';
+    }
+    html += '<details class="rpres"><summary>مين في الغرفة</summary><div id="room-presence"></div></details>';
+    openSheet(html);
+    ROOM.open = true;
+    roomPaint(true);
+    var l = $('room-list'); if (l) l.scrollTop = l.scrollHeight;
+    roomPull().then(function () { var l2 = $('room-list'); if (l2) l2.scrollTop = l2.scrollHeight; });
+    if (ROOM.timer) clearInterval(ROOM.timer);
+    ROOM.timer = setInterval(function () { if (!document.hidden && ROOM.open) roomPull(); }, 30000);
+  }
+
+  ROOM.meeting = false;
+
+  function meetBarPaint() {
+    var bar = $('meetbar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'meetbar'; bar.className = 'meetbar hide';
+      var st = $('stage'); if (st && st.parentNode) st.parentNode.insertBefore(bar, st);
+    }
+    if (!ROOM.meeting) { bar.classList.add('hide'); bar.innerHTML = ''; return; }
+    bar.classList.remove('hide');
+    bar.innerHTML = '<span class="mt">الاجتماع شغال · ' + state.members.length + ' في الغرفة · مهام الفريق زي ما هي</span>' +
+      '<span class="mb"><button class="btn sm neon" type="button" data-act="open-room">افتح الشات</button>' +
+      '<button class="btn sm danger" type="button" data-act="end-meeting">إنهاء الاجتماع</button></span>';
+  }
+
+  function startMeeting() {
+    if (ROOM.meeting) return;
+    ROOM.meeting = true;
+    if (window.Office3D && window.Office3D.setMeeting) window.Office3D.setMeeting(true);
+    meetBarPaint();
+  }
+  function endMeeting() {
+    ROOM.meeting = false;
+    if (window.Office3D && window.Office3D.setMeeting) window.Office3D.setMeeting(false);
+    meetBarPaint();
+  }
+
   function openMember(id) {
     var m = memberById(id);
     if (!m) return;
     var open = tasksOf(id);
-    var html = sheetHead(esc(m.name) + ' <span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span>', esc(m.role));
+    var html = sheetHead(esc(m.name) + ' <span class="badge ' + TYPE[m.type].cls + '">' + TYPE[m.type].label + '</span>', esc(m.role)) +
+      (ROOM.meeting ? '<div class="rnotice">في اجتماع دلوقتي. مهامه زي ما هي، مفيش حاجة اتغيرت.</div>' : '');
     html += '<dl class="kv">' +
       '<dt>القسم</dt><dd>' + esc(deptName(m.dept)) + '</dd>' +
       (m.lastUpdate ? '<dt>آخر تحديث</dt><dd>' + esc(relTime(m.lastUpdate)) + '</dd>' : '') +
@@ -1057,7 +1333,35 @@
   function val(id) { var el = $(id); return el ? el.value : ''; }
 
   var actions = {
-    'close-sheet': function () { closeSheet(); },
+    'open-room': function () { openRoom(); },
+    'end-meeting': function () { endMeeting(); roomStop(); closeSheet(); toast('الاجتماع خلص، الكل رجع مكانه'); },
+    'room-me': function (el) {
+      try { localStorage.setItem(ROOM.ME, JSON.stringify({ id: el.getAttribute('data-id'), name: el.getAttribute('data-name') })); } catch (e) {}
+      openRoom();
+    },
+    'room-me-guest': function () {
+      var n = val('room-guest').trim();
+      if (!n) { toast('اكتب اسمك'); return; }
+      var id = 'guest-' + n.replace(/\s+/g, '_').slice(0, 24);
+      try { localStorage.setItem(ROOM.ME, JSON.stringify({ id: id, name: n.slice(0, 24) })); } catch (e) {}
+      openRoom();
+    },
+    'room-switch': function () { try { localStorage.removeItem(ROOM.ME); } catch (e) {} openRoom(); },
+    'room-send': function () {
+      if (ROOM.sending) return;
+      var inp = $('room-input'); var text = inp ? inp.value.trim() : '';
+      if (!text) return;
+      ROOM.sending = true;
+      var btn = $('room-sendbtn'); if (btn) { btn.disabled = true; btn.textContent = 'بيتبعت…'; }
+      roomSend(text).then(function (sent) {
+        var ok = !!sent;
+        ROOM.sending = false;
+        if (btn) { btn.disabled = false; btn.textContent = 'ابعت'; }
+        if (ok) { roomAskAi(sent); var i2 = $('room-input'); if (i2) i2.value = ''; roomPaint(true); var l = $('room-list'); if (l) l.scrollTop = l.scrollHeight; }
+        else { toast('الرسالة ماوصلتش للغرفة. نصّك لسه مكتوب، جرّب تاني'); roomPaint(false); }
+      });
+    },
+    'close-sheet': function () { roomStop(); closeSheet(); },
     'close-modal': function () { closeModal(); },
     'open-member': function (el) { openMember(el.getAttribute('data-id')); },
     'open-dept': function (el) { openDept(el.getAttribute('data-id')); },
@@ -1359,9 +1663,9 @@
     } else { state = seed(); save(true); }
     bind();
     window.OfficeData = function () {
-      return { members: state.members, depts: visibleDepts(), tasks: state.tasks, counts: counts() };
+      return { members: state.members, depts: visibleDepts(), tasks: state.tasks, counts: counts(), meeting: !!ROOM.meeting };
     };
-    window.OfficeUI = { openMember: openMember, openDept: openDept, openTask: openTask, openBoard: function () { setView('board'); } };
+    window.OfficeUI = { openMember: openMember, openDept: openDept, openTask: openTask, openBoard: function () { setView('board'); }, openRoom: openRoom };
     if (window.Office3D) window.Office3D.init();
     if (window.Office3D && window.Office3D.available === false) {
       twoD = true;

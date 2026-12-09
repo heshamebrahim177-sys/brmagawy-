@@ -2,18 +2,41 @@
 window.Office3D = (function () {
   'use strict';
   var THREE = window.THREE;
-  var api = { available: false, init: init, refresh: refresh, setActive: setActive, focusDept: focusDept, overview: overview };
+  var api = { available: false, init: init, refresh: refresh, setActive: setActive, focusDept: focusDept, overview: overview, setMeeting: setMeeting };
 
   if (!THREE) return api;
 
   var host, renderer, scene, camera, raycaster;
   var world = null;
   var pickables = [];
+  var staticPick = [];
   var avatars = [];
   var boardTex = null, boardCanvas = null;
   var active = false, raf = null;
   var cam = { theta: -0.5, phi: 0.86, radius: 34, tx: -0.6, ty: 1.1, tz: 1.5 };
   var touched = false;
+  var meetingOn = false;
+  var MEET = { x: 7.5, z: 9.4 };
+  function meetSpot(i, n) {
+    var a = (i / Math.max(n, 1)) * Math.PI * 2 + 0.4;
+    return { x: MEET.x + Math.cos(a) * 3.5, z: MEET.z + Math.sin(a) * 2.9 };
+  }
+  function applyMeetTargets(instant) {
+    var n = avatars.length;
+    avatars.forEach(function (g, i) {
+      var u = g.userData;
+      var t = meetingOn ? meetSpot(i, n) : u.home;
+      u.tx = t.x; u.tz = t.z;
+      if (u.tag) u.tag.visible = meetingOn;
+      if (instant) { g.position.x = t.x; g.position.z = t.z; }
+    });
+  }
+  function setMeeting(on) {
+    meetingOn = !!on;
+    applyMeetTargets(false);
+    if (meetingOn) goal = { theta: -0.3, phi: 0.82, radius: 21, tx: MEET.x, ty: 0.9, tz: MEET.z - 0.5 };
+    else goal = homeView();
+  }
   function homeView() {
     var a = camera ? camera.aspect : 1.3;
     var t = Math.tan(25 * Math.PI / 180) * Math.min(a, 1.6);
@@ -179,7 +202,7 @@ window.Office3D = (function () {
     panel.position.set(0, 3.0, -12.9);
     panel.userData = { kind: 'board', id: 'board' };
     scene.add(panel);
-    pickables.push(panel);
+    staticPick.push(panel);
     drawBoard();
 
     // reception
@@ -198,6 +221,7 @@ window.Office3D = (function () {
     meetFloor.position.set(7.5, 0.06, 9.4);
     meetFloor.userData = { kind: 'meeting', id: 'meeting' };
     scene.add(meetFloor);
+    staticPick.push(meetFloor);
     var meetEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(8.8, 0.1, 7.4)),
       new THREE.LineBasicMaterial({ color: meetColor, transparent: true, opacity: 0.85 }));
     meetEdges.position.copy(meetFloor.position);
@@ -206,7 +230,9 @@ window.Office3D = (function () {
     // meeting room
     var table = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.18, 32), deskMat);
     table.position.set(7.5, 0.95, 9.4);
+    table.userData = { kind: 'meeting', id: 'meeting' };
     scene.add(table);
+    staticPick.push(table);
     var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.95, 12), deskMat);
     leg.position.set(7.5, 0.47, 9.4);
     scene.add(leg);
@@ -287,7 +313,7 @@ window.Office3D = (function () {
 
   function build() {
     disposeWorld();
-    pickables = [];
+    pickables = staticPick.slice();
     avatars = [];
     zonePos = {};
     world = new THREE.Group();
@@ -355,11 +381,13 @@ window.Office3D = (function () {
         var oz = 1.2;
         var g = makeAvatar(m);
         g.position.set(pos.x + ox, 0, pos.z + oz);
+        g.userData.home = { x: pos.x + ox, z: pos.z + oz };
         world.add(g);
         avatars.push(g);
       });
     });
 
+    applyMeetTargets(true);
     drawBoard();
   }
 
@@ -385,6 +413,11 @@ window.Office3D = (function () {
     lbl.position.set(0, 2.9, 0);
     g.add(lbl);
 
+    var tag = makeLabel('في اجتماع', { font: 34, color: '#e6ff00', bg: 'rgba(10,4,20,0.85)', border: 'rgba(230,255,0,0.6)', scale: 0.9 });
+    tag.position.set(0, 3.7, 0);
+    tag.visible = false;
+    g.add(tag);
+    g.userData.tag = tag;
     if (m.type === 'ai') {
       var orb = new THREE.Mesh(G.orb, new THREE.MeshBasicMaterial({ color: 0x4dd4ff }));
       orb.position.set(0.62, 2.7, 0);
@@ -481,6 +514,7 @@ window.Office3D = (function () {
       if (!u || !u.kind) continue;
       if (u.kind === 'member' && window.OfficeUI) window.OfficeUI.openMember(u.id);
       if (u.kind === 'dept' && window.OfficeUI) window.OfficeUI.openDept(u.id);
+      if (u.kind === 'meeting' && window.OfficeUI && window.OfficeUI.openRoom) window.OfficeUI.openRoom();
       if (u.kind === 'board' && window.OfficeUI && window.OfficeUI.openBoard) window.OfficeUI.openBoard();
       return;
     }
@@ -509,6 +543,8 @@ window.Office3D = (function () {
       if (Math.abs(goal.radius - cam.radius) < 0.05 && Math.abs(goal.tx - cam.tx) < 0.03) goal = null;
     }
     avatars.forEach(function (g) {
+      var u = g.userData;
+      if (u.tx !== undefined) { g.position.x += (u.tx - g.position.x) * 0.06; g.position.z += (u.tz - g.position.z) * 0.06; }
       g.position.y = Math.sin(t * 1.5 + g.userData.phase) * 0.05;
       if (g.userData.orb) {
         g.userData.orb.rotation.y = t * 1.6;
