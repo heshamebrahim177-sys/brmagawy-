@@ -302,6 +302,8 @@
     timer: null
   };
 
+  function isoUtc() { return new Date().toISOString(); }
+
   function boardRpc(fn, body) {
     return fetch(BOARD.SB + '/rest/v1/rpc/' + fn, {
       method: 'POST',
@@ -449,7 +451,7 @@
     return boardRead().catch(function () { return null; }).then(function (srv) {
       var st = boardNorm(srv);
       change(st);
-      st.at = nowISO();
+      st.at = isoUtc();
       st.last = st.last || {};
       st.last[BOARD.NAME] = st.at;
       return boardSet(st).then(function () {
@@ -464,7 +466,7 @@
         }
         var st2 = boardNorm(after || st);
         change(st2);
-        st2.at = nowISO();
+        st2.at = isoUtc();
         st2.last = st2.last || {};
         st2.last[BOARD.NAME] = st2.at;
         return boardSet(st2).then(function () {
@@ -488,7 +490,7 @@
   function boardMove(cardId, col) {
     return boardWrite(function (st) {
       st.moves[cardId] = col;
-      st.mt[cardId] = nowISO();
+      st.mt[cardId] = isoUtc();
     });
   }
 
