@@ -12,7 +12,7 @@ window.Office3D = (function () {
   var avatars = [];
   var boardTex = null, boardCanvas = null;
   var active = false, raf = null;
-  var cam = { theta: -0.62, phi: 0.87, radius: 32, tx: 0, ty: 0.6, tz: 0 };
+  var cam = { theta: -0.62, phi: 0.86, radius: 34, tx: 0, ty: 1.1, tz: 0.8 };
   var goal = null;
   var pointers = {}, drag = null, pinchStart = 0, radiusStart = 0;
   var zonePos = {};
@@ -468,7 +468,7 @@ window.Office3D = (function () {
     goal = { theta: cam.theta, phi: 0.82, radius: 20, tx: p.x, ty: 0.9, tz: p.z };
   }
   function overview() {
-    goal = { theta: -0.62, phi: 0.87, radius: 32, tx: 0, ty: 0.6, tz: 0 };
+    goal = { theta: -0.62, phi: 0.86, radius: 34, tx: 0, ty: 1.1, tz: 0.8 };
   }
 
   function tick() {
