@@ -91,30 +91,89 @@
     return 'قبل ' + dd + ' يوم';
   }
 
-  /* ---------- data: imported from the office board (لوحة المكتب) ---------- */
-  var DATA_V = 2;
+  /* ---------- data: real work from the office board and the channel ---------- */
+  var DATA_V = 3;
   var BOARD_READ = '٩ ديسمبر ٢٠٢٦، ٩:٤٥ ص';
 
-  // الكروت المفتوحة اللي كانت على لوحة المكتب وقت القراءة
+  // المهام الحقيقية: كارت لوحة المكتب + الشغل اللي كل واحد عليه دلوقتي
   function importedTasks() {
     var now = nowISO();
+    function at(h, m, off) {
+      var d = new Date();
+      d.setDate(d.getDate() + (off || 0));
+      d.setHours(h, m, 0, 0);
+      return isoLocal(d);
+    }
+    function t(o) {
+      o.project = 'برمجاوي';
+      o.demo = false;
+      o.history = [];
+      o.createdAt = now;
+      o.updatedAt = now;
+      return o;
+    }
     return [
-      {
+      t({
         id: 'board-ugemini17963846289050',
         title: 'تجهيز خطة النشر',
-        project: 'برمجاوي',
         dept: 'publishing',
         ownerId: 'jimmy',
         due: null,
         status: 'new',
         output: 'خطة نشر فيها التايم لاين ومهمة كل واحد في الفريق',
         source: 'لوحة المكتب',
-        sourceId: 'ugemini17963846289050',
-        demo: false,
-        history: [],
-        createdAt: now,
-        updatedAt: now
-      }
+        sourceId: 'ugemini17963846289050'
+      }),
+      t({
+        id: 'real-verify-id',
+        title: 'إنهاء التحقق من الهوية في يوتيوب',
+        dept: 'office',
+        ownerId: 'hesham',
+        due: null,
+        status: 'doing',
+        output: 'التحقق مقبول',
+        source: 'شغل القناة'
+      }),
+      t({
+        id: 'real-l39-l43',
+        title: 'نشر الخمسة L39-L43 على يوتيوب في مواعيدهم',
+        dept: 'publishing',
+        ownerId: 'king',
+        due: at(10, 0, 1),
+        status: 'new',
+        output: 'الخمسة ظاهرين على القناة ١٠ و١٢ و٢ و٤ و٦ يوم ١٠ ديسمبر',
+        source: 'شغل القناة'
+      }),
+      t({
+        id: 'real-covers',
+        title: 'كوفر الدرس ٣٦ المكسور وكوفر الدرس الطويل',
+        dept: 'editing',
+        ownerId: 'king',
+        due: at(12, 0, 0),
+        status: 'doing',
+        output: 'كوفر جديد متأكد من ظهوره على الفيديو',
+        source: 'شغل القناة'
+      }),
+      t({
+        id: 'real-numbers',
+        title: 'أرقام يوتيوب وإنستجرام اليومية',
+        dept: 'publishing',
+        ownerId: 'king',
+        due: at(22, 30, 0),
+        status: 'new',
+        output: 'أرقام اليوم على المنصتين: مشاهدات ومتابعين',
+        source: 'شغل القناة'
+      }),
+      t({
+        id: 'real-review-hq',
+        title: 'مراجعة المقر ثلاثي الأبعاد وأي شغل جديد قبل ما يطلع',
+        dept: 'office',
+        ownerId: 'beto',
+        due: null,
+        status: 'new',
+        output: 'ملاحظات مكتوبة أو موافقة',
+        source: 'شغل القناة'
+      })
     ];
   }
 
@@ -171,17 +230,15 @@
     };
   }
 
-  // ترحيل نسخة ١: نشيل المهام التجريبية، نحط مهام لوحة المكتب الحقيقية،
-  // ونسيب أي مهمة هو عملها بنفسه
+  // ترحيل: نشيل المهام التجريبية، ونضيف المهام الحقيقية اللي لسه مش موجودة
   function migrate(s) {
     if (!s) return s;
     var v = s.v || 1;
     if (v >= DATA_V) return s;
-    var keep = (s.tasks || []).filter(function (t) { return !t.demo; });
+    if (v < 2) s.tasks = (s.tasks || []).filter(function (t) { return !t.demo; });
     var have = {};
-    keep.forEach(function (t) { have[t.id] = 1; });
-    importedTasks().forEach(function (t) { if (!have[t.id]) keep.push(t); });
-    s.tasks = keep;
+    (s.tasks || []).forEach(function (t) { have[t.id] = 1; });
+    importedTasks().forEach(function (t) { if (!have[t.id]) s.tasks.push(t); });
     var real = seed();
     (s.members || []).forEach(function (m) {
       for (var i = 0; i < real.members.length; i++) {
