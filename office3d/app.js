@@ -217,8 +217,45 @@
     });
   }
 
+  var BOARD_SEED = [
+    { id: 's1', title: 'إضافة لينك اليوتيوب في بايو انستا', tag: 'انستجرام', col: 'done' },
+    { id: 's2', title: 'الدفعة الجاية: الدروس ١١ وما بعدها', tag: 'إنتاج', col: 'review' },
+    { id: 's3', title: 'متابعة شروط الربح من القناة', tag: 'ربح', col: 'done' },
+    { id: 's4', title: 'نشر ريلز انستا (الدروس ٢ إلى ١٠) في معادها', tag: 'انستجرام', col: 'review' },
+    { id: 's5', title: 'دروس ٢ إلى ١٠ مجدولة على يوتيوب', tag: 'يوتيوب', col: 'done' },
+    { id: 's6', title: 'الدرس ١ منشور على يوتيوب', tag: 'يوتيوب', col: 'done' },
+    { id: 's7', title: 'الدرس ١ منشور على انستا بالكابشن النهائي', tag: 'انستجرام', col: 'done' },
+    { id: 's8', title: 'حساب @brmagawy تحول لحساب Creator', tag: 'انستجرام', col: 'done' },
+    { id: 's9', title: 'لينك انستا اتضاف في قناة اليوتيوب', tag: 'يوتيوب', col: 'done' },
+    { id: 's10', title: 'هاشتاجات موحدة على الدروس ١ إلى ١٠', tag: 'يوتيوب', col: 'done' }
+  ];
+
+  // Same text the office page builds, so every write from here keeps the summary in step with the cards.
+  function boardSummary(st) {
+    var del = {};
+    (st.deleted || []).forEach(function (i) { del[i] = 1; });
+    var ed = st.edits || {}, mv = st.moves || {};
+    var cols = [['new', 'مهام جديدة'], ['doing', 'شغال دلوقتي'], ['review', 'في المراجعة'], ['done', 'خلصت']];
+    var cards = BOARD_SEED.concat(st.added || []).filter(function (c) {
+      return c && c.id && !del[c.id];
+    }).map(function (c) {
+      return { title: ed['t:' + c.id] || c.title || '', tag: c.tag || '', col: mv[c.id] || c.col || 'new' };
+    });
+    var out = 'لوحة مكتب برمجاوي:\n';
+    cols.forEach(function (cc) {
+      var it = cards.filter(function (x) { return x.col === cc[0]; });
+      out += '\n' + cc[1] + ' (' + it.length + '):' + (it.length ? '\n' + it.map(function (x) {
+        return '- ' + x.title + ' [' + x.tag + ']';
+      }).join('\n') : ' فاضي');
+    });
+    return out;
+  }
+
   function boardRead() { return boardRpc('get_board', { p_key: BOARD.BK }); }
-  function boardSet(st) { return boardRpc('set_board', { p_key: BOARD.BK, p_state: st }); }
+  function boardSet(st) {
+    if (st && typeof st === 'object') st.summary = boardSummary(st);
+    return boardRpc('set_board', { p_key: BOARD.BK, p_state: st });
+  }
 
   function boardNorm(srv) {
     var s = (srv && typeof srv === 'object') ? JSON.parse(JSON.stringify(srv)) : {};
