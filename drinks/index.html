@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<title>سجل المشروبات</title>
+<style>
+  :root{
+    --ground:#f4efec;
+    --page:#ffffff;
+    --ink:#251f21;
+    --ink-2:#585254;
+    --ink-4:#c0bebf;
+    --hairline:#eae9ea;
+    --teal:#73a89a;
+    --red:#ed313e;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px));
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  .card{
+    background:var(--page);
+    border-radius:var(--radius);
+    padding:22px 18px 18px;
+    box-shadow:0 1px 2px rgba(37,31,33,.05),0 12px 30px rgba(37,31,33,.06);
+  }
+  h1{
+    font-size:26px;
+    line-height:1.25;
+    margin:0 0 6px;
+    letter-spacing:-.01em;
+    font-weight:700;
+  }
+  .count{
+    display:inline-block;
+    font-size:12px;
+    color:var(--teal);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .intro{margin:0 0 18px;color:var(--ink-2);font-size:14px}
+
+  section{margin-top:22px}
+  h2{
+    font-size:17px;
+    margin:0 0 12px;
+    font-weight:700;
+  }
+  .form{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:560px){
+    .form{grid-template-columns:1fr 1fr}
+    .form .field-full{grid-column:1 / -1}
+  }
+  label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px}
+  input{
+    width:100%;
+    font:inherit;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--hairline);
+    border-radius:8px;
+    padding:11px 12px;
+    min-height:44px;
+    outline:none;
+  }
+  input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(115,168,154,.18)}
+  input[inputmode="decimal"],input[inputmode="numeric"]{direction:ltr;text-align:right}
+  .hint{font-size:12px;color:var(--ink-2);margin:6px 0 0}
+  button{
+    font:inherit;
+    cursor:pointer;
+    border:0;
+    border-radius:999px;
+    min-height:44px;
+    padding:0 22px;
+    background:var(--ink);
+    color:#fff;
+    font-weight:600;
+  }
+  button:active{opacity:.85}
+  button.ghost{
+    background:transparent;
+    color:var(--ink-2);
+    border:1px solid var(--hairline);
+    min-height:34px;
+    padding:0 12px;
+    font-size:13px;
+    font-weight:400;
+  }
+  .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .msg{margin:10px 0 0;font-size:13px;color:var(--teal);font-weight:600}
+  .msg.error{color:var(--red)}
+
+  .facts{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:560px){.facts{grid-template-columns:repeat(3,1fr)}}
+  .fact{background:var(--ground);border-radius:12px;padding:12px 14px}
+  .fact .label{font-size:12px;color:var(--ink-2);margin:0 0 2px}
+  .fact .value{font-size:18px;font-weight:600;margin:0}
+  .fact .value.money{color:var(--teal)}
+
+  ul.list{list-style:none;margin:0;padding:0}
+  ul.list li{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:10px;
+    align-items:center;
+    padding:12px 0;
+    border-top:1px solid var(--hairline);
+  }
+  ul.list li:first-child{border-top:0}
+  .who{font-weight:600;display:block;font-size:15px}
+  .what{display:block;font-size:13px;color:var(--ink-2)}
+  .price{font-weight:600;color:var(--teal);white-space:nowrap;font-size:15px}
+  .empty{color:var(--ink-2);font-size:14px;margin:0}
+
+  ul.people{list-style:none;margin:0;padding:0}
+  ul.people li{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 0;
+    border-top:1px solid var(--hairline);
+    font-size:14px;
+  }
+  ul.people li:first-child{border-top:0}
+  ul.people .pname{font-weight:600}
+  ul.people .ptotal{color:var(--teal);font-weight:600;white-space:nowrap}
+
+  footer{
+    margin-top:22px;
+    padding-top:14px;
+    border-top:1px solid var(--hairline);
+    color:var(--ink-2);
+    font-size:12px;
+  }
+  .toast{
+    position:fixed;
+    inset-inline:12px;
+    bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    max-width:616px;
+    margin:0 auto;
+    background:var(--ink);
+    color:#fff;
+    border-radius:12px;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    font-size:14px;
+    box-shadow:0 10px 24px rgba(37,31,33,.2);
+  }
+  .toast button{
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255,255,255,.4);
+    min-height:34px;
+    padding:0 12px;
+    font-size:13px;
+  }
+  .toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>سجل المشروبات</h1>
+    <span class="count" id="count">لسه فاضي</span>
+    <p class="intro">سجّل مين طلب إيه، بكام، وامتى. الإجمالي بيتحسب لوحده.</p>
+
+    <section>
+      <h2>طلب جديد</h2>
+      <div class="form">
+        <div>
+          <label for="name">الاسم</label>
+          <input id="name" type="text" autocomplete="off" enterkeyhint="next" placeholder="مثال: هشام">
+        </div>
+        <div>
+          <label for="drink">المشروب</label>
+          <input id="drink" type="text" autocomplete="off" enterkeyhint="next" placeholder="مثال: شاي بالنعناع">
+        </div>
+        <div>
+          <label for="price">السعر بالجنيه</label>
+          <input id="price" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="25">
+        </div>
+        <div>
+          <label for="date">التاريخ</label>
+          <input id="date" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="17/12/2026">
+        </div>
+      </div>
+      <p class="hint">التاريخ بصيغة يوم/شهر/سنة، زي 17/12/2026.</p>
+      <div class="actions">
+        <button id="add" type="button">إضافة</button>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>الإجمالي</h2>
+      <div class="facts">
+        <div class="fact"><p class="label">إجمالي الفلوس</p><p class="value money" id="total">0 ج.م</p></div>
+        <div class="fact"><p class="label">عدد الطلبات</p><p class="value" id="orders">مفيش طلبات</p></div>
+        <div class="fact"><p class="label">إجمالي النهاردة</p><p class="value money" id="today">0 ج.م</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>الطلبات</h2>
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty">لسه مفيش حاجة مسجلة. أول طلب هيتكتب فوق ويظهر هنا.</p>
+    </section>
+
+    <section id="peopleSection" hidden>
+      <h2>كل اسم دفع كام</h2>
+      <ul class="people" id="people"></ul>
+    </section>
+
+    <footer>البيانات محفوظة على الجهاز ده بس، مش بتتزامن بين الأجهزة.</footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <span id="toastText"></span>
+  <button id="undo" type="button">تراجع</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'drinks-log.v1';
+  var ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  var PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+
+  var el = {
+    name: document.getElementById('name'),
+    drink: document.getElementById('drink'),
+    price: document.getElementById('price'),
+    date: document.getElementById('date'),
+    add: document.getElementById('add'),
+    msg: document.getElementById('msg'),
+    count: document.getElementById('count'),
+    total: document.getElementById('total'),
+    orders: document.getElementById('orders'),
+    today: document.getElementById('today'),
+    list: document.getElementById('list'),
+    empty: document.getElementById('empty'),
+    people: document.getElementById('people'),
+    peopleSection: document.getElementById('peopleSection'),
+    toast: document.getElementById('toast'),
+    toastText: document.getElementById('toastText'),
+    undo: document.getElementById('undo')
+  };
+
+  var entries = load();
+  var removed = null;
+
+  function toWestern(input) {
+    return String(input == null ? '' : input)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(ARABIC_DIGITS.indexOf(d)); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(PERSIAN_DIGITS.indexOf(d)); });
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function toIso(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function todayIso() { return toIso(new Date()); }
+
+  function isoToInput(iso) {
+    var parts = String(iso).split('-');
+    return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : '';
+  }
+
+  function parseDate(raw) {
+    var cleaned = toWestern(raw).trim().replace(/[.\-\s]/g, '/').replace(/\/+/g, '/');
+    var m = cleaned.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    var day, month, year, d;
+    if (m) {
+      day = +m[1]; month = +m[2]; year = +m[3];
+    } else {
+      m = cleaned.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (!m) return null;
+      year = +m[1]; month = +m[2]; day = +m[3];
+    }
+    d = new Date(year, month - 1, day);
+    if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null;
+    return toIso(d);
+  }
+
+  function parsePrice(raw) {
+    var cleaned = toWestern(raw).replace(/[,\s]/g, '');
+    if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) return null;
+    var value = Number(cleaned);
+    if (!isFinite(value) || value <= 0) return null;
+    return value;
+  }
+
+  function money(value) {
+    var rounded = Math.round(value * 100) / 100;
+    var text = String(rounded);
+    var parts = text.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function ordersLabel(n) {
+    if (n === 0) return 'مفيش طلبات';
+    if (n === 1) return 'طلب واحد';
+    if (n === 2) return 'طلبين';
+    if (n <= 10) return n + ' طلبات';
+    return n + ' طلب';
+  }
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (e) {
+        return e && typeof e.price === 'number' && typeof e.name === 'string' && typeof e.drink === 'string' && typeof e.date === 'string';
+      });
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(entries));
+    } catch (err) {
+      showMessage('المتصفح مش بيسمح بالحفظ هنا، افتح الصفحة في متصفح عادي عشان البيانات تتحفظ.', true);
+    }
+  }
+
+  function showMessage(text, isError) {
+    el.msg.textContent = text;
+    el.msg.className = isError ? 'msg error' : 'msg';
+  }
+
+  function render() {
+    var total = 0;
+    var todayTotal = 0;
+    var today = todayIso();
+    var byName = {};
+    var order = [];
+
+    el.list.innerHTML = '';
+    entries.forEach(function (entry) {
+      total += entry.price;
+      if (entry.date === today) todayTotal += entry.price;
+      if (!byName[entry.name]) {
+        byName[entry.name] = { total: 0, count: 0 };
+        order.push(entry.name);
+      }
+      byName[entry.name].total += entry.price;
+      byName[entry.name].count += 1;
+
+      var li = document.createElement('li');
+
+      var text = document.createElement('div');
+      var who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = entry.name;
+      var what = document.createElement('span');
+      what.className = 'what';
+      what.textContent = entry.drink + '، ' + isoToInput(entry.date);
+      text.appendChild(who);
+      text.appendChild(what);
+
+      var price = document.createElement('span');
+      price.className = 'price';
+      price.textContent = money(entry.price) + ' ج.م';
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'ghost';
+      del.textContent = 'حذف';
+      del.setAttribute('aria-label', 'حذف طلب ' + entry.name + ' ' + entry.drink);
+      del.addEventListener('click', function () { removeEntry(entry.id); });
+
+      li.appendChild(text);
+      li.appendChild(price);
+      li.appendChild(del);
+      el.list.appendChild(li);
+    });
+
+    el.count.textContent = entries.length === 0 ? 'لسه فاضي' : ordersLabel(entries.length);
+    el.total.textContent = money(total) + ' ج.م';
+    el.orders.textContent = ordersLabel(entries.length);
+    el.today.textContent = money(todayTotal) + ' ج.م';
+    el.empty.hidden = entries.length > 0;
+
+    el.people.innerHTML = '';
+    var rows = order.map(function (name) {
+      return { name: name, total: byName[name].total, count: byName[name].count };
+    }).sort(function (a, b) { return b.total - a.total; });
+
+    el.peopleSection.hidden = rows.length === 0;
+    rows.forEach(function (row) {
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'pname';
+      name.textContent = row.name;
+      var totalEl = document.createElement('span');
+      totalEl.className = 'ptotal';
+      totalEl.textContent = money(row.total) + ' ج.م — ' + ordersLabel(row.count);
+      li.appendChild(name);
+      li.appendChild(totalEl);
+      el.people.appendChild(li);
+    });
+  }
+
+  function addEntry() {
+    var name = el.name.value.trim();
+    var drink = el.drink.value.trim();
+    var amount = parsePrice(el.price.value);
+    var date = parseDate(el.date.value);
+
+    if (!name) { showMessage('اكتب الاسم الأول.', true); el.name.focus(); return; }
+    if (!drink) { showMessage('اكتب المشروب.', true); el.drink.focus(); return; }
+    if (amount === null) { showMessage('السعر لازم يكون رقم أكبر من صفر، زي 25 أو 12.5.', true); el.price.focus(); return; }
+    if (!date) { showMessage('التاريخ مش مفهوم، اكتبه زي 17/12/2026.', true); el.date.focus(); return; }
+
+    entries.unshift({
+      id: 'd-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+      name: name,
+      drink: drink,
+      price: amount,
+      date: date,
+      addedAt: new Date().toISOString()
+    });
+    save();
+    hideToast();
+    el.name.value = '';
+    el.drink.value = '';
+    el.price.value = '';
+    var total = entries.reduce(function (sum, e) { return sum + e.price; }, 0);
+    render();
+    showMessage('اتضاف. الإجمالي بقى ' + money(total) + ' ج.م.', false);
+    el.name.focus();
+  }
+
+  function removeEntry(id) {
+    var index = -1;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].id === id) { index = i; break; }
+    }
+    if (index < 0) return;
+    removed = { entry: entries[index], index: index };
+    entries.splice(index, 1);
+    save();
+    render();
+    showMessage('', false);
+    showToast('اتشال ' + removed.entry.name + '، ' + money(removed.entry.price) + ' ج.م.');
+  }
+
+  function showToast(text) {
+    el.toastText.textContent = text;
+    el.toast.hidden = false;
+  }
+
+  function hideToast() {
+    el.toast.hidden = true;
+    removed = null;
+  }
+
+  el.undo.addEventListener('click', function () {
+    if (!removed) { hideToast(); return; }
+    entries.splice(Math.min(removed.index, entries.length), 0, removed.entry);
+    save();
+    render();
+    showToast('رجع تاني.');
+    var back = removed.entry;
+    removed = { entry: back, index: Math.min(removed.index, entries.length) };
+    setTimeout(hideToast, 2500);
+  });
+
+  el.add.addEventListener('click', addEntry);
+  [el.name, el.drink, el.price, el.date].forEach(function (input) {
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { event.preventDefault(); addEntry(); }
+    });
+  });
+
+  el.date.value = isoToInput(todayIso());
+  render();
+})();
+</script>
+</body>
+</html>
