@@ -153,8 +153,22 @@ function locSt(){return {added:load('office.added.v1',[]),moves:load('office.mov
 function wLoc(st){try{localStorage.setItem('office.added.v1',JSON.stringify(st.added||[]));localStorage.setItem('office.moves.v1',JSON.stringify(st.moves||{}));localStorage.setItem('office.deleted.v1',JSON.stringify(st.deleted||[]));localStorage.setItem('office.edits.v1',JSON.stringify(st.edits||{}));localStorage.setItem(MTK,JSON.stringify(st.mt||{}));localStorage.setItem(ETK,JSON.stringify(st.et||{}));localStorage.setItem('office.at',st.at||'')}catch(e){}}
 function mrg(srv,loc){srv=srv||{};loc=loc||{};
  const A={},M={},E={},MT={},ET={},D={},now=new Date().toISOString();
- (srv.added||[]).forEach(c=>{if(c&&c.id)A[c.id]=c});
- (loc.added||[]).forEach(c=>{if(c&&c.id)A[c.id]=Object.assign({},A[c.id]||{},c)});
+ (srv.added||[]).forEach(c=>{if(c&&c.id)A[c.id]=Object.assign({},c)});
+ const CF={title:'t:',tag:'g:',who:'w:',note:'n:',due:'d:'},let_=loc.et||{},set_=srv.et||{};
+ (loc.added||[]).forEach(c=>{
+  if(!c||!c.id)return;
+  const sv=A[c.id];
+  if(!sv){A[c.id]=Object.assign({},c);return}
+  const out=Object.assign({},sv);
+  Object.keys(CF).forEach(f=>{
+   if(!(f in c))return;
+   const k=CF[f]+c.id,ls=let_[k]||'',ss=set_[k]||'';
+   if(!ls)return;
+   if(ss&&ls<=ss)return;
+   if(JSON.stringify(out[f])!==JSON.stringify(c[f]))out[f]=c[f];
+  });
+  A[c.id]=out;
+ });
  [...(srv.deleted||[]),...(loc.deleted||[])].forEach(i=>{if(i)D[i]=1});
  const mergeMap=(sm,lm,st,lt,out,outT)=>{sm=sm||{};lm=lm||{};st=st||{};lt=lt||{};
   const keys={};Object.keys(sm).forEach(k=>keys[k]=1);Object.keys(lm).forEach(k=>keys[k]=1);
@@ -181,7 +195,6 @@ function pull(){if(pending)return;rpc('get_board',{p_key:BK}).then(st=>{
  if(!st||!st.at){if(loc.added.length||Object.keys(loc.moves).length)push();return}
  const m=mrg(st,loc);
  if(mSig(m)!==mSig(loc)){wLoc(m);render()}
- if(mSig(m)!==mSig(st))push(1);
 }).catch(()=>renderSync(false))}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k.indexOf('office.')===0&&k!=='office.at')push()};
 
